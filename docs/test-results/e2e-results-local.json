@@ -1,0 +1,120 @@
+{
+  "base": "http://localhost:8000",
+  "date": "2026-12-06T12:41:34.657Z",
+  "results": [
+    {
+      "id": "T-01",
+      "name": "All 15 page/language combinations return HTTP 200 (3 viewports)",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "id": "T-02",
+      "name": "Correct <html lang> on every page and no untranslated keys",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "id": "T-03",
+      "name": "No horizontal scroll at 360 / 768 / 1366 px",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "id": "T-04",
+      "name": "All images load (no broken assets)",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "id": "T-05",
+      "name": "axe-core WCAG 2.2 A/AA: 0 violations (mobile + desktop, 30 runs)",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "id": "T-06",
+      "name": "Language switch RU→KK on Education keeps the same page",
+      "pass": true,
+      "details": "{\"lang\":\"kk\",\"path\":\"/education.php\",\"h1\":\"Білім\"}"
+    },
+    {
+      "id": "T-07",
+      "name": "Chosen language is remembered when opening a page without ?lang",
+      "pass": true,
+      "details": "lang=kk"
+    },
+    {
+      "id": "T-08",
+      "name": "Navigation: 5 working links on every page, exactly one aria-current",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "id": "T-09",
+      "name": "Mobile menu opens/closes, aria-expanded updates, Escape closes",
+      "pass": true,
+      "details": "none→block, expanded=true, afterEsc=false"
+    },
+    {
+      "id": "T-10",
+      "name": "First Tab focuses visible \"Skip to content\" link",
+      "pass": true,
+      "details": "{\"cls\":\"skip-link\",\"text\":\"Skip to content\",\"outline\":\"solid 2px\",\"top\":16}"
+    },
+    {
+      "id": "T-11",
+      "name": "Focused links show a visible focus outline (:focus-visible)",
+      "pass": true,
+      "details": "outline-style=solid"
+    },
+    {
+      "id": "T-12",
+      "name": "Empty form (JS on, kk): Kazakh error shown, aria-invalid, focus on first field",
+      "pass": true,
+      "details": "{\"name\":\"Атыңызды енгізіңіз.\",\"invalid\":\"true\",\"focused\":\"name\"}"
+    },
+    {
+      "id": "T-13",
+      "name": "Server validation without JS (ru): errors in Russian, input kept",
+      "pass": true,
+      "details": "{\"summary\":true,\"email\":\"Введите корректный адрес эл. почты, например name@example.com.\",\"msg\":\"Сообщение должно содержать от 10 до 2000 символов.\",\"kept\":\"Тест\"}"
+    },
+    {
+      "id": "T-14",
+      "name": "XSS payloads are escaped (rendered as text, not HTML)",
+      "pass": true,
+      "details": "{\"scripts\":0,\"imgs\":0,\"nameVal\":\"<script>alert(1)</script>\"}"
+    },
+    {
+      "id": "T-15",
+      "name": "Valid submission shows success and a mailto: draft to the owner",
+      "pass": true,
+      "details": "mailto:abilmazinarsen@gmail.com?subject=Message%20from%20your%20personal%20websi"
+    },
+    {
+      "id": "T-16",
+      "name": "POST without CSRF token is rejected",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "id": "T-17",
+      "name": "404 page returns 404 with translated text; includes/ and lang/ not accessible",
+      "pass": true,
+      "details": "status=404 h1=Страница не найдена internal=404,404"
+    },
+    {
+      "id": "T-18",
+      "name": "Security headers present (CSP, nosniff, Referrer-Policy)",
+      "pass": true,
+      "details": "csp=true"
+    },
+    {
+      "id": "T-19",
+      "name": "Each page ≤ 1 MB total transfer",
+      "pass": true,
+      "details": "/=77KB, /education.php=77KB, /interests.php=230KB, /plans.php=77KB, /contact.php=30KB"
+    }
+  ]
+}
