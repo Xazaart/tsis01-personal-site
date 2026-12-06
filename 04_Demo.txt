@@ -1,0 +1,65 @@
+TSIS #01 — Personal multilingual website — DEMO
+Student: Arsen Abilmazhin (KBTU, School of Information Technology and Engineering, Information Systems, 3rd year)
+Platform / model: Claude Code / Claude Opus 5.5
+
+LIVE SITE (HTTPS, InfinityFree free subdomain)
+  https://arsenabilmazhin.freedev.app/
+
+SOURCE CODE
+  https://github.com/Xazaart/tsis01-personal-site   (branch main)
+  Deployed commit: 4f416be
+
+No login, no password and no test account are needed.
+Note: on the very first visit InfinityFree may run a short browser check and add "?i=1" to the URL — this is normal.
+
+----------------------------------------------------------------------
+DIRECT LINKS (same page in three languages)
+----------------------------------------------------------------------
+Home          https://arsenabilmazhin.freedev.app/?lang=kk
+Education     https://arsenabilmazhin.freedev.app/education.php?lang=kk
+Subjects      https://arsenabilmazhin.freedev.app/subjects.php?lang=kk
+Activities    https://arsenabilmazhin.freedev.app/activities.php?lang=kk
+Projects      https://arsenabilmazhin.freedev.app/projects.php?lang=kk
+Plans         https://arsenabilmazhin.freedev.app/plans.php?lang=kk
+Contact       https://arsenabilmazhin.freedev.app/contact.php?lang=kk
+(replace kk with ru or en for the other languages)
+
+----------------------------------------------------------------------
+DEMO SCRIPT (about 3 minutes)
+----------------------------------------------------------------------
+1. Languages
+   Open Home. Click ҚАЗ / РУС / ENG in the sidebar (on a phone: below the name).
+   -> The same page reloads in the chosen language; <html lang> changes; the choice is remembered
+      when you open another page from the menu.
+
+2. Content
+   Education -> KBTU, School of IT and Engineering, Information Systems, 3rd year; Gymnasium No. 15, Almaty (2011–2024).
+   Subjects  -> 5 completed subjects with descriptions.
+   Activities -> cooking & baking (photo), grant 2023 (photo, published with friends' permission), extracurricular.
+   Projects  -> skills linked to courses, GitHub link.  Plans -> backend developer at Plata.
+
+3. Contact form (Contact page)
+   a) Press "Check and continue" with empty fields -> translated error under each field, focus on the first one.
+   b) Enter name "A" and e-mail "abc" -> length / e-mail errors in the current language.
+   c) Enter a valid name, e-mail and a message of 10+ characters -> success notice and
+      "Open e-mail draft" button (mailto:). Nothing is stored or sent by the server.
+
+4. Responsive and accessible
+   Narrow the window or open on a phone -> top bar with "Menu" button, no horizontal scroll.
+   Press Tab on any page -> "Skip to content" appears first, every link shows an orange focus ring.
+
+5. Errors and security
+   https://arsenabilmazhin.freedev.app/does-not-exist        -> translated 404 page
+   https://arsenabilmazhin.freedev.app/?lang=../../etc/passwd -> ignored, normal page
+   http://arsenabilmazhin.freedev.app/                       -> redirected to https://
+   https://arsenabilmazhin.freedev.app/inc/bootstrap.php     -> 404 (internal folder closed)
+
+----------------------------------------------------------------------
+RESULTS
+----------------------------------------------------------------------
+Lighthouse (deployed Home): desktop 100 / 100 / 100 / 100, mobile 96 / 100 / 100 / 100
+  (Performance / Accessibility / Best Practices / SEO)
+Automated tests (local): 20/20 e2e (Edge + axe-core, 0 WCAG violations), i18n checks OK.
+Details: 01_Report.pdf, docs/tests.md, docs/deployment.md in the repository.
+
+Please do not run automated load tests against the site: the free host answers HTTP 502 to bursts of requests.
