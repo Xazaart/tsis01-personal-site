@@ -5,7 +5,7 @@ The website may contain **only** these facts. Anything else is marked TODO.
 
 | Topic | Fact |
 |---|---|
-| Name | Arsen Abilmazhin (Арсен Абилмажин) |
+| Name | Arsen Abilmazhin; ru: Арсен Абилмажин; kk: Арсен Әбілмәжін (patronymic — kept private, not published) |
 | University | KBTU — Kazakh-British Technical University |
 | School / faculty | School of Information Technology and Engineering |
 | Major | Information Systems |
@@ -18,5 +18,5 @@ The website may contain **only** these facts. Anything else is marked TODO.
 | Projects | None public yet; GitHub profile exists |
 | Plans | Get a job at Plata as a backend developer |
 | Contacts | Telegram @Xazzart, Instagram @xazaart, GitHub github.com/Xazaart, e-mail abilmazinarsen@gmail.com |
-| Photos | (1) grant photo with two friends — friends gave permission; (2) cooking photo; (3) photo of Arsen |
+| Photos | (1) grant photo with two friends — friends gave permission; (2) cooking photo — taken by Arsen (own photo); (3) photo of Arsen |
 | Native language | Kazakh; mostly speaks Russian |
