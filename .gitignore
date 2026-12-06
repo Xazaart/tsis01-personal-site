@@ -1,0 +1,15 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# secrets — never commit
+.env
+*.env
+ftp-credentials*
+secrets*
+
+# build / submission artefacts
+submission/
+*.zip
