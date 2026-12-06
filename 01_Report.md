@@ -165,7 +165,7 @@ publishing grades, documents, phone number, home address or ID numbers.
 | Iteration 2 — Quality done | | | | |
 | Checkpoint #05 — Launch | — | Not held | — | — |
 | Owner feedback after deployment | 06.12.2026 | "The design did not appeal; make it like Pinterest/Spotify in autumn colours, not their original colours" | Visual redesign: `DESIGN.md` v2 "Autumn shell", new `style.css`; content and structure unchanged (design.md D-5) | NFR-01, NFR-03, B-06, B-07 |
-| Owner feedback after deployment | 06.12.2026 | "Improve the texts, make them longer" | 25 strings expanded in kk/ru/en (same keys, no new facts; owner re-check marked in i18n-review.md); CSS/JS links get a version parameter so browsers do not keep the old design from cache | NFR-07, B-03, B-04 |
+| Owner feedback after deployment | 06.12.2026 | "Improve the texts, make them longer" | 25 strings expanded in kk/ru/en (same keys, no new facts; confirmed by the owner, see i18n-review.md); CSS/JS links get a version parameter so browsers do not keep the old design from cache | NFR-07, B-03, B-04 |
 
 
 ## 2. Контент, приватность и этика (T2)
@@ -738,6 +738,11 @@ US-01…US-08, AC-01…AC-14).
 - `node tests/e2e.cjs` — browser tests T-01…T-20 (Edge/Chromium + axe-core);
 - `php tests/check_i18n.php` — language whitelist, escaping, English fallback;
 - `php tools/check_i18n.php` — missing / extra / untranslated keys.
+
+**Do not run `tests/e2e.cjs` against the deployed site.** It sends ~200 requests in a
+few minutes; on 06.12.2026 this made InfinityFree answer HTTP 502 (free-plan resource
+limit) until the limit reset. Deployed checks (environment **D**) are done manually
+(TC-14, TC-15, TC-20…TC-23) or with single page loads.
 
 The columns **Actual result**, **Pass/Fail** and **Evidence** are filled in by the
 owner during manual testing (screenshots → `docs/screenshots/`).
