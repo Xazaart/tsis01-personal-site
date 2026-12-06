@@ -27,7 +27,7 @@ return [
         'home'       => 'Home',
         'education'  => 'Education',
         'subjects'   => 'Subjects',
-        'activities' => 'Activities',
+        'activities' => 'Hobbies & achievements',
         'projects'   => 'Projects',
         'plans'      => 'Plans',
         'contact'    => 'Contact',
@@ -52,7 +52,7 @@ return [
             'description' => 'Completed KBTU subjects and what I learned in each: programming, databases, algorithms, OOP, networks.',
         ],
         'activities' => [
-            'title'       => 'Activities — Arsen Abilmazhin',
+            'title'       => 'Hobbies & achievements — Arsen Abilmazhin',
             'description' => 'Cooking and baking, the 2023 grant and extracurricular activities.',
         ],
         'projects' => [
@@ -116,7 +116,7 @@ return [
         ],
     ],
     'activities' => [
-        'title'         => 'Interests',
+        'title'         => 'Hobbies & achievements',
         'lead'          => 'A little about my life outside of studies.',
         'hobby_h'       => 'Hobby: cooking and baking',
         'hobby_p'       => 'In my free time I like to cook and bake — for example, chocolate chip cookies.',
