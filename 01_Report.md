@@ -1,0 +1,1136 @@
+# TSIS #01 — Personal multilingual website
+
+| | |
+|---|---|
+| ФИО | Arsen Abilmazhin |
+| ID | **[НЕ ЗАПОЛНЕНО]** |
+| Курс | Software Engineering — TSIS #01; KBTU, School of Information Technology and Engineering, Information Systems, 3rd year |
+| Дата | 06.12.2026 |
+| Платформа vibe coding | Claude Code |
+| Модель | Claude Opus 5.5 |
+
+<div style="page-break-after: always"></div>
+
+## Содержание
+1. Требования и бэклог (T1)
+2. Контент, приватность и этика (T2)
+3. Дизайн, UML, решения (T3)
+4. Реализация и AI-workflow (T4, T7)
+5. Мультиязычность (T5)
+6. Тестирование и трассируемость (T6)
+7. Агентное ревью (T7)
+8. Запуск (T8)
+9. Рефлексия
+- Приложение: лицензии
+
+
+## 1. Требования и бэклог (T1)
+
+*Источник: `docs/requirements.md`*
+
+### 1. Context
+| Item | Value |
+|---|---|
+| Product | Personal portfolio website of Arsen Abilmazhin |
+| Owner / developer | Arsen Abilmazhin (KBTU, School of Information Technology and Engineering, Information Systems, 3rd year) |
+| Course | Software Engineering — TSIS #01 |
+| Hosting | InfinityFree, free subdomain, HTTPS |
+
+### 2. Target audience and user goals
+| Audience | Goal on the site |
+|---|---|
+| Teacher / assessor | Check the required content, languages, quality and engineering evidence |
+| Recruiters / backend team leads (e.g. at Plata) | Quickly understand education, skills and how to get in touch |
+| Classmates, KBTU community | Learn who Arsen is, his interests, contact him |
+| Kazakh-, Russian- and English-speaking visitors | Read the same content in their preferred language |
+
+### 3. Scope
+**In scope:** Home, Education (KBTU, major, previous school, completed subjects),
+Interests (hobbies, achievement, extracurricular), Skills & plans, Contact
+(links, contact form, privacy statement), 404 page; kk/ru/en; responsive; accessible.
+
+**Exclusions (out of scope):** login/authentication and private areas, database,
+blog/CMS, comments, analytics/trackers, payment, custom domain purchase,
+publishing grades, documents, phone number, home address or ID numbers.
+
+### 4. Constraints
+- Free InfinityFree hosting: PHP 8, no paid features, `mail()` is not available on
+  free plans, limited resources, occasional downtime.
+- No purchases (hosting, domains, AI subscriptions).
+- Individual work; only truthful information.
+- Deadline: 06.12.2026 23:59:59.
+
+### 5. Risks
+| ID | Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|---|
+| R-01 | Oversharing personal data | M | H | Content classification (privacy.md), no phone/address/grades |
+| R-02 | Incorrect Kazakh/Russian translation | M | M | Owner reviews every string; native speaker check |
+| R-03 | AI invents facts | M | H | AGENTS.md rule "no invented facts", manual content review |
+| R-04 | Hosting downtime / SSL delay | M | M | Test early, keep source in git as backup |
+| R-05 | Contact form abuse (spam, injection) | M | M | Server validation, CSRF token, honeypot, escaping, no storage |
+| R-06 | Deadline is tight | H | H | Prioritised backlog, MVP first |
+
+### 6. Functional requirements
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-01 | The home page shows the owner's name, photo, short introduction and links to all sections. | Must |
+| FR-02 | Every page has a language switcher (Қазақша / Русский / English) that opens the **same page** in the chosen language. | Must |
+| FR-03 | The chosen language is remembered (cookie) and also reflected in the URL (`?lang=`), so links can be shared. | Should |
+| FR-04 | Education page shows KBTU, school/faculty, major, year of study and the previous school. | Must |
+| FR-05 | Education page lists completed subjects with an accurate one-sentence description. | Must |
+| FR-06 | Interests page shows hobbies (cooking, baking), the 2023 grant achievement and extracurricular activities. | Must |
+| FR-07 | Skills & plans page shows skills evidenced by coursework, a GitHub link and future career plans. | Must |
+| FR-08 | Contact page shows professional links (GitHub, Telegram, Instagram, e-mail). | Must |
+| FR-09 | Contact page has a form (name, e-mail, message) with server-side validation and translated error messages; a valid submission prepares an e-mail to the owner without storing data on the server. | Should |
+| FR-10 | The site shows a short privacy statement in every language. | Must |
+| FR-11 | Unknown URLs show a translated 404 page with a link home. | Should |
+| FR-12 | The main navigation is available on every page and marks the current page. | Must |
+
+### 7. Non-functional requirements
+| ID | Category | Requirement (measurable) |
+|---|---|---|
+| NFR-01 | Responsiveness | No horizontal scrolling from 320px to 1920px width; layouts at <640, 640–1023, ≥1024px. |
+| NFR-02 | Usability | Any section is reachable in ≤ 2 clicks from any page; switching language keeps the current page. |
+| NFR-03 | Accessibility | WCAG 2.1 AA (also checked against 2.2 AA rules): text contrast ≥ 4.5:1, alt text for all images, keyboard navigation with visible focus, `lang` attribute, labelled form fields; Lighthouse Accessibility ≥ 90. |
+| NFR-04 | Privacy | No phone, address, grades, ID numbers or documents; no third-party trackers, fonts or CDNs; form data is not stored. |
+| NFR-05 | Security | HTTPS only (redirect); all output escaped; input validated server-side; CSRF token on form; security headers; no secrets in the repository. |
+| NFR-06 | Performance | Each page ≤ 1 MB total transfer; images resized/compressed (≤ 200 KB each); Lighthouse Performance ≥ 85 on desktop. |
+| NFR-07 | Maintainability | All text in `site/lang/*.php` with identical keys; shared layout partials; no framework; code documented in AGENTS.md / README.md. |
+| NFR-08 | Compatibility | Works in current Chrome, Firefox, Edge and mobile Safari/Chrome; content readable without JavaScript. |
+| NFR-09 | Encoding / i18n | UTF-8 everywhere; Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly on the deployed site. |
+
+### 8. User stories and acceptance criteria
+**US-01 — First impression.** As a recruiter, I want to see who Arsen is on the first screen so that I can decide whether to read more.
+- **AC-01** Given I open the home page, when it loads, then I see the name, photo, a one-paragraph introduction and links to all sections. *(FR-01, FR-12)*
+
+**US-02 — Language.** As a Kazakh-speaking visitor, I want to switch the site to Kazakh on any page so that I can read in my language without getting lost.
+- **AC-02** Given I am on any page in Russian, when I click "Қазақша", then the same page opens in Kazakh and `<html lang="kk">` is set. *(FR-02)*
+- **AC-03** Given I chose English, when I open another page via the menu or return later, then it is shown in English. *(FR-03)*
+
+**US-03 — Education.** As a teacher, I want to see the university, major and previous school so that I can check the required content.
+- **AC-04** Given I open Education, when I read it, then KBTU, the school/faculty, Information Systems, year of study and Gymnasium No. 15 (Almaty) are shown. *(FR-04)*
+- **AC-05** Given I open Education, when I look at subjects, then each listed subject has a short description of what was learned. *(FR-05)*
+
+**US-04 — Personality.** As a classmate, I want to learn about Arsen's hobbies and achievements so that I know him better.
+- **AC-06** Given I open Interests, then I see cooking/baking with a photo, the 2023 grant with a photo and the extracurricular section. *(FR-06)*
+
+**US-05 — Skills and plans.** As a backend team lead, I want to see skills and career plans so that I can assess fit.
+- **AC-07** Given I open Skills & plans, then I see skills linked to courses, a working GitHub link and the plan to become a backend developer at Plata. *(FR-07)*
+
+**US-06 — Contact.** As a recruiter, I want to contact Arsen easily without the site exposing unnecessary data.
+- **AC-08** Given I open Contact, then GitHub, Telegram, Instagram and e-mail links are shown and open correctly. *(FR-08)*
+- **AC-09** Given I submit the form with an empty name or invalid e-mail, then I see a translated error next to the field and my input is kept. *(FR-09)*
+- **AC-10** Given I submit valid data, then a confirmation is shown and an e-mail draft to the owner can be opened; nothing is stored on the server. *(FR-09, NFR-04)*
+
+**US-07 — Mobile & accessibility.** As a phone or keyboard user, I want the site to be easy to use on my device.
+- **AC-11** Given a 360px-wide screen, when I open any page, then there is no horizontal scroll and the menu opens with a button. *(NFR-01)*
+- **AC-12** Given I use only the keyboard, when I press Tab, then a skip link appears first and every link/button shows a visible focus ring. *(NFR-03)*
+
+**US-08 — Trust & safety.** As a visitor, I want to know what data the site collects.
+- **AC-13** Given any page, when I follow the privacy link in the footer, then I read a privacy statement in the current language. *(FR-10, NFR-04)*
+- **AC-14** Given I open `http://` or a non-existent page, then I am redirected to HTTPS / I see the translated 404 page. *(FR-11, NFR-05)*
+
+### 9. Prioritised backlog (MoSCoW, story points)
+| # | Item | Stories / requirements | MoSCoW | SP | Iteration |
+|---|---|---|---|---|---|
+| B-01 | Page structure, shared layout, navigation | US-01, FR-01, FR-12 | Must | 3 | 1 — MVP |
+| B-02 | i18n mechanism (`lang/*.php`, `?lang=`, cookie) + language switcher | US-02, FR-02, FR-03 | Must | 5 | 1 — MVP |
+| B-03 | Home + Education content in kk/ru/en | US-01, US-03, FR-04, FR-05 | Must | 3 | 1 — MVP |
+| B-04 | Interests + Skills & plans content in kk/ru/en | US-04, US-05, FR-06, FR-07 | Must | 3 | 1 — MVP |
+| B-05 | Contact links + privacy statement | US-06, US-08, FR-08, FR-10 | Must | 2 | 1 — MVP |
+| B-06 | Responsive layout (<640 / 640–1023 / ≥1024) | US-07, NFR-01 | Must | 3 | 1 — MVP |
+| B-07 | Accessibility pass: skip link, focus, alt, contrast, axe-core | US-07, NFR-03 | Must | 3 | 2 — Quality |
+| B-08 | Contact form with server validation, CSRF, honeypot | US-06, FR-09, NFR-05 | Should | 5 | 2 — Quality |
+| B-09 | 404 page, `.htaccess` (HTTPS, headers, deny internals) | US-08, FR-11, NFR-05 | Should | 2 | 2 — Quality |
+| B-10 | Automated tests + traceability + manual user test | all AC | Must | 5 | 2 — Quality |
+| B-11 | Image optimisation, self-hosted fonts | NFR-06 | Should | 2 | 2 — Quality |
+| B-12 | Reveal-on-scroll animations with reduced-motion support | NFR-03 | Could | 1 | 2 — Quality |
+| B-13 | Deployment to InfinityFree + launch checks | NFR-05, NFR-09 | Must | 3 | 2 — Quality |
+| B-14 | Login / private photo area | — | Won't (this release) | — | — |
+| B-15 | Blog, CMS, database, analytics | — | Won't | — | — |
+
+**Iteration 1 — MVP (structure, content, languages):** B-01…B-06, 19 SP.
+**Iteration 2 — Quality (accessibility, security, tests, animations, launch):** B-07…B-13, 21 SP.
+
+### 10. Changes after iterations / checkpoints
+*To be filled in by the owner after each teacher supervision checkpoint.*
+
+| Checkpoint / iteration | Date | Feedback received | What changed | Affected IDs |
+|---|---|---|---|---|
+| Checkpoint #01 — Requirements | | | | |
+| Checkpoint #02 — Design | | | | |
+| Iteration 1 — MVP done | | | | |
+| Checkpoint #03 — Prototype | | | | |
+| Checkpoint #04 — Quality | | | | |
+| Iteration 2 — Quality done | | | | |
+| Checkpoint #05 — Launch | | | | |
+
+
+## 2. Контент, приватность и этика (T2)
+
+*Источник: `docs/privacy.md`*
+
+Sources: [`content.md`](docs/content.md) (owner-provided facts) and
+[`requirements.md`](docs/requirements.md). Last review: 06.12.2026.
+
+### 1. Content inventory
+
+Translation status: **✔ done** = text exists in `site/lang/{kk,ru,en}.php` and is
+covered by `tools/check_i18n.php`. **Owner review** of all kk/ru texts by Arsen
+(native Kazakh speaker, fluent Russian): TODO — mark the date here when done.
+
+| Content item | Page | KK | RU | EN | Translation status |
+|---|---|---|---|---|---|
+| Name, role line, avatar alt text | all (sidebar) | ✔ | ✔ | ✔ | done |
+| Navigation labels (5), skip link, menu button, language names | all | ✔ | ✔ | ✔ | done |
+| Page titles + meta descriptions (6 pages incl. 404) | all | ✔ | ✔ | ✔ | done |
+| Greeting, introduction (2 paragraphs), photo alt, CTA | Home | ✔ | ✔ | ✔ | done |
+| "On this site" cards (4 descriptions) | Home | ✔ | ✔ | ✔ | done |
+| KBTU name, school, major, year, period | Education | ✔ | ✔ | ✔ | done |
+| Previous school (Gymnasium No. 15, Almaty, 2011–2024) | Education | ✔ | ✔ | ✔ | done |
+| Completed subjects (5 names + descriptions) | Education | ✔ | ✔ | ✔ | done |
+| Hobby text, photo alt, caption | Interests | ✔ | ✔ | ✔ | done |
+| Achievement (grant 2023), photo alt, caption | Interests | ✔ | ✔ | ✔ | done |
+| Extracurricular statement | Interests | ✔ | ✔ | ✔ | done |
+| Skills (5) with source course | Skills & plans | ✔ | ✔ | ✔ | done |
+| Projects statement + GitHub link | Skills & plans | ✔ | ✔ | ✔ | done |
+| Future plans (backend developer at Plata) | Skills & plans | ✔ | ✔ | ✔ | done |
+| Contact labels + links | Contact | ✔ | ✔ | ✔ | done (handles/URLs are language-neutral) |
+| Form labels, hint, button, 8 validation messages, success text | Contact | ✔ | ✔ | ✔ | done, tested (T-12, T-13) |
+| Privacy statement (5 points) | Contact `#privacy` | ✔ | ✔ | ✔ | done |
+| Footer (updated date, privacy link, built-with) | all | ✔ | ✔ | ✔ | done |
+| 404 title, text, back link | 404 | ✔ | ✔ | ✔ | done |
+
+Total: 141 translation keys, identical in all three files (automated check).
+
+### 2. Asset register
+
+| Asset | File(s) | Source | Owner | Licence / permission |
+|---|---|---|---|---|
+| Photo of Arsen at a laptop | `img/arsen-laptop.*`, `img/avatar.*` (crop) | Owner's personal photo | Arsen Abilmazhin | © owner, all rights reserved; published by the owner |
+| Cooking / baking photo | `img/baking.*` | Taken by Arsen | Arsen Abilmazhin | © owner, all rights reserved |
+| Grant photo (3 people, certificate) | `img/grant-2023.*` | Owner's personal photo | Arsen Abilmazhin (photo); the two friends own their likeness | **Permission required** — permission from both friends confirmed by the owner on 06.12.2026. Certificate text is not legible at the published resolution |
+| Favicon "AA" | `img/favicon.svg` | Created for this project | Arsen Abilmazhin | MIT (part of the code) |
+| Inter typeface | `assets/fonts/inter-var-*.woff2` | rsms.me/inter via Google Fonts, self-hosted | Rasmus Andersson | SIL Open Font License 1.1 |
+| Design system basis | `DESIGN.md` | VoltAgent/awesome-design-md (`notion` entry), adapted | VoltAgent | MIT (credited in README) |
+| Icons | — | **None used.** Social links are text links; the menu icon is pure CSS | — | If icons are added later: Lucide (ISC) or Tabler Icons (MIT) only |
+| Certificates / documents | — | **Not published** (assignment forbids documents) | — | — |
+| External embeds, CDNs, analytics | — | **None** — everything is served from the own domain | — | — |
+| Hosting | InfinityFree | — | iFastNet | Free plan terms of service |
+
+### 3. Classification of personal details
+
+| Detail | Class | Reason |
+|---|---|---|
+| Full name (Arsen Abilmazhin / Әбілмәжін) | **Public** | Needed to identify the author of a portfolio |
+| Patronymic | **Omitted** | Not needed; reduces identifiability |
+| Photo of Arsen | **Public** | Owner's choice; normal for a portfolio |
+| University, school/faculty, major, year | **Public** | Required content |
+| Previous school (Gymnasium No. 15, Almaty) and years | **Public** | Required content; school name is not a home address |
+| Completed subjects | **Public** | Required content |
+| Grades, GPA, transcripts | **Omitted** | Forbidden by assignment; sensitive |
+| Grant certificate (document) | **Omitted** as a document | Only shown incidentally in a photo, not legible |
+| Grant fact (2023) | **Public** | Achievement; stated without inventing details (amount, organiser not given) |
+| Hobby (cooking, baking) | **Public** | Required content |
+| Career plan (Plata, backend) | **Public** | Required content; owner's choice |
+| E-mail address | **Public** | Owner's choice as contact method (see §5) |
+| Telegram, Instagram, GitHub handles | **Public** | Professional/social links chosen by owner |
+| Phone number | **Omitted** | Forbidden; spam/abuse risk |
+| Home address, city district | **Omitted** | Forbidden; physical safety |
+| ID numbers (IIN, student ID), date of birth | **Omitted** | Identity-theft risk |
+| Two friends in the grant photo | **Public — permission required** | Other people: published only with their consent (obtained); names not published |
+| Visitors' form input (name, e-mail, message) | **Private** — not stored | Processed only in memory to build an e-mail draft; never saved or logged by the app |
+| Language cookie, session cookie | **Private** (technical) | Stored only in the visitor's browser; disclosed in the privacy statement |
+
+### 4. Privacy and ethics risk assessment
+
+| ID | Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|---|
+| E-01 | **Oversharing** — publishing details that enable stalking or identity theft | Medium | High | Classification table above; no phone, address, IDs, grades, documents, patronymic; photos re-encoded without EXIF/GPS metadata |
+| E-02 | **Other people's privacy** — friends in the grant photo | Medium | Medium | Their permission obtained; names not published; photo will be removed on request |
+| E-03 | **Copyright** — using images, fonts or code without a licence | Low | Medium | Only own photos; Inter under OFL; DESIGN.md basis under MIT with credit; no stock images or third-party icons; asset register kept up to date |
+| E-04 | **False claims** — AI adds achievements, skills or details that are not true | Medium | High | `AGENTS.md` rule "no invented facts"; all texts traced to `content.md`; owner reviews every page before release; grant described exactly as stated, without inventing the organiser or amount |
+| E-05 | **Bias / tone in generated text** — exaggerated, generic or stereotyped wording; uneven quality between languages | Medium | Medium | Plain factual tone; same structure and meaning in kk/ru/en; Kazakh reviewed by the native-speaking owner; no comparisons with other people |
+| E-06 | **Account security** — takeover of GitHub, InfinityFree or e-mail leads to site defacement or data leak | Medium | High | Enable 2FA on GitHub and the Google account (TODO: owner confirms); unique passwords from a password manager for InfinityFree, FTP and e-mail; FTP password never committed (`.gitignore` blocks `.env`/credentials); no passwords in the submission |
+| E-07 | **Visitor data** — contact form collects personal data | Low | Medium | Form stores nothing; CSRF + honeypot; HTTPS; privacy statement explains processing |
+| E-08 | **Third-party tracking** | Low | Low | No CDNs, analytics, embeds or external fonts; CSP `default-src 'self'` |
+| E-09 | **Hosting logs** — InfinityFree keeps IP logs | High | Low | Disclosed in the privacy statement; outside the owner's control |
+
+### 5. Contact method without unnecessary data
+
+| Option | Data exposed | Decision |
+|---|---|---|
+| Phone number | Phone (spam, calls, messenger lookup) | **Rejected** |
+| Personal e-mail `abilmazinarsen@gmail.com` | E-mail address only | **Used — owner's choice.** Recommended improvement: create a separate address only for the website (e.g. a new Gmail alias account) and replace `OWNER_EMAIL` in `site/includes/bootstrap.php` |
+| Contact form | Nothing published; visitor's own mail app sends the message | **Used** — no server-side storage |
+| GitHub `Xazaart` | Public profile | **Used** — professional link |
+| Telegram `@Xazzart` | Username (phone number hidden if Telegram privacy setting "Phone number → Nobody" is on) | **Used** — owner must check this Telegram privacy setting |
+| Instagram `@xazaart` | Public profile | **Used** — owner's choice; consider making the account private or professional |
+| LinkedIn | — | Recommended to add later as a professional link (not created yet) |
+
+
+## 3. Дизайн, UML, решения (T3)
+
+*Источник: `docs/design.md` (§3.3 → раздел 5, §5 → Приложение), `docs/diagrams/*.mmd`*
+
+Inputs: [`requirements.md`](docs/requirements.md), [`privacy.md`](docs/privacy.md),
+[`../DESIGN.md`](DESIGN.md) (visual design system).
+Diagram sources (editable Mermaid): [`diagrams/`](docs/diagrams/) — rendered SVG/PNG
+next to each `.mmd` file.
+
+### 1. Sitemap
+
+Source: [`diagrams/sitemap.mmd`](docs/diagrams/sitemap.mmd)
+
+Seven pages — one per content area of the brief. The language switcher and the
+same 7-item navigation are on every page.
+
+```
+                 ┌──────── Language switcher on every page: ҚАЗ | РУС | ENG ────────┐
+                 │        (link = same page, other language: page.php?lang=xx)      │
+                 ▼                                                                  ▼
+Home  /  ───────┬──> Education   /education.php   KBTU · major · year · previous school
+(intro + cards)  ├──> Subjects    /subjects.php    5 completed subjects with descriptions
+                 ├──> Activities  /activities.php  Hobbies #hobbies · Achievements #achievements
+                 │                                  · Extracurricular #extracurricular
+                 ├──> Projects    /projects.php    Projects #projects · Skills #skills · GitHub link
+                 ├──> Plans       /plans.php       Study #study · Career #career
+                 └──> Contact     /contact.php     Links #links · Form #write · Privacy #privacy
+404 page  /404.php  (any unknown URL; link back to Home)
+```
+
+| Brief area | Page | Requirement |
+|---|---|---|
+| Home (intro + language selector) | `/` | FR-01, FR-02 |
+| Education | `/education.php` | FR-04 |
+| Subjects | `/subjects.php` | FR-05 |
+| Activities (hobbies, achievements, extracurricular) | `/activities.php` | FR-06 |
+| Projects (and skills) | `/projects.php` | FR-07 |
+| Plans | `/plans.php` | FR-07 |
+| Contact + privacy | `/contact.php`, `#privacy` (also linked from every footer) | FR-08–FR-10 |
+
+### 2. Low-fidelity wireframes
+
+#### 2.1 Home — desktop (1280px)
+```
+┌──────────────────────────────────────────────────────────────────────────────────────────┐
+│  ┌──────────────────────┐ │                                                              │
+│  │   ( avatar 112px )   │ │  HELLO (eyebrow)                                             │
+│  │                      │ │  Hi, I'm Arsen                              (h1, 40px)       │
+│  │  Arsen Abilmazhin    │ │  Lead paragraph: 3rd-year IS student at KBTU, Python, C++,   │
+│  │  IS student, KBTU    │ │  Java, SQL, wants to become a backend developer.             │
+│  │                      │ │  Second paragraph: cooking & baking; site in 3 languages.    │
+│  │ [ҚАЗ][РУС][ENG]      │ │  [ Get in touch ]  (primary button)                          │
+│  │                      │ │                                                              │
+│  │ ▌Home     (current)  │ │  ┌────────────────────────────────────────────────────────┐  │
+│  │  Education           │ │  │                                                        │  │
+│  │  Interests           │ │  │            PHOTO: Arsen at a laptop (16:9)             │  │
+│  │  Skills & plans      │ │  │                                                        │  │
+│  │  Contact             │ │  └────────────────────────────────────────────────────────┘  │
+│  │                      │ │                                                              │
+│  │                      │ │  On this site (h2)                                           │
+│  │                      │ │  ┌────────────────────────┐  ┌────────────────────────┐      │
+│  │                      │ │  │ Education              │  │ Interests              │      │
+│  │                      │ │  │ KBTU, major, school…   │  │ Hobby, achievement…    │      │
+│  │                      │ │  └────────────────────────┘  └────────────────────────┘      │
+│  │                      │ │  ┌────────────────────────┐  ┌────────────────────────┐      │
+│  │ GitHub Telegram Insta│ │  │ Skills & plans         │  │ Contact                │      │
+│  └──────────────────────┘ │  └────────────────────────┘  └────────────────────────┘      │
+│   sticky sidebar 280px    │  ───────────────────────────────────────────────────────     │
+│                           │  Last updated · Privacy · Built with PHP · © 2026            │
+└──────────────────────────────────────────────────────────────────────────────────────────┘
+   content column ≤ 720px, 48px gap
+```
+
+#### 2.2 Home — mobile (375px)
+```
+┌───────────────────────────────────┐
+│ (o) Arsen Abilmazhin   [≡ Menu]   │  ← sticky top bar
+│ [ҚАЗ][РУС][ENG]                   │  ← switcher always visible
+├───────────────────────────────────┤
+│  (menu opens here as a full-width │
+│   list: Home / Education / …)     │
+├───────────────────────────────────┤
+│ HELLO                             │
+│ Hi, I'm Arsen          (h1 30px)  │
+│ Lead paragraph …                  │
+│ Second paragraph …                │
+│ [ Get in touch ]                  │
+│ ┌───────────────────────────────┐ │
+│ │      PHOTO (full width)       │ │
+│ └───────────────────────────────┘ │
+│ On this site                      │
+│ ┌───────────────────────────────┐ │
+│ │ Education                     │ │
+│ │ KBTU, major, school …         │ │
+│ └───────────────────────────────┘ │
+│ ┌───────────────────────────────┐ │
+│ │ Interests …                   │ │  cards 1-up
+│ └───────────────────────────────┘ │
+│ …                                 │
+│ Last updated · Privacy · ©        │
+└───────────────────────────────────┘
+```
+
+#### 2.3 Education — desktop (1280px)
+```
+┌──────────────────────────────────────────────────────────────────────────────────────────┐
+│  [ sidebar as on Home,   │  Education                                         (h1)       │
+│    "Education" current ] │  I study at KBTU; before that Gymnasium No. 15 …   (lead)     │
+│                          │                                                               │
+│                          │  2024 — present                                               │
+│                          │  ●── UNIVERSITY                                               │
+│                          │  │   Kazakh-British Technical University (KBTU)   (h3)        │
+│                          │  │   School of Information Technology and Engineering         │
+│                          │  │   Major: Information Systems · 3rd year                    │
+│                          │  │                                                            │
+│                          │  │  2011 — 2024                                               │
+│                          │  ●── PREVIOUS SCHOOL                                          │
+│                          │      Gymnasium No. 15, Almaty                                 │
+│                          │                                                               │
+│                          │  Completed subjects (h2)                                      │
+│                          │  ┌──────────────────────────┐ ┌──────────────────────────┐    │
+│                          │  │ Programming Principles…  │ │ Databases                │    │
+│                          │  │ one-sentence description │ │ one-sentence description │    │
+│                          │  └──────────────────────────┘ └──────────────────────────┘    │
+│                          │  ┌──────────────────────────┐ ┌──────────────────────────┐    │
+│                          │  │ Algorithms               │ │ OOP                      │    │
+│                          │  └──────────────────────────┘ └──────────────────────────┘    │
+│                          │  ┌──────────────────────────┐                                 │
+│                          │  │ Computer Networks        │                                 │
+│                          │  └──────────────────────────┘                                 │
+└──────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+#### 2.4 Education — mobile (375px)
+```
+┌───────────────────────────────────┐
+│ (o) Arsen Abilmazhin   [≡ Menu]   │
+│ [ҚАЗ][РУС][ENG]                   │
+├───────────────────────────────────┤
+│ Education                         │
+│ lead …                            │
+│ 2024 — present                    │
+│ ●─ UNIVERSITY                     │
+│ │  KBTU (h3)                      │
+│ │  School of IT and Engineering   │
+│ │  Major: Information Systems     │
+│ │  3rd year                       │
+│ ●─ PREVIOUS SCHOOL  2011 — 2024   │
+│    Gymnasium No. 15, Almaty       │
+│ Completed subjects                │
+│ ┌───────────────────────────────┐ │
+│ │ Programming Principles 1 & 2  │ │
+│ │ description …                 │ │
+│ └───────────────────────────────┘ │
+│ ┌───────────────────────────────┐ │
+│ │ Databases …                   │ │  cards 1-up
+│ └───────────────────────────────┘ │
+│ …                                 │
+└───────────────────────────────────┘
+```
+
+Rendered screenshots of the implemented pages: [`screenshots/`](docs/screenshots/).
+
+### 3. Architecture
+
+**Style:** server-rendered multi-page website, PHP 8 templates, no framework,
+no database. Progressive enhancement: everything works without JavaScript;
+`main.js` only adds the mobile menu toggle, reveal animations and instant form
+feedback.
+
+```
+Browser ──HTTPS──> InfinityFree (Apache + PHP 8)
+                     .htaccess  → HTTPS redirect, deny inc/ & lang/, 404, headers, caching
+                     page.php   → inc/bootstrap.php → inc/i18n.php → lang/{kk|ru|en}.php
+                                                    → inc/header.php / inc/footer.php
+                     assets/    → CSS, JS, fonts, images (static, cached)
+```
+
+Component diagram: [`diagrams/components.mmd`](docs/diagrams/components.mmd)
+
+| Component | Responsibility |
+|---|---|
+| Pages (`index.php`, `education.php`, `subjects.php`, `activities.php`, `projects.php`, `plans.php`, `contact.php`, `404.php`) | Page-specific markup only; every string comes from `t()` |
+| `inc/bootstrap.php` | Config (languages, pages, social links, owner e-mail), security headers, `e()` escaping, loads the other partials |
+| `inc/i18n.php` | Language detection (whitelist), cookie, `t()` (escaped via htmlspecialchars), `t_raw()`, `tl()`; missing key → English fallback + `error_log`; URL builder `page_url()` |
+| `inc/header.php` | `<head>` (title, description, canonical, hreflang), sidebar, navigation, language switcher, `picture()` helper |
+| `inc/footer.php` | Footer, closes the document |
+| `lang/kk.php`, `lang/ru.php`, `lang/en.php` | All user-facing text as PHP arrays with identical keys |
+| `contact.php` (form logic) | Session CSRF token, honeypot, server-side validation, mailto: draft |
+| `assets/` | `style.css` (DESIGN.md tokens), `fonts.css` + Inter woff2, `main.js`, optimised WebP/JPEG images |
+| `.htaccess` | HTTPS, access rules, error pages, headers, caching |
+
+#### 3.1 Page structure
+Every page has the same skeleton (semantic HTML, one `h1`):
+`skip link → <header class="sidebar"> (identity, menu button, language switcher, <nav>, profile links) → <main id="main"> (page content in <section>s with h2) → <footer>`.
+
+#### 3.2 Navigation
+- Main navigation with 7 items on every page, current item marked with
+  `aria-current="page"` (tested, T-08).
+- Desktop ≥ 1024px: sticky left sidebar. Tablet 640–1023px: horizontal nav in
+  the top header. Mobile < 640px: menu button (`aria-expanded`) opens the list;
+  without JS the list is always visible.
+- Every page links to the privacy statement from the footer; Home has cards for
+  all sections; a skip link jumps to `<main>`.
+
+#### 3.4 Storage
+- **No database.** Content is static and small (~140 strings per language).
+- Texts are PHP arrays in `lang/*.php` (`return [...]`), loaded once per request
+  (English loaded additionally only if a key is missing);
+  `tools/check_i18n.php` verifies identical keys in all languages.
+- Visitor data: nothing is stored. The only state is the language cookie and a
+  PHP session holding the CSRF token for the contact form.
+- Source of truth for facts: `docs/content.md`; backup: git repository.
+
+### 4. Design decisions and trade-offs
+
+#### D-1. PHP templates + language arrays vs. static pages per folder vs. JS translation
+| Option | Pros | Cons |
+|---|---|---|
+| **A. PHP templates + `lang/*.php` (chosen)** | One template per page → structure is identical in all languages (Task 5); text separated from markup; correct `<html lang>`, titles and meta per language rendered on the server; works without JS; no build step; PHP is available on InfinityFree | Needs PHP locally to run; small runtime cost per request; URLs use `?lang=` instead of `/kk/` paths |
+| B. Static HTML copies in `/kk/`, `/ru/`, `/en/` | Fastest, works on any host, clean URLs | 3× duplicated markup → layouts drift apart; every change made three times; text mixed with HTML |
+| C. One HTML page, JS swaps text from JSON | Single file, instant switching | Content invisible without JS and to search engines; `<html lang>` and metadata wrong on first load; accessibility tools may read the wrong language |
+
+**Decision:** A — best maintainability (NFR-07) and correct language metadata
+(NFR-09) at the cost of needing PHP.
+
+#### D-2. Contact: links + validated form → mailto vs. a form that sends e-mail from the server
+| Option | Pros | Cons |
+|---|---|---|
+| **A. Profile links + form that validates on the server and opens a mailto: draft (chosen)** | No visitor data stored or sent by the site (privacy, NFR-04); no SMTP password in the repository; works on free InfinityFree where `mail()` is disabled; still exercises server-side validation, CSRF and translated errors | The visitor needs an e-mail app; one extra click; owner gets no message if the visitor doesn't press "send" |
+| B. Form sends e-mail via SMTP (e.g. PHPMailer + Gmail app password) | One-click experience | Requires storing an SMTP secret on the host; spam/abuse risk; extra dependency; free hosting restrictions |
+| C. Third-party form service (Formspree etc.) | Easy | Visitor data goes to a third party; external requests break the "no third parties" rule and CSP |
+| D. Only links, no form | Simplest | No form to test (assignment lists form tests and validation messages) |
+
+**Decision:** A.
+
+#### D-3. Self-hosted font vs. Google Fonts CDN
+Self-hosting Inter (3 woff2 subsets, ~93 KB) avoids sending visitor IPs to a
+third party and keeps CSP `default-src 'self'`; trade-off — fonts must be
+updated manually.
+
+#### D-4. One page per content area (7 pages) vs. fewer pages with anchors
+The first design grouped Subjects/Projects/Plans as anchored sections on 5 pages.
+After review against the brief ("Home, Education, Subjects, Activities, Projects,
+Plans, Contact") it was changed to **7 pages**: each required area has its own URL,
+title and meta description in three languages, which is easier to verify and to
+link. Trade-off — some pages are short (Projects has no public projects yet,
+Plans has two paragraphs), and the menu has 7 items, so on tablets it wraps to
+two lines.
+
+### UML-диаграммы
+
+#### Sitemap — `docs/diagrams/sitemap.mmd`
+
+![Sitemap](docs/diagrams/sitemap.png)
+
+```mermaid
+%% Sitemap — every page has the language switcher (KK | RU | EN) and the same 7-item navigation.
+flowchart TD
+    LS{{"Language switcher on every page<br/>?lang=kk | ru | en → same page"}}
+
+    HOME["Home<br/>/ (index.php)<br/>intro + cards"]
+    EDU["Education<br/>/education.php"]
+    SUBJ["Subjects<br/>/subjects.php"]
+    ACT["Activities<br/>/activities.php"]
+    PRJ["Projects<br/>/projects.php"]
+    PLN["Plans<br/>/plans.php"]
+    CON["Contact<br/>/contact.php"]
+    NF["404<br/>/404.php"]
+
+    HOME --> EDU & SUBJ & ACT & PRJ & PLN & CON
+
+    EDU --> EDU1["KBTU, major, year"] & EDU2["Previous school"]
+    SUBJ --> SUBJ1["5 subjects + descriptions"]
+    ACT --> HOB["Hobbies #hobbies"] & ACH["Achievements #achievements"] & EXT["Extracurricular #extracurricular"]
+    PRJ --> P1["Projects #projects"] & P2["Skills #skills"] & P3["GitHub link"]
+    PLN --> S1["Study #study"] & S2["Career #career"]
+    CON --> LNK["Links #links"] & FRM["Contact form #write"] & PRV["Privacy #privacy"]
+
+    LS -.-> HOME & EDU & SUBJ & ACT & PRJ & PLN & CON & NF
+```
+
+#### Use case: language switching (sequence diagram) — `docs/diagrams/usecase.mmd`
+
+![Use case: language switching (sequence diagram)](docs/diagrams/usecase.png)
+
+```mermaid
+%% Sequence: a visitor switches the language to Kazakh.
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser
+    participant P as index.php
+    participant BS as inc/bootstrap.php
+    participant I as inc/i18n.php
+    participant L as lang/kk.php
+    participant H as inc/header.php + footer.php
+
+    V->>B: Clicks "ҚАЗ" in the language switcher
+    B->>P: GET /?lang=kk (HTTPS)
+    P->>BS: require bootstrap.php
+    BS->>B: (headers) CSP, nosniff, Referrer-Policy
+    BS->>I: require i18n.php → detect_lang()
+    alt lang in whitelist [kk, ru, en]
+        I->>B: Set-Cookie: lang=kk (1 year, HttpOnly, Secure, SameSite=Lax)
+        I->>I: $LANG = "kk"
+    else invalid or missing ?lang
+        I->>I: use cookie → Accept-Language → default "kk"
+    end
+    I->>L: require lang/kk.php
+    L-->>I: array of strings (same keys as ru/en)
+    P->>H: render_header("home"), page body, render_footer()
+    H->>I: t()/te() look-ups, page_url(page, lang)
+    H-->>P: HTML with escaped text
+    P-->>B: 200 OK, <html lang="kk">, hreflang links, switcher (ҚАЗ = aria-current)
+    B-->>V: Same page shown in Kazakh
+    Note over B,I: Next visit without ?lang → cookie "kk" is used
+```
+
+#### Component diagram — `docs/diagrams/components.mmd`
+
+![Component diagram](docs/diagrams/components.png)
+
+```mermaid
+%% Component / class diagram of the PHP site (no framework, no database).
+classDiagram
+    direction LR
+
+    class Pages {
+        <<entry points>>
+        index.php
+        education.php
+        subjects.php
+        activities.php
+        projects.php
+        plans.php
+        contact.php
+        404.php
+    }
+    class Bootstrap {
+        <<inc/bootstrap.php>>
+        +SUPPORTED_LANGS = [kk, ru, en]
+        +PAGES, SOCIAL_LINKS, OWNER_EMAIL
+        +send security headers()
+        +e(string) string
+        +str_length(string) int
+        +is_https() bool
+    }
+    class I18n {
+        <<inc/i18n.php>>
+        +$LANG
+        +$STRINGS
+        +detect_lang() string
+        +t(key) string  «escaped, en fallback + error_log»
+        +tl(key) array
+        +t_raw(key) string
+        +page_url(page, lang) string
+        +absolute_url(path) string
+    }
+    class Header {
+        <<inc/header.php>>
+        +render_header(page)
+        +language_switcher(page) string
+        +picture(name, altKey, w, h) string
+    }
+    class Footer {
+        <<inc/footer.php>>
+        +render_footer()
+    }
+    class LangFiles {
+        <<lang/*.php>>
+        kk.php : array
+        ru.php : array
+        en.php : array
+    }
+    class ContactForm {
+        <<contact.php logic>>
+        +CSRF token (session)
+        +honeypot
+        +validate(name, email, message)
+        +build mailto link
+    }
+    class Assets {
+        <<assets/>>
+        css/style.css, css/fonts.css
+        js/main.js
+        fonts/inter-var-*.woff2
+        img/*.webp, *.jpg, favicon.svg
+    }
+    class Htaccess {
+        <<.htaccess>>
+        HTTPS redirect
+        deny inc/ and lang/
+        ErrorDocument 404
+        security + cache headers
+    }
+
+    Pages ..> Bootstrap : require
+    Bootstrap ..> I18n : require
+    Bootstrap ..> Header : require
+    Bootstrap ..> Footer : require
+    I18n ..> LangFiles : loads one by $LANG
+    Header ..> I18n : uses t(), page_url()
+    Footer ..> I18n : uses t()
+    Pages ..> ContactForm : contact.php only
+    Header ..> Assets : links CSS, JS, fonts, images
+    Htaccess ..> Pages : routes, protects
+    Htaccess ..> Assets : caching
+```
+
+
+## 4. Реализация и AI-workflow (T4, T7)
+
+### 4.1 Реализация
+
+**[НЕ ЗАПОЛНЕНО]**
+
+### 4.2 AI-workflow (журнал запросов, ≥ 6 обменов)
+
+**[НЕ ЗАПОЛНЕНО]**
+
+
+## 5. Мультиязычность (T5)
+
+*Источник: `docs/design.md` §3.3*
+
+### 3.3 Language switching
+Sequence diagram: [`diagrams/usecase.mmd`](docs/diagrams/usecase.mmd)
+
+1. Each switcher item is a **real link to the same page** in another language:
+   `/education.php?lang=kk` — works without JS, can be bookmarked and shared.
+2. `detect_lang()` order: `?lang=` → cookie `lang` → `Accept-Language` header
+   → default `kk`.
+3. **Whitelist:** only `kk | ru | en` are accepted (`in_array(..., true)`); any
+   other value is ignored, so the value can never reach a file path
+   (`lang/{$LANG}.php`) unchecked.
+4. A valid `?lang=` sets the cookie `lang` (1 year, `HttpOnly`, `Secure` on
+   HTTPS, `SameSite=Lax`) so later pages keep the language (T-07).
+5. All internal links carry `?lang=` of the current language; `<html lang>`,
+   `<title>`, meta description, `og:locale`, `hreflang` alternates and the
+   canonical URL are set per language.
+
+
+## 6. Тестирование и трассируемость (T6)
+
+*Источник: `docs/tests.md`*
+
+Source of requirements: [`requirements.md`](docs/requirements.md) (FR-01…FR-12, NFR-01…NFR-09,
+US-01…US-08, AC-01…AC-14).
+
+**Environments**
+- **L** — local: `php -S localhost:8000 -t site` (PHP 8.3), Windows 11.
+- **D** — deployed: `https://TODO.freedev.app` (InfinityFree).
+
+**Automated checks** (run before every release, results in `docs/test-results/`):
+- `node tests/e2e.cjs` — browser tests T-01…T-19 (Edge/Chromium + axe-core);
+- `php tests/check_i18n.php` — language whitelist, escaping, English fallback;
+- `php tools/check_i18n.php` — missing / extra / untranslated keys.
+
+The columns **Actual result**, **Pass/Fail** and **Evidence** are filled in by the
+owner during manual testing (screenshots → `docs/screenshots/`).
+
+---
+
+### 1. Test cases
+
+#### TC-01 — Home page: introduction and language selector
+- **Req:** AC-01 · US-01 · FR-01, FR-02
+- **Env:** L, D
+- **Steps:** 1) Open `/` in a fresh private window. 2) Look at the first screen.
+- **Expected:** Name, photo, `h1` greeting, 2 introduction paragraphs, "Get in touch" button and cards for all 6 sections are visible; the language selector ҚАЗ · РУС · ENG is visible without opening any menu (desktop and mobile).
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-02 — Navigation on every page
+- **Req:** AC-01 · US-01 · FR-12, NFR-02
+- **Env:** L, D
+- **Steps:** 1) On each of the 7 pages click every item of the main menu. 2) Check which item is highlighted. 3) Count clicks from any page to any section.
+- **Expected:** 7 menu items on every page; every link opens the right page (HTTP 200); exactly one item is highlighted and has `aria-current="page"`; any section is reachable in ≤ 2 clicks.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-03 — Switching between three languages from every page
+- **Req:** AC-02 · US-02 · FR-02, NFR-09
+- **Env:** L, D
+- **Steps:** For each of the 7 pages: 1) open it in RU; 2) click ҚАЗ; 3) click ENG; 4) click РУС.
+- **Expected:** After every click the **same page** opens in the selected language; all text (menu, headings, buttons, footer, `<title>`) is in that language; `<html lang>` = `kk` / `ru` / `en`; the active language is highlighted. 21 page × language combinations without untranslated text.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-04 — Chosen language is remembered
+- **Req:** AC-03 · US-02 · FR-03
+- **Env:** L, D
+- **Steps:** 1) Open `/?lang=en`. 2) Open `/plans.php` by typing the URL **without** `?lang`. 3) Close the tab, open `/` again.
+- **Expected:** Steps 2 and 3 show English (cookie `lang=en`, 1 year, HttpOnly, SameSite=Lax).
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-05 — Education and Subjects content
+- **Req:** AC-04, AC-05 · US-03 · FR-04, FR-05
+- **Env:** L, D
+- **Steps:** 1) Open Education in each language. 2) Open Subjects in each language. 3) Compare with `docs/content.md`.
+- **Expected:** KBTU, School of IT and Engineering, Information Systems, 3rd year, 2024 — present, Gymnasium No. 15 Almaty 2011—2024 are shown; 5 subjects each have a one-sentence description; no fact that is not in `content.md`.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-06 — Activities, Projects and Plans content
+- **Req:** AC-06, AC-07 · US-04, US-05 · FR-06, FR-07
+- **Env:** L, D
+- **Steps:** 1) Open Hobbies & achievements, Projects, Plans in each language.
+- **Expected:** Cooking/baking text + photo, grant 2023 text + photo with caption, extracurricular statement; skills with source course; GitHub link opens `github.com/Xazaart` in a new tab; Plata backend-developer goal shown.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-07 — Links (internal, external, contact)
+- **Req:** AC-08 · US-06 · FR-08, NFR-02
+- **Env:** L, D
+- **Steps:** 1) On Contact click e-mail, Telegram, Instagram, GitHub. 2) Click the profile links in the sidebar. 3) Click the Home cards and the "Privacy" link in the footer. 4) Run a link checker (e.g. W3C Link Checker) on the deployed site.
+- **Expected:** `mailto:abilmazinarsen@gmail.com` opens the mail app; Telegram → `t.me/Xazzart`, Instagram → `instagram.com/xazaart`, GitHub → `github.com/Xazaart`, external links open in a new tab; no broken links.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-08 — Responsive layout at 375 / 768 / 1280 px
+- **Req:** AC-11 · US-07 · NFR-01
+- **Env:** L, D (DevTools device toolbar + real phone)
+- **Steps:** 1) Open each page at 375 px, 768 px and 1280 px width. 2) Scroll to the bottom. 3) Rotate the phone.
+- **Expected:** No horizontal scrolling; 375 px — top bar with menu button, switcher visible, cards 1 per row; 768 px — horizontal menu, cards 2 per row; 1280 px — sticky left sidebar, content ≤ 720 px; images scale, text readable without zoom.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-09 — Mobile menu
+- **Req:** AC-11 · US-07 · NFR-01, NFR-03
+- **Env:** L, D (375 px)
+- **Steps:** 1) Tap "Menu". 2) Tap a menu item. 3) Open the menu again and press Esc (keyboard) / tap "Menu" again.
+- **Expected:** The menu opens and closes; `aria-expanded` switches `true`/`false`; Esc closes it and focus returns to the button; with JavaScript disabled the menu is always visible.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-10 — Contact form: empty fields (three languages)
+- **Req:** AC-09 · US-06 · FR-09, NFR-03
+- **Env:** L, D
+- **Steps:** For KK, RU and EN: 1) open Contact; 2) press the submit button without filling anything; 3) repeat with JavaScript disabled.
+- **Expected:** Errors appear under each field in the **current language** (KK «Атыңызды енгізіңіз.», RU «Введите ваше имя.», EN «Please enter your name.»); fields get a red border and `aria-invalid="true"`; focus moves to the first invalid field; without JS the server shows the same messages plus an error summary.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-11 — Contact form: invalid e-mail and length limits
+- **Req:** AC-09 · US-06 · FR-09, NFR-05
+- **Env:** L, D
+- **Steps:** 1) Name `A`, e-mail `not-an-email`, message `short`. 2) Submit with JS on, then with JS off. 3) Name of 81 characters.
+- **Expected:** Messages: name 2–80 characters, valid e-mail (example name@example.com), message 10–2000 characters — in the current language; entered values are kept after the server round-trip.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-12 — Contact form: valid submission and honeypot
+- **Req:** AC-10 · US-06 · FR-09, NFR-04, NFR-05
+- **Env:** L, D
+- **Steps:** 1) Fill valid name, e-mail, message → submit. 2) Click "Open e-mail draft". 3) In DevTools make the hidden field `website` visible, fill it, submit valid data. 4) Send a POST without the `csrf` field (e.g. `curl -d "name=Bot&email=b@example.com&message=hello world"`).
+- **Expected:** 1–2) Success message; the mail app opens with recipient, subject and message prefilled; nothing is stored on the server (no files/DB). 3) Honeypot: the page shows success but the link contains no message. 4) Response contains "The form has expired" — no success.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-13 — Keyboard navigation and visible focus
+- **Req:** AC-12 · US-07 · NFR-03
+- **Env:** L, D
+- **Steps:** 1) Load Home, press Tab. 2) Press Enter on "Skip to content". 3) Tab through the whole page, the language switcher and the form; submit the form with Enter.
+- **Expected:** First Tab shows "Skip to content"; Enter moves focus to `<main>`; every link/button/field shows a clearly visible teal focus outline; order is logical; no keyboard trap; touch targets ≥ 44 × 44 px.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-14 — Alt text, contrast, Lighthouse Accessibility ≥ 90
+- **Req:** AC-12 · US-07 · NFR-03
+- **Env:** D (Chrome DevTools → Lighthouse, mode "Navigation", Mobile and Desktop)
+- **Steps:** 1) Run Lighthouse (Accessibility, Performance, Best Practices, SEO) on Home, Activities and Contact. 2) Inspect every `<img>` for `alt`. 3) Check text contrast with DevTools colour picker or WebAIM Contrast Checker.
+- **Expected:** Accessibility ≥ 90 on all three pages; all images have meaningful translated `alt`; text contrast ≥ 4.5 : 1 (body 12.3 : 1, links 5.5 : 1 per DESIGN.md).
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-15 — Browser compatibility
+- **Req:** US-07 · NFR-08
+- **Env:** D — Chrome (desktop), Firefox (desktop), Safari on iPhone **or** Chrome on Android
+- **Steps:** In each browser open Home, Activities, Contact; switch language; open the mobile menu (phone); submit an empty form.
+- **Expected:** Same layout and behaviour in all browsers; fonts (Inter) load; images (WebP or JPEG fallback) show; form messages work.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-16 — Error handling: 404 page
+- **Req:** AC-14 · US-08 · FR-11
+- **Env:** L (`/404.php`), D (any unknown URL)
+- **Steps:** 1) Open `/does-not-exist` and `/abc/def.php`. 2) Switch language on the 404 page. 3) Open `/inc/bootstrap.php` and `/lang/kk.php`.
+- **Expected:** HTTP 404 with the styled, translated "Page not found" page and a link home (also from nested paths — CSS/images load); internal folders return 404, no PHP source or text arrays are shown.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-17 — Error handling: invalid `?lang=` values
+- **Req:** AC-02 · US-02 · NFR-05
+- **Env:** L, D
+- **Steps:** Open `/?lang=xx`, `/?lang=../../etc/passwd`, `/education.php?lang=<script>alert(1)</script>`, `/?lang[]=kk`.
+- **Expected:** No error, no warning, no file disclosure; the value is ignored and the page is shown in the cookie / browser / default language; nothing from the parameter appears unescaped in the HTML.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-18 — Privacy statement
+- **Req:** AC-13 · US-08 · FR-10, NFR-04
+- **Env:** L, D
+- **Steps:** On every page click "Privacy" in the footer, in all three languages.
+- **Expected:** Contact page opens at `#privacy`; 5 statements in the current language (no trackers, technical cookies only, form stores nothing, hosting logs, no phone/address/grades).
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-19 — Security: escaping and headers
+- **Req:** US-08 · NFR-05
+- **Env:** L, D
+- **Steps:** 1) Submit `<script>alert(1)</script>` as name and `"><img src=x onerror=alert(1)>` as message with an invalid e-mail. 2) DevTools → Network → response headers of `/`.
+- **Expected:** 1) No alert; the text is shown literally inside the field. 2) `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY` present.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-20 — Deployed site: HTTPS and redirect from HTTP
+- **Req:** AC-14 · US-08 · NFR-05
+- **Env:** D
+- **Steps:** 1) Open `http://<subdomain>/` and `http://<subdomain>/contact.php?lang=kk`. 2) Click the padlock → certificate.
+- **Expected:** Both redirect (301) to the `https://` URL with the same path and query; valid certificate, no mixed-content warnings in the console.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-21 — Deployed site: Cyrillic and Kazakh letters
+- **Req:** AC-02 · US-02 · NFR-09
+- **Env:** D
+- **Steps:** 1) Open the KK version of every page. 2) Find the letters ә ғ қ ң ө ұ ү һ і (e.g. «Арсен Әбілмәжін», «Қызығушылық», «Ақпараттық жүйелер»). 3) View page source → `<meta charset>`; Network → `Content-Type`.
+- **Expected:** All letters render in the Inter font (no boxes "□" or question marks); `charset=UTF-8` in header and meta; RU text renders correctly.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-22 — Deployed site: all resources load (no 404)
+- **Req:** NFR-06 · Definition of Done
+- **Env:** D
+- **Steps:** DevTools → Network (Disable cache) → reload every page; filter by status 4xx/5xx; check the Console.
+- **Expected:** All CSS, JS, fonts, images, favicon return 200/304; no console errors; each page ≤ 1 MB transferred.
+
+| Actual result | Pass/Fail | Evidence (screenshot) |
+|---|---|---|
+| | | |
+
+#### TC-23 — Manual user test with another person
+- **Req:** all US · Task 6 ("at least one other person")
+- **Env:** D, tester's own phone
+- **Steps:** Give the URL only. Tasks: 1) find where Arsen studied before KBTU; 2) switch the site to Kazakh; 3) find his GitHub; 4) send him a message via the form. Observe silently, note problems.
+- **Expected:** All 4 tasks completed without help; problems noted in the defect log.
+
+| Tester (initials) | Date | Actual result | Pass/Fail | Evidence |
+|---|---|---|---|---|
+| | | | | |
+
+---
+
+### 2. Traceability (AC → US → FR/NFR → TC → result)
+
+"Automated result" = output of `tests/e2e.cjs` / `tests/check_i18n.php` on **L**, 06.12.2026
+(see `docs/test-results/e2e-results-local.json`). "Manual result" — filled in by the owner.
+
+| AC | US | FR / NFR | Test cases | Automated result (L) | Manual result (L/D) |
+|---|---|---|---|---|---|
+| AC-01 | US-01 | FR-01, FR-12, NFR-02 | TC-01, TC-02 | PASS — T-01, T-08 | |
+| AC-02 | US-02 | FR-02, NFR-09 | TC-03, TC-17, TC-21 | PASS — T-02, T-06; check_i18n 6/6 | |
+| AC-03 | US-02 | FR-03 | TC-04 | PASS — T-07 | |
+| AC-04 | US-03 | FR-04 | TC-05 | PASS — T-01/T-02 (page renders, no missing keys); content — manual | |
+| AC-05 | US-03 | FR-05 | TC-05 | PASS — T-01/T-02; content — manual | |
+| AC-06 | US-04 | FR-06 | TC-06 | PASS — T-04 (photos load) | |
+| AC-07 | US-05 | FR-07 | TC-06, TC-07 | PASS — T-01, T-08 | |
+| AC-08 | US-06 | FR-08 | TC-07 | — (external sites: manual) | |
+| AC-09 | US-06 | FR-09, NFR-03 | TC-10, TC-11 | PASS — T-12 (JS, kk), T-13 (server, ru) | |
+| AC-10 | US-06 | FR-09, NFR-04, NFR-05 | TC-12, TC-19 | PASS — T-15, T-16, T-14 | |
+| AC-11 | US-07 | NFR-01 | TC-08, TC-09 | PASS — T-03 (360/768/1366), T-09 | |
+| AC-12 | US-07 | NFR-03 | TC-13, TC-14 | PASS — T-10, T-11, T-05 (axe 0 violations) | |
+| AC-13 | US-08 | FR-10, NFR-04 | TC-18 | — (manual) | |
+| AC-14 | US-08 | FR-11, NFR-05 | TC-16, TC-20 | PASS — T-17 (404, internals), T-18 (headers); HTTPS redirect — D only | |
+
+Coverage of the remaining requirements:
+
+| Requirement | Test cases |
+|---|---|
+| NFR-06 Performance | TC-14 (Lighthouse), TC-22; automated T-19 (max page 94 KB) |
+| NFR-07 Maintainability | `tools/check_i18n.php` (identical keys), code review `docs/prerelease-review.md` |
+| NFR-08 Compatibility | TC-15 |
+| — Manual user test | TC-23 |
+
+**All 14 acceptance criteria are covered by at least one test case.**
+
+---
+
+### 3. Defect log
+
+Severity: **Critical** (site/feature unusable, security) · **Major** (requirement not met) ·
+**Minor** (cosmetic / small deviation).
+
+Defects already found and fixed during development:
+
+| ID | Description | Severity | Found in | Fix (commit) | Re-test |
+|---|---|---|---|---|---|
+| DEF-01 | Mobile header (name + menu + language switcher) wider than 390 px → horizontal scroll | Major | TC-08 (screenshot review) | Switcher moved to a second row on mobile; grid `minmax(0,1fr)` — `3e928b4` | PASS — T-03 |
+| DEF-02 | axe-core `label-content-name-mismatch`: menu button `aria-label` «Мәзірді ашу» differs from visible text «Мәзір» | Minor | TC-14 (axe) | `aria-label` removed, visible label used — `3e928b4` | PASS — T-05 |
+| DEF-03 | Grant photo 236 KB > NFR-06 limit of 200 KB per image | Minor | TC-22 | Re-encoded to 193 KB — `3e928b4` | PASS — T-19 |
+| DEF-04 | `includes/` and `lang/` returned HTTP 200 on the local server (no `.htaccess`) | Major | TC-16 | PHP guard → 404 in every internal file — `f45b0a2` | PASS — T-17 |
+| DEF-05 | After renaming to `activities.php`, photo `alt` pointed to old keys → alt showed `[interests.hobby_alt]` | Major | TC-14 / T-02 extended | Keys fixed; test now also checks alt/title/meta — `14e96c1` | PASS — T-02 |
+| DEF-06 | Same section named differently in menu and page title (Хобби и достижения vs Интересы) | Minor | TC-03 | Terminology unified — `ed0b017` | PASS — tools/check_i18n |
+| DEF-07 | Texts contained claims not in content.md (e.g. "future projects will be on GitHub") | Major | TC-05, TC-06 | Shortened to owner's facts — `f1d0279` | PASS — manual review |
+
+Template for new defects:
+
+| ID | Description | Severity | Found in TC | Fix (commit) | Re-test (date, result) |
+|---|---|---|---|---|---|
+| DEF-08 | | | | | |
+| DEF-09 | | | | | |
+| DEF-10 | | | | | |
+
+
+## 7. Агентное ревью (T7)
+
+*Источник: `docs/review.md`*
+
+**Reviewer:** AI agent (Claude Code, Claude Opus 5.5), role "strict code reviewer".
+**Scope:** the whole repository at commit `680c6e8`, checked against `docs/requirements.md`.
+**Rule:** report only, no fixes. The owner decides what happens to each finding (last column).
+**Method:** read every PHP/JS/CSS/.htaccess file; ran the local server
+(`php -S localhost:8000 -t site`), `curl` on all pages, `php tests/check_i18n.php`,
+`php tools/check_i18n.php`, `node tests/e2e.cjs` (19/19 PASS, see R-02 for why that is misleading).
+
+Severity: **high** = requirement broken or security impact · **medium** = partial compliance or
+a real risk on the host · **low** = quality / hygiene.
+
+### 1. Findings
+
+| ID | Axis | Sev. | File : line | Evidence | Proposed fix | Owner decision |
+|---|---|---|---|---|---|---|
+| R-01 | Requirements | **high** | `site/inc/footer.php:11` | `date_creat(LAST_UPDATED)` is a typo of `date_create`. Every page ends with `Fatal error: Uncaught Error: Call to undefined function date_creat()` (seen with `curl -s "http://localhost:8000/?lang=en" \| tail`). The footer, its "Privacy" link and `</main></body></html>` are never output. Introduced in commit `14e96c1`. Breaks **AC-13 / FR-10** (privacy link in footer) and leaves invalid HTML on every page. | Change to `date_create(...)`, or drop the variable and use `substr(LAST_UPDATED, 0, 4)`. | |
+| R-02 | Maintainability (tests) | **high** | `tests/e2e.cjs:72` | The e2e suite passed 19/19 while every page had a fatal error. It checks only `[key]` placeholders, `lang`, overflow, images and axe. It never checks for PHP errors or for the footer. `docs/prerelease-review.md:71` and `docs/tests.md` (traceability) report these results as evidence. | Add a check to T-01/T-02 that the body contains no `Fatal error`/`Warning:`/`Notice:` and that `footer.site-footer a[href*="#privacy"]` exists. Add a test for AC-13. Re-run and update the reported results. | |
+| R-03 | Security | **medium** | `site/inc/bootstrap.php:6` (whole `site/`) | No `ini_set('display_errors', '0')` / `error_reporting` anywhere. R-01 shows the result: the error is printed to visitors with the absolute server path (`C:\Users\…\site\inc\footer.php`). On InfinityFree the setting depends on the account's PHP config, so the code does not guarantee NFR-05 "no disclosure". | At the top of `bootstrap.php`: `ini_set('display_errors', '0'); ini_set('log_errors', '1');`. Optionally also `php_flag display_errors off` in `.htaccess`. | |
+| R-04 | Security | **medium** | `site/inc/bootstrap.php:40-45`, `site/.htaccess:22` | No `Strict-Transport-Security` header. The HTTPS redirect (`.htaccess:12`) does not stop SSL stripping on the first visit. NFR-05 asks for "HTTPS only". | After HTTPS works on the deployed site, send `Strict-Transport-Security: max-age=31536000` only when `is_https()`. Do not add `preload` on a shared free subdomain. | |
+| R-05 | Requirements (docs) | **medium** | `docs/requirements.md:53-54, 87-90` | FR-05, FR-06, FR-07, AC-05, AC-06 and AC-07 still name the old pages "Education page lists subjects", "Interests page", "Skills & plans page". The site has 7 pages (Subjects, Activities, Projects, Plans). The traceability in `docs/tests.md` therefore points to pages that no longer exist under those names. | Update the FR/AC wording to the 7-page structure, then record the change in §10 "Changes after iterations". | |
+| R-06 | Requirements (evidence) | **medium** | `docs/requirements.md:66, 69, 71` | Three measurable NFRs have no evidence yet: Lighthouse Accessibility ≥ 90, Lighthouse Performance ≥ 85 (only axe and page weight are automated), and Firefox / mobile Safari (only Edge was tested). | Run TC-14 and TC-15 on the deployed site and fill in the evidence. Until then these NFRs are **not verified**. | |
+| R-07 | Requirements (docs) | low | `docs/tests.md:280` | Says "T-19 (max page 94 KB)". The latest T-19 output shows `/activities.php=230KB`. The NFR-06 limit (≤ 1 MB) is still met, but the stated number is wrong. | Replace it with the actual value from `docs/test-results/e2e-results-local.json`. | |
+| R-08 | Requirements / tests | low | `tests/e2e.cjs:27` | NFR-01 says "no horizontal scrolling from **320px**". The smallest automated viewport is 360 px, and TC-08 uses 375 px. 320 px is untested. | Add a 320 px viewport to the T-03 overflow check. | |
+| R-09 | Accessibility | low | `site/education.php:21, 23` | The hidden `<dt>` labels do not match their `<dd>`. "University" labels the school/faculty name, and "2024 — present" labels "3rd year". A screen reader reads "2024 — present: 3rd year". | Use real labels (`School`, `Year of study`) as new translation keys, or replace the `dl` with plain paragraphs. | |
+| R-10 | Accessibility | low | `site/education.php:13`, `site/subjects.php:13` | A visually hidden `<h2>` repeats the `<h1>` text, so the heading list reads "Education / Education". | Remove the hidden `h2`, and drop `aria-labelledby` or point it at the `h1`. | |
+| R-11 | Accessibility | low | `site/inc/header.php:46` | Language links have both `title="Қазақша"` and a visually hidden "Қазақша". Some screen readers announce the name twice. The `title` tooltip is also unreachable by keyboard. | Remove the `title` attribute. The accessible name already comes from the hidden span. | |
+| R-12 | Accessibility | low | `site/assets/css/style.css:280` | The sidebar social links (`.social a`, 14 px text) have no minimum target size. Every other control is ≥ 44 px (DESIGN.md rule). This passes WCAG 2.1 AA but breaks the project's own rule. | Add `display:inline-flex; min-height:44px; align-items:center` to `.social a`. | |
+| R-13 | Security | low | `site/inc/bootstrap.php:49-50`, `site/inc/i18n.php:199` | `is_https()` trusts a client-supplied `X-Forwarded-Proto`. `absolute_url()` builds canonical/hreflang URLs from the `Host` header (characters are filtered, the value is not). Impact is limited to the requester's own response, and there is no shared cache. | Put the public origin in a constant, e.g. `SITE_URL`, after deployment and use it in `absolute_url()`. Keep the `X-Forwarded-Proto` check, since InfinityFree needs it, and document why. | |
+| R-14 | Maintainability | low | `site/inc/i18n.php:73, 80`; `site/inc/header.php:63` | State is passed through globals (`$LANG`, `$STRINGS`, `$FALLBACK`, `$PAGE`). `render_header()` now also writes `$PAGE` as a side effect. This works but is implicit, and `lang_url()` silently falls back to `home` if called before `render_header()`. | Acceptable at this size. Alternatively use a small `final class I18n` with static state. At minimum, document the call order in AGENTS.md. | |
+| R-15 | Maintainability | low | `site/.htaccess:22-25` + `site/inc/bootstrap.php:41-45` | The security headers are defined twice, and CSP exists only in PHP, so static files get no CSP. Two sources of truth can drift. | Keep one list, e.g. only `.htaccess` with `Header always set` including CSP, with PHP as a fallback guarded by a comment. Or accept the duplication and note it in `AGENTS.md`. | |
+| R-16 | Maintainability | low | `site/.htaccess:40-45` | The second `<FilesMatch "^\.htaccess$">` is dead config: `^\.` in the first block already covers `.htaccess`. | Delete lines 43-45. | |
+| R-17 | Maintainability (docs) | low | `AGENTS.md:37-39` | The structure lists `docs/ai-log.md`, `docs/review.md` and `docs/reflection.md`. Two of them do not exist yet. | Create them (planned T7/T8) or mark them "to be added". | |
+
+### 2. Requirement status (axis 1)
+
+✅ met · ⚠ partly / not verified · ❌ not met
+
+| ID | Status | Note |
+|---|---|---|
+| FR-01, AC-01 | ✅ | Home: name, photo, intro, cards for all sections |
+| FR-02, AC-02 | ✅ | Same page in kk/ru/en, correct `<html lang>` (T-02, T-06) |
+| FR-03, AC-03 | ✅ | `?lang=` in URL + 1-year cookie (T-07) |
+| FR-04, AC-04 | ✅ | Education page |
+| FR-05, AC-05 | ✅ / ⚠ | Content is present, but on Subjects, not on Education as the text says (R-05) |
+| FR-06, AC-06 | ✅ / ⚠ | Content is present, on Activities (R-05) |
+| FR-07, AC-07 | ✅ / ⚠ | Split between Projects and Plans (R-05) |
+| FR-08, AC-08 | ✅ | Contact links. External targets: manual TC-07 |
+| FR-09, AC-09, AC-10 | ✅ | Server + JS validation, translated messages, input kept, CSRF, honeypot, mailto, no storage |
+| FR-10, AC-13 | ❌ | Privacy text on Contact exists, but the footer link is never rendered (R-01) |
+| FR-11, AC-14 (404) | ✅ | 404 with translated text and status 404 (the 404 page itself also hits R-01) |
+| AC-14 (HTTPS) | ⚠ | Redirect rule exists; can only be verified after deployment (TC-20) |
+| FR-12 | ✅ | Navigation + `aria-current` on all pages (T-08) |
+| NFR-01, AC-11 | ✅ / ⚠ | No overflow at 360/768/1366 px; 320 px untested (R-08) |
+| NFR-02 | ✅ | All sections ≤ 1 click via the menu |
+| NFR-03, AC-12 | ⚠ | axe 0 violations, skip link, focus, alt, contrast OK; Lighthouse not run (R-06); minor issues R-09…R-12 |
+| NFR-04 | ✅ | No phone/address/grades, no third-party requests, nothing stored |
+| NFR-05 | ⚠ | Escaping, validation, CSRF, headers OK; error disclosure (R-03), no HSTS (R-04) |
+| NFR-06 | ⚠ | Page ≤ 1 MB, images ≤ 200 KB; Lighthouse Performance not run (R-06) |
+| NFR-07 | ✅ | 154 identical keys in 3 languages, shared partials, AGENTS.md |
+| NFR-08 | ⚠ | Only Edge/Chromium tested (R-06); works without JS (T-13) |
+| NFR-09 | ⚠ | UTF-8 header + meta, Kazakh glyphs covered by font; deployed check pending (TC-21) |
+
+### 3. Security checks with no findings
+- **XSS:** every output goes through `t()` / `e()`. The form payload `<script>` is rendered as text (T-14).
+- **Include by user input:** only `lang/<whitelisted>.php` is included (`i18n.php:76`). `?lang=../../etc/passwd`, `?lang=xx`, `?lang=<script>` and `?lang[]=` are ignored.
+- **Internal folders:** `inc/` and `lang/` return 404, both through `.htaccess` and through PHP guards.
+- **Secrets:** none in the repository (`git grep` for password/token/api_key/ftp).
+- **Honeypot and CSRF:** present. A request without a token is rejected (T-16).
+
+
+## 8. Запуск (T8)
+
+| Пункт | Значение |
+|---|---|
+| Публичный URL | **[НЕ ЗАПОЛНЕНО]** |
+| Хэш коммита релиза | **[НЕ ЗАПОЛНЕНО]** |
+| Дата запуска | **[НЕ ЗАПОЛНЕНО]** |
+| Скриншоты задеплоенного сайта | **[НЕ ЗАПОЛНЕНО]** |
+| Ограничения | **[НЕ ЗАПОЛНЕНО]** |
+
+
+## 9. Рефлексия
+
+**[НЕ ЗАПОЛНЕНО]** — файл `docs/reflection.md` отсутствует.
+
+
+## Приложение: лицензии
+
+*Источник: `docs/design.md` §5*
+
+### 5. Reused components and licences
+
+| Component | Used for | Licence | Location / credit |
+|---|---|---|---|
+| VoltAgent/awesome-design-md (`notion` DESIGN.md) | Basis for `DESIGN.md` tokens and rules (adapted, brand removed) | MIT | README → Credits |
+| Inter typeface (Rasmus Andersson) | All text, incl. Kazakh Cyrillic | SIL OFL 1.1 | `site/assets/fonts/`, `fonts.css` header |
+| Icons | **None used** (text links, CSS-only menu icon). If added: Lucide | ISC | — |
+| PHP 8 standard library | Runtime | PHP License | — |
+| puppeteer-core (dev only, not deployed) | Automated browser tests | Apache-2.0 | `tests/e2e.cjs` |
+| axe-core (dev only, not deployed) | Accessibility checks | MPL-2.0 | `tests/e2e.cjs` |
+| Mermaid (dev only, not deployed) | Rendering diagrams | MIT | `docs/diagrams/` |
+| Own code | Templates, CSS, JS | MIT | `LICENSE` |
+| Own photos and texts | Content | © Arsen Abilmazhin | `LICENSE` note |
