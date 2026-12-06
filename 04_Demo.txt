@@ -8,7 +8,7 @@ LIVE SITE (HTTPS, InfinityFree free subdomain)
 SOURCE CODE
   https://github.com/Xazaart/tsis01-personal-site   (branch main)
   Release tag:     v1.0
-  Final commit:    the commit tagged v1.0
+  Final commit:    de03d42ced18697db99b028169387fa0b9554984 (tag v1.0)
   Deployed commit: 4f416be (last commit that changed site/; every later commit changes only documents,
                    so the files on the server are identical to site/ in the final commit)
 
