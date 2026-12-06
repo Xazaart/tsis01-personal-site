@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:8000",
-  "date": "2026-12-06T12:41:34.657Z",
+  "date": "2026-12-06T13:02:17.186Z",
   "results": [
     {
       "id": "T-01",
@@ -100,7 +100,7 @@
     },
     {
       "id": "T-17",
-      "name": "404 page returns 404 with translated text; includes/ and lang/ not accessible",
+      "name": "404 page returns 404 with translated text; inc/ and lang/ not accessible",
       "pass": true,
       "details": "status=404 h1=Страница не найдена internal=404,404"
     },

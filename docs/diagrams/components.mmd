@@ -1,0 +1,82 @@
+%% Component / class diagram of the PHP site (no framework, no database).
+classDiagram
+    direction LR
+
+    class Pages {
+        <<entry points>>
+        index.php
+        education.php
+        interests.php
+        plans.php
+        contact.php
+        404.php
+    }
+    class Bootstrap {
+        <<inc/bootstrap.php>>
+        +SUPPORTED_LANGS = [kk, ru, en]
+        +PAGES, SOCIAL_LINKS, OWNER_EMAIL
+        +send security headers()
+        +e(string) string
+        +str_length(string) int
+        +is_https() bool
+    }
+    class I18n {
+        <<inc/i18n.php>>
+        +$LANG
+        +$STRINGS
+        +detect_lang() string
+        +t(key) string
+        +tl(key) array
+        +te(key) string
+        +page_url(page, lang) string
+        +absolute_url(path) string
+    }
+    class Header {
+        <<inc/header.php>>
+        +render_header(page)
+        +language_switcher(page) string
+        +picture(name, altKey, w, h) string
+    }
+    class Footer {
+        <<inc/footer.php>>
+        +render_footer()
+    }
+    class LangFiles {
+        <<lang/*.php>>
+        kk.php : array
+        ru.php : array
+        en.php : array
+    }
+    class ContactForm {
+        <<contact.php logic>>
+        +CSRF token (session)
+        +honeypot
+        +validate(name, email, message)
+        +build mailto link
+    }
+    class Assets {
+        <<assets/>>
+        css/style.css, css/fonts.css
+        js/main.js
+        fonts/inter-var-*.woff2
+        img/*.webp, *.jpg, favicon.svg
+    }
+    class Htaccess {
+        <<.htaccess>>
+        HTTPS redirect
+        deny inc/ and lang/
+        ErrorDocument 404
+        security + cache headers
+    }
+
+    Pages ..> Bootstrap : require
+    Bootstrap ..> I18n : require
+    Bootstrap ..> Header : require
+    Bootstrap ..> Footer : require
+    I18n ..> LangFiles : loads one by $LANG
+    Header ..> I18n : uses t(), page_url()
+    Footer ..> I18n : uses t()
+    Pages ..> ContactForm : contact.php only
+    Header ..> Assets : links CSS, JS, fonts, images
+    Htaccess ..> Pages : routes, protects
+    Htaccess ..> Assets : caching

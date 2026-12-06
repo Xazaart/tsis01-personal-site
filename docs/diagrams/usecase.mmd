@@ -1,0 +1,30 @@
+%% Sequence: a visitor switches the language to Kazakh.
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser
+    participant P as index.php
+    participant BS as inc/bootstrap.php
+    participant I as inc/i18n.php
+    participant L as lang/kk.php
+    participant H as inc/header.php + footer.php
+
+    V->>B: Clicks "ҚАЗ" in the language switcher
+    B->>P: GET /?lang=kk (HTTPS)
+    P->>BS: require bootstrap.php
+    BS->>B: (headers) CSP, nosniff, Referrer-Policy
+    BS->>I: require i18n.php → detect_lang()
+    alt lang in whitelist [kk, ru, en]
+        I->>B: Set-Cookie: lang=kk (1 year, HttpOnly, Secure, SameSite=Lax)
+        I->>I: $LANG = "kk"
+    else invalid or missing ?lang
+        I->>I: use cookie → Accept-Language → default "kk"
+    end
+    I->>L: require lang/kk.php
+    L-->>I: array of strings (same keys as ru/en)
+    P->>H: render_header("home"), page body, render_footer()
+    H->>I: t()/te() look-ups, page_url(page, lang)
+    H-->>P: HTML with escaped text
+    P-->>B: 200 OK, <html lang="kk">, hreflang links, switcher (ҚАЗ = aria-current)
+    B-->>V: Same page shown in Kazakh
+    Note over B,I: Next visit without ?lang → cookie "kk" is used

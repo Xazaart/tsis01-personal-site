@@ -1,0 +1,38 @@
+%% Sitemap — every page has the language switcher (KK | RU | EN) and the same navigation.
+flowchart TD
+    LS{{"Language switcher on every page<br/>?lang=kk | ru | en → same page"}}
+
+    HOME["Home<br/>/ (index.php)"]
+    EDU["Education<br/>/education.php"]
+    ACT["Activities<br/>/interests.php"]
+    PLANS["Skills, Projects & Plans<br/>/plans.php"]
+    CON["Contact<br/>/contact.php"]
+    NF["404<br/>/404.php"]
+
+    HOME --> EDU
+    HOME --> ACT
+    HOME --> PLANS
+    HOME --> CON
+
+    EDU --> EDU1["KBTU, major, year"]
+    EDU --> EDU2["Previous school"]
+    EDU --> SUBJ["Subjects<br/>#subjects"]
+
+    ACT --> HOB["Hobbies<br/>#hobbies"]
+    ACT --> ACH["Achievements<br/>#achievements"]
+    ACT --> EXT["Extracurricular<br/>#extracurricular"]
+
+    PLANS --> SK["Skills<br/>#skills"]
+    PLANS --> PRJ["Projects<br/>#projects"]
+    PLANS --> FUT["Plans<br/>#future"]
+
+    CON --> LNK["Links & e-mail<br/>#links"]
+    CON --> FRM["Contact form<br/>#write"]
+    CON --> PRV["Privacy statement<br/>#privacy"]
+
+    LS -.-> HOME
+    LS -.-> EDU
+    LS -.-> ACT
+    LS -.-> PLANS
+    LS -.-> CON
+    LS -.-> NF
