@@ -164,6 +164,7 @@ publishing grades, documents, phone number, home address or ID numbers.
 | Checkpoint #04 — Quality | — | Not held | — | — |
 | Iteration 2 — Quality done | | | | |
 | Checkpoint #05 — Launch | — | Not held | — | — |
+| Owner feedback after deployment | 06.12.2026 | "The design did not appeal; make it like Pinterest/Spotify in autumn colours, not their original colours" | Visual redesign: `DESIGN.md` v2 "Autumn shell", new `style.css`; content and structure unchanged (design.md D-5) | NFR-01, NFR-03, B-06, B-07 |
 
 
 ## 2. Контент, приватность и этика (T2)
@@ -212,7 +213,7 @@ Total: 141 translation keys, identical in all three files (automated check).
 | Grant photo (3 people, certificate) | `img/grant-2023.*` | Owner's personal photo | Arsen Abilmazhin (photo); the two friends own their likeness | **Permission required** — permission from both friends confirmed by the owner on 06.12.2026. Certificate text is not legible at the published resolution |
 | Favicon "AA" | `img/favicon.svg` | Created for this project | Arsen Abilmazhin | MIT (part of the code) |
 | Inter typeface | `assets/fonts/inter-var-*.woff2` | rsms.me/inter via Google Fonts, self-hosted | Rasmus Andersson | SIL Open Font License 1.1 |
-| Design system basis | `DESIGN.md` | VoltAgent/awesome-design-md (`notion` entry), adapted | VoltAgent | MIT (credited in README) |
+| Design system basis | `DESIGN.md` | VoltAgent/awesome-design-md (`notion` entry for v1; `spotify` and `pinterest` entries for v2), adapted | VoltAgent | MIT (credited in README) |
 | Icons | — | **None used.** Social links are text links; the menu icon is pure CSS | — | If icons are added later: Lucide (ISC) or Tabler Icons (MIT) only |
 | Certificates / documents | — | **Not published** (assignment forbids documents) | — | — |
 | External embeds, CDNs, analytics | — | **None** — everything is served from the own domain | — | — |
@@ -518,6 +519,15 @@ title and meta description in three languages, which is easier to verify and to
 link. Trade-off — some pages are short (Projects has no public projects yet,
 Plans has two paragraphs), and the menu has 7 items, so on tablets it wraps to
 two lines.
+
+#### D-5. Visual redesign after owner feedback (v1 light/teal → v2 dark "Autumn shell")
+| Option | Pros | Cons |
+|---|---|---|
+| Keep v1 (white, teal, text-first) | Already tested; highest contrast | Owner did not like it |
+| **v2: dark app shell + masonry, autumn palette (chosen)** | Matches the owner's taste (Pinterest/Spotify-like, autumn colours); photos stand out on dark panels; same HTML, only CSS + 3 small markup hooks (`data-page`, masonry class, decorative cover tile) | Dark themes need careful contrast (all pairs re-measured, axe 0 violations); masonry columns read top-to-bottom per column |
+| Copy Spotify/Pinterest colours directly | Instantly recognisable | Brand imitation; owner explicitly asked for different colours |
+
+**Decision:** v2 — see `DESIGN.md` v2.0. Content, structure, URLs and texts unchanged.
 
 ### UML-диаграммы
 
@@ -1140,7 +1150,7 @@ After the fixes in `066be69`: FR-10 / AC-13 met (footer privacy link on every pa
 
 | Component | Used for | Licence | Location / credit |
 |---|---|---|---|
-| VoltAgent/awesome-design-md (`notion` DESIGN.md) | Basis for `DESIGN.md` tokens and rules (adapted, brand removed) | MIT | README → Credits |
+| VoltAgent/awesome-design-md (`notion` DESIGN.md → v1; `spotify` + `pinterest` DESIGN.md → v2 layout ideas) | Basis for `DESIGN.md` tokens and rules (adapted; brand colours, logos and fonts removed) | MIT | README → Credits |
 | Inter typeface (Rasmus Andersson) | All text, incl. Kazakh Cyrillic | SIL OFL 1.1 | `site/assets/fonts/`, `fonts.css` header |
 | Icons | **None used** (text links, CSS-only menu icon). If added: Lucide | ISC | — |
 | PHP 8 standard library | Runtime | PHP License | — |
