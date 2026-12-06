@@ -9,37 +9,31 @@ next to each `.mmd` file.
 
 Source: [`diagrams/sitemap.mmd`](diagrams/sitemap.mmd)
 
-The seven content areas from the brief are grouped into **five pages** so that
-every area is reachable in ≤ 2 clicks (NFR-02) and the navigation fits on a
-phone. Areas that are short on content (Subjects, Projects, Plans) are
-sections with stable anchors instead of separate, almost empty pages.
+Seven pages — one per content area of the brief. The language switcher and the
+same 7-item navigation are on every page.
 
 ```
-                 ┌──────────── Language switcher on every page: ҚАЗ | РУС | ENG ────────────┐
-                 │            (link = same page, other language: page.php?lang=xx)          │
-                 ▼                                                                          ▼
-Home  /  ───────┬──> Education      /education.php   KBTU · major · year · previous school
-                │                                      └─ Subjects            #subjects
-                ├──> Activities     /interests.php   ├─ Hobbies             #hobbies
-                │                                      ├─ Achievements        #achievements
-                │                                      └─ Extracurricular     #extracurricular
-                ├──> Skills & plans /plans.php       ├─ Skills              #skills
-                │                                      ├─ Projects            #projects
-                │                                      └─ Plans               #future
-                └──> Contact        /contact.php     ├─ Links & e-mail      #links
-                                                       ├─ Contact form        #write
-                                                       └─ Privacy statement   #privacy
+                 ┌──────── Language switcher on every page: ҚАЗ | РУС | ENG ────────┐
+                 │        (link = same page, other language: page.php?lang=xx)      │
+                 ▼                                                                  ▼
+Home  /  ───────┬──> Education   /education.php   KBTU · major · year · previous school
+(intro + cards)  ├──> Subjects    /subjects.php    5 completed subjects with descriptions
+                 ├──> Activities  /activities.php  Hobbies #hobbies · Achievements #achievements
+                 │                                  · Extracurricular #extracurricular
+                 ├──> Projects    /projects.php    Projects #projects · Skills #skills · GitHub link
+                 ├──> Plans       /plans.php       Study #study · Career #career
+                 └──> Contact     /contact.php     Links #links · Form #write · Privacy #privacy
 404 page  /404.php  (any unknown URL; link back to Home)
 ```
 
-| Brief area | Where it lives | Requirement |
+| Brief area | Page | Requirement |
 |---|---|---|
-| Home | `/` | FR-01 |
+| Home (intro + language selector) | `/` | FR-01, FR-02 |
 | Education | `/education.php` | FR-04 |
-| Subjects | `/education.php#subjects` | FR-05 |
-| Activities (hobbies, achievements, extracurricular) | `/interests.php` | FR-06 |
-| Projects | `/plans.php#projects` | FR-07 |
-| Plans | `/plans.php#future` | FR-07 |
+| Subjects | `/subjects.php` | FR-05 |
+| Activities (hobbies, achievements, extracurricular) | `/activities.php` | FR-06 |
+| Projects (and skills) | `/projects.php` | FR-07 |
+| Plans | `/plans.php` | FR-07 |
 | Contact + privacy | `/contact.php`, `#privacy` (also linked from every footer) | FR-08–FR-10 |
 
 ## 2. Low-fidelity wireframes
@@ -184,9 +178,9 @@ Component diagram: [`diagrams/components.mmd`](diagrams/components.mmd)
 
 | Component | Responsibility |
 |---|---|
-| Pages (`index.php`, `education.php`, `interests.php`, `plans.php`, `contact.php`, `404.php`) | Page-specific markup only; every string comes from `t()`/`te()` |
+| Pages (`index.php`, `education.php`, `subjects.php`, `activities.php`, `projects.php`, `plans.php`, `contact.php`, `404.php`) | Page-specific markup only; every string comes from `t()` |
 | `inc/bootstrap.php` | Config (languages, pages, social links, owner e-mail), security headers, `e()` escaping, loads the other partials |
-| `inc/i18n.php` | Language detection (whitelist), cookie, translation look-up `t()/tl()/te()`, URL builder `page_url()` |
+| `inc/i18n.php` | Language detection (whitelist), cookie, `t()` (escaped via htmlspecialchars), `t_raw()`, `tl()`; missing key → English fallback + `error_log`; URL builder `page_url()` |
 | `inc/header.php` | `<head>` (title, description, canonical, hreflang), sidebar, navigation, language switcher, `picture()` helper |
 | `inc/footer.php` | Footer, closes the document |
 | `lang/kk.php`, `lang/ru.php`, `lang/en.php` | All user-facing text as PHP arrays with identical keys |
@@ -199,7 +193,7 @@ Every page has the same skeleton (semantic HTML, one `h1`):
 `skip link → <header class="sidebar"> (identity, menu button, language switcher, <nav>, profile links) → <main id="main"> (page content in <section>s with h2) → <footer>`.
 
 ### 3.2 Navigation
-- Main navigation with 5 items on every page, current item marked with
+- Main navigation with 7 items on every page, current item marked with
   `aria-current="page"` (tested, T-08).
 - Desktop ≥ 1024px: sticky left sidebar. Tablet 640–1023px: horizontal nav in
   the top header. Mobile < 640px: menu button (`aria-expanded`) opens the list;
@@ -225,7 +219,8 @@ Sequence diagram: [`diagrams/usecase.mmd`](diagrams/usecase.mmd)
 
 ### 3.4 Storage
 - **No database.** Content is static and small (~140 strings per language).
-- Texts are PHP arrays in `lang/*.php` (`return [...]`), loaded once per request;
+- Texts are PHP arrays in `lang/*.php` (`return [...]`), loaded once per request
+  (English loaded additionally only if a key is missing);
   `tests/check_translations.php` verifies identical keys in all languages.
 - Visitor data: nothing is stored. The only state is the language cookie and a
   PHP session holding the CSRF token for the contact form.
@@ -258,10 +253,14 @@ Self-hosting Inter (3 woff2 subsets, ~93 KB) avoids sending visitor IPs to a
 third party and keeps CSP `default-src 'self'`; trade-off — fonts must be
 updated manually.
 
-### D-4. Sections with anchors instead of separate pages for Subjects/Projects/Plans
-Fewer, fuller pages (5 instead of 7) keep the menu short on mobile and avoid
-near-empty pages (e.g. Projects has no public projects yet); trade-off — deep
-links use anchors (`/plans.php#projects`).
+### D-4. One page per content area (7 pages) vs. fewer pages with anchors
+The first design grouped Subjects/Projects/Plans as anchored sections on 5 pages.
+After review against the brief ("Home, Education, Subjects, Activities, Projects,
+Plans, Contact") it was changed to **7 pages**: each required area has its own URL,
+title and meta description in three languages, which is easier to verify and to
+link. Trade-off — some pages are short (Projects has no public projects yet,
+Plans has two paragraphs), and the menu has 7 items, so on tablets it wraps to
+two lines.
 
 ## 5. Reused components and licences
 

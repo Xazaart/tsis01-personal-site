@@ -1,38 +1,23 @@
-%% Sitemap — every page has the language switcher (KK | RU | EN) and the same navigation.
+%% Sitemap — every page has the language switcher (KK | RU | EN) and the same 7-item navigation.
 flowchart TD
     LS{{"Language switcher on every page<br/>?lang=kk | ru | en → same page"}}
 
-    HOME["Home<br/>/ (index.php)"]
+    HOME["Home<br/>/ (index.php)<br/>intro + cards"]
     EDU["Education<br/>/education.php"]
-    ACT["Activities<br/>/interests.php"]
-    PLANS["Skills, Projects & Plans<br/>/plans.php"]
+    SUBJ["Subjects<br/>/subjects.php"]
+    ACT["Activities<br/>/activities.php"]
+    PRJ["Projects<br/>/projects.php"]
+    PLN["Plans<br/>/plans.php"]
     CON["Contact<br/>/contact.php"]
     NF["404<br/>/404.php"]
 
-    HOME --> EDU
-    HOME --> ACT
-    HOME --> PLANS
-    HOME --> CON
+    HOME --> EDU & SUBJ & ACT & PRJ & PLN & CON
 
-    EDU --> EDU1["KBTU, major, year"]
-    EDU --> EDU2["Previous school"]
-    EDU --> SUBJ["Subjects<br/>#subjects"]
+    EDU --> EDU1["KBTU, major, year"] & EDU2["Previous school"]
+    SUBJ --> SUBJ1["5 subjects + descriptions"]
+    ACT --> HOB["Hobbies #hobbies"] & ACH["Achievements #achievements"] & EXT["Extracurricular #extracurricular"]
+    PRJ --> P1["Projects #projects"] & P2["Skills #skills"] & P3["GitHub link"]
+    PLN --> S1["Study #study"] & S2["Career #career"]
+    CON --> LNK["Links #links"] & FRM["Contact form #write"] & PRV["Privacy #privacy"]
 
-    ACT --> HOB["Hobbies<br/>#hobbies"]
-    ACT --> ACH["Achievements<br/>#achievements"]
-    ACT --> EXT["Extracurricular<br/>#extracurricular"]
-
-    PLANS --> SK["Skills<br/>#skills"]
-    PLANS --> PRJ["Projects<br/>#projects"]
-    PLANS --> FUT["Plans<br/>#future"]
-
-    CON --> LNK["Links & e-mail<br/>#links"]
-    CON --> FRM["Contact form<br/>#write"]
-    CON --> PRV["Privacy statement<br/>#privacy"]
-
-    LS -.-> HOME
-    LS -.-> EDU
-    LS -.-> ACT
-    LS -.-> PLANS
-    LS -.-> CON
-    LS -.-> NF
+    LS -.-> HOME & EDU & SUBJ & ACT & PRJ & PLN & CON & NF

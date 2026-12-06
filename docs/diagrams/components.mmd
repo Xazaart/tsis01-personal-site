@@ -6,7 +6,9 @@ classDiagram
         <<entry points>>
         index.php
         education.php
-        interests.php
+        subjects.php
+        activities.php
+        projects.php
         plans.php
         contact.php
         404.php
@@ -25,9 +27,9 @@ classDiagram
         +$LANG
         +$STRINGS
         +detect_lang() string
-        +t(key) string
+        +t(key) string  «escaped, en fallback + error_log»
         +tl(key) array
-        +te(key) string
+        +t_raw(key) string
         +page_url(page, lang) string
         +absolute_url(path) string
     }

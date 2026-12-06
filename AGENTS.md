@@ -39,9 +39,11 @@ tsis01-site/
 └── site/                  # deploy root → InfinityFree htdocs/
     ├── .htaccess          # HTTPS redirect, security headers, 404, charset
     ├── index.php          # Home
-    ├── education.php      # KBTU, major, school, completed subjects
-    ├── interests.php      # hobbies, achievements, extracurricular
-    ├── plans.php          # skills & future plans
+    ├── education.php      # KBTU, major, previous school
+    ├── subjects.php       # completed subjects with descriptions
+    ├── activities.php     # hobbies, achievements, extracurricular
+    ├── projects.php       # projects and skills (safe links only)
+    ├── plans.php          # study and career plans
     ├── contact.php        # contact links, contact form, privacy statement
     ├── 404.php
     ├── inc/               # bootstrap.php (config, headers), i18n.php, header.php, footer.php
@@ -58,6 +60,8 @@ tsis01-site/
 ```bash
 php -S localhost:8000 -t site          # run locally → http://localhost:8000
 php -l site/index.php                  # syntax-check one file
+php tests/check_translations.php       # all keys present in kk/ru/en
+php tests/check_i18n.php               # whitelist, escaping, en fallback
 for f in $(find site -name '*.php'); do php -l "$f"; done   # check all PHP files
 ```
 PHP 8.x must be installed locally (`winget install PHP.PHP.8.3` on Windows).
@@ -70,7 +74,8 @@ PHP 8.x must be installed locally (`winget install PHP.PHP.8.3` on Windows).
   page titles, meta descriptions, alt text, button labels and validation messages.
 - **Every key must exist in all three languages.** Missing translations are a bug.
 - **Escape all output** with `htmlspecialchars($s, ENT_QUOTES, 'UTF-8')` (helper
-  `e()`). Never echo raw request data.
+  `e()`); `t('key')` already returns escaped text — never wrap it in `e()` again.
+  Never echo raw request data.
 - Validate all input on the server; JS validation is only a UX enhancement.
 - **No secrets in the repository** (passwords, FTP credentials, API keys).
 - **No invented facts.** Only information the owner provided. Anything missing
