@@ -94,6 +94,6 @@ Total: 141 translation keys, identical in all three files (automated check).
 | Personal e-mail `abilmazinarsen@gmail.com` | E-mail address only | **Used — owner's choice.** Recommended improvement: create a separate address only for the website (e.g. a new Gmail alias account) and replace `OWNER_EMAIL` in `site/includes/bootstrap.php` |
 | Contact form | Nothing published; visitor's own mail app sends the message | **Used** — no server-side storage |
 | GitHub `Xazaart` | Public profile | **Used** — professional link |
-| Telegram `@Xazzart` | Username (phone number hidden if Telegram privacy setting "Phone number → Nobody" is on) | **Used** — owner must check this Telegram privacy setting |
+| Telegram `@Xazzart` | Username (phone number hidden if Telegram privacy setting "Phone number → Nobody" is on) | **Used** — owner set "Phone number → Nobody" on 06.12.2026 |
 | Instagram `@xazaart` | Public profile | **Used** — owner's choice; consider making the account private or professional |
 | LinkedIn | — | Recommended to add later as a professional link (not created yet) |

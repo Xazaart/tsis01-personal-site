@@ -36,6 +36,7 @@ tsis01-site/
 │   ├── tests.md           # test cases, traceability table, results, defects
 │   ├── ai-log.md          # AI exchanges, evaluation
 │   ├── review.md          # agentic code review: accepted / corrected / rejected
+│   ├── deployment.md      # launch: URL, deployed commit, checks, screenshots, limitations
 │   ├── reflection.md      # 400–600 word reflection
 │   └── diagrams/          # Mermaid sources: sitemap.mmd, usecase.mmd, components.mmd
 └── site/                  # deploy root → InfinityFree htdocs/

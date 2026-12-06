@@ -83,21 +83,19 @@ R.append('## 1. Требования и бэклог (T1)\n\n*Источник: 
 R.append('## 2. Контент, приватность и этика (T2)\n\n*Источник: `docs/privacy.md`*\n\n' + body(read('privacy.md')))
 R.append('## 3. Дизайн, UML, решения (T3)\n\n*Источник: `docs/design.md` (§3.3 → раздел 5, §5 → Приложение), `docs/diagrams/*.mmd`*\n\n'
          + body(design_main) + '\n### UML-диаграммы\n\n' + '\n'.join(diagrams))
-R.append(f'## 4. Реализация и AI-workflow (T4, T7)\n\n### 4.1 Реализация\n\n{NF}\n\n### 4.2 AI-workflow (журнал запросов, ≥ 6 обменов)\n\n{NF}\n')
+agents = split_sections((root / 'AGENTS.md').read_text(encoding='utf-8'))
+impl = '\n'.join(v for k, v in agents.items() if k.startswith(('## Repository structure', '## Commands', '## Conventions')))
+ai_log = d / 'ai-log.md'
+R.append('## 4. Реализация и AI-workflow (T4, T7)\n\n### 4.1 Реализация\n\n*Источник: `AGENTS.md` (структура, команды, соглашения); архитектура — раздел 3*\n\n'
+         + body('# x\n' + impl, shift=2)
+         + '\n### 4.2 AI-workflow\n\n*Источник: `docs/ai-log.md`*\n\n'
+         + (body(ai_log.read_text(encoding='utf-8'), shift=2) if ai_log.exists() else NF + '\n'))
 R.append('## 5. Мультиязычность (T5)\n\n*Источник: `docs/design.md` §3.3*\n\n' + body('# x\n' + lang_switch, shift=0))
 R.append('## 6. Тестирование и трассируемость (T6)\n\n*Источник: `docs/tests.md`*\n\n' + body(read('tests.md')))
 R.append('## 7. Агентное ревью (T7)\n\n*Источник: `docs/review.md`*\n\n' + body(read('review.md')))
-R.append(f"""## 8. Запуск (T8)
-
-| Пункт | Значение |
-|---|---|
-| Публичный URL | https://arsenabilmazhin.freedev.app/ |
-| Репозиторий | https://github.com/Xazaart/tsis01-personal-site |
-| Хэш коммита релиза | {NF} |
-| Дата запуска | {NF} |
-| Скриншоты задеплоенного сайта | {NF} |
-| Ограничения | {NF} |
-""")
+dep = d / 'deployment.md'
+R.append('## 8. Запуск (T8)\n\n*Источник: `docs/deployment.md`*\n\n'
+         + (body(dep.read_text(encoding='utf-8')) if dep.exists() else NF + '\n'))
 R.append('## 9. Рефлексия\n\n' + reflection)
 R.append('## Приложение: лицензии\n\n*Источник: `docs/design.md` §5*\n\n' + body('# x\n' + design[k_lic]))
 (root / os.environ.get('REPORT_OUT', '01_Report.md')).write_text('\n\n'.join(R), encoding='utf-8')

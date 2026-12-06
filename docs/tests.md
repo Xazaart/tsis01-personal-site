@@ -162,7 +162,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| PageSpeed Insights / Lighthouse on the deployed Home page (EN), 06.12.2026 19:36 GMT+5. **Desktop:** Performance 100, Accessibility 100, Best Practices 100, SEO 100 (FCP 0.3 s, LCP 0.5 s, TBT 0 ms, CLS 0). **Mobile:** Performance 96, Accessibility 100, Best Practices 100, SEO 100 (FCP 1.2 s, LCP 2.4 s, CLS 0). Alt texts present on all images (e2e T-02); all colour pairs ≥ 4.5 : 1 (DESIGN.md v2). Activities and Contact pages not measured with Lighthouse separately (axe-core 0 violations on all pages, T-05). | Pass (Home) | `docs/screenshots/deployed-lighthouse-desktop-scores.png`, `deployed-lighthouse-desktop-details.png`, `deployed-lighthouse-mobile-scores.png`, `deployed-lighthouse-mobile-details.png` |
 
 ### TC-15 — Browser compatibility
 - **Req:** US-07 · NFR-08
@@ -222,7 +222,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Owner, 06.12.2026: `http://arsenabilmazhin.freedev.app/` redirects to `https://…`. Agent check (headless Edge): `http://…/contact.php?lang=kk` → `https://…/contact.php?lang=kk`, valid certificate, `Strict-Transport-Security: max-age=31536000` present. | Pass | Owner observation; agent probe log 06.12.2026 |
 
 ### TC-21 — Deployed site: Cyrillic and Kazakh letters
 - **Req:** AC-02 · US-02 · NFR-09
@@ -232,7 +232,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Agent check (headless Edge), 06.12.2026: all 7 pages in KK return 200, `<html lang="kk">`, Kazakh letters ә ғ қ ң ө ұ ү һ і present in the page text; no font or resource errors (TC-22). Visual check on the owner's phone: TODO. | Pass (agent) | agent probe log 06.12.2026 |
 
 ### TC-22 — Deployed site: all resources load (no 404)
 - **Req:** NFR-06 · Definition of Done
@@ -242,7 +242,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Agent check (headless Edge), 06.12.2026: 21 page/language loads on the deployed site, **0 responses with status 4xx/5xx** (CSS, JS, fonts, images, favicon all loaded); footer privacy link and new design present on every page. | Pass (agent) | agent probe log 06.12.2026 |
 
 ### TC-23 — Manual user test with another person
 - **Req:** all US · Task 6 ("at least one other person")
@@ -252,7 +252,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Tester (initials) | Date | Actual result | Pass/Fail | Evidence |
 |---|---|---|---|---|
-| | | | | |
+| ААБ | 06.12.2026 | Tester used the deployed site and reported that everything works well. | Pass | Tester's message to the owner (06.12.2026) |
 
 ---
 
@@ -263,7 +263,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | AC | US | FR / NFR | Test cases | Automated result (L) | Manual result (L/D) |
 |---|---|---|---|---|---|
-| AC-01 | US-01 | FR-01, FR-12, NFR-02 | TC-01, TC-02 | PASS — T-01, T-08 | |
+| AC-01 | US-01 | FR-01, FR-12, NFR-02 | TC-01, TC-02 | PASS — T-01, T-08 | D: tester ААБ — works well (TC-23) |
 | AC-02 | US-02 | FR-02, NFR-09 | TC-03, TC-17, TC-21 | PASS — T-02, T-06; check_i18n 6/6 | |
 | AC-03 | US-02 | FR-03 | TC-04 | PASS — T-07 | |
 | AC-04 | US-03 | FR-04 | TC-05 | PASS — T-01/T-02 (page renders, no missing keys); content — manual | |
@@ -274,9 +274,9 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 | AC-09 | US-06 | FR-09, NFR-03 | TC-10, TC-11 | PASS — T-12 (JS, kk), T-13 (server, ru) | |
 | AC-10 | US-06 | FR-09, NFR-04, NFR-05 | TC-12, TC-19 | PASS — T-15, T-16, T-14 | |
 | AC-11 | US-07 | NFR-01 | TC-08, TC-09 | PASS — T-03 (360/768/1366), T-09 | |
-| AC-12 | US-07 | NFR-03 | TC-13, TC-14 | PASS — T-10, T-11, T-05 (axe 0 violations) | |
+| AC-12 | US-07 | NFR-03 | TC-13, TC-14 | PASS — T-10, T-11, T-05 (axe 0 violations) | D: Lighthouse Accessibility 100 (desktop + mobile, TC-14) |
 | AC-13 | US-08 | FR-10, NFR-04 | TC-18 | PASS — T-20 (footer privacy link, kk/ru/en, all pages; after fix `066be69`) | |
-| AC-14 | US-08 | FR-11, NFR-05 | TC-16, TC-20 | PASS — T-17 (404, internals), T-18 (headers); HTTPS redirect — D only | |
+| AC-14 | US-08 | FR-11, NFR-05 | TC-16, TC-20 | PASS — T-17 (404, internals), T-18 (headers); HTTPS redirect — D only | D: http → https redirect PASS (TC-20); 404 PASS (agent probe) |
 
 Coverage of the remaining requirements:
 
