@@ -41,7 +41,7 @@ terminology was unified and three strings were corrected (marked *Changed in thi
 | Backend developer | бэкенд-разработчик | бэкенд-әзірлеуші |
 | OOP | ООП | ОБП |
 
-Rows marked **⚠ CHECK** — the owner (native Kazakh speaker) must confirm.
+Rows that were marked **⚠ CHECK** were confirmed by the owner (native Kazakh speaker) on 06.12.2026 without changes.
 
 ## All strings
 
@@ -60,7 +60,7 @@ Rows marked **⚠ CHECK** — the owner (native Kazakh speaker) must confirm.
 | `a11y.skip` | Мазмұнға өту | Перейти к содержимому | Skip to content |  |
 | `a11y.menu` | Мәзір | Меню | Menu |  |
 | `a11y.lang_label` | Тіл | Язык | Language |  |
-| `a11y.main_nav` | Негізгі навигация | Основная навигация | Main navigation | ⚠ CHECK: «Негізгі навигация» — alternative «Негізгі мәзір» |
+| `a11y.main_nav` | Негізгі навигация | Основная навигация | Main navigation | ✔ Confirmed by owner 06.12.2026 (was ⚠ CHECK): «Негізгі навигация» — alternative «Негізгі мәзір» |
 | `a11y.social` | Профильдер | Профили | Profiles |  |
 | `a11y.new_tab` | жаңа қойындыда ашылады | открывается в новой вкладке | opens in a new tab |  |
 | `nav.home` | Басты бет | Главная | Home |  |
@@ -73,7 +73,7 @@ Rows marked **⚠ CHECK** — the owner (native Kazakh speaker) must confirm.
 | `footer.updated` | Соңғы жаңарту: | Последнее обновление: | Last updated: |  |
 | `footer.updated_date` | 2026 жылғы 6 желтоқсан | 6 декабря 2026 | 6 December 2026 |  |
 | `footer.privacy` | Құпиялылық | Конфиденциальность | Privacy |  |
-| `footer.built` | PHP-мен жасалған, бақылау құралдарынсыз. | Сделано на PHP, без трекеров. | Built with PHP, no trackers. | ⚠ CHECK: KK «бақылау құралдарынсыз» for “no trackers” |
+| `footer.built` | PHP-мен жасалған, бақылау құралдарынсыз. | Сделано на PHP, без трекеров. | Built with PHP, no trackers. | ✔ Confirmed by owner 06.12.2026 (was ⚠ CHECK): KK «бақылау құралдарынсыз» for “no trackers” |
 | `pages.home.title` | Арсен Әбілмәжін — ҚБТУ студенті, «Ақпараттық жүйелер» | Арсен Абилмажин — студент КБТУ, «Информационные системы» | Arsen Abilmazhin — Information Systems student at KBTU |  |
 | `pages.home.description` | ҚБТУ-дың «Ақпараттық жүйелер» мамандығының 3-курс студенті Арсен Әбілмәжіннің жеке сайты: білімі, қызығушылықтары, дағдылары мен жоспарлары. | Личный сайт Арсена Абилмажина, студента 3 курса КБТУ по специальности «Информационные системы»: образование, интересы, навыки и планы. | Personal website of Arsen Abilmazhin, a third-year Information Systems student at KBTU: education, interests, skills and plans. |  |
 | `pages.education.title` | Білім — Арсен Әбілмәжін | Образование — Арсен Абилмажин | Education — Arsen Abilmazhin |  |
@@ -90,10 +90,10 @@ Rows marked **⚠ CHECK** — the owner (native Kazakh speaker) must confirm.
 | `pages.contact.description` | Арсен Әбілмәжінмен қалай байланысуға болады және сайттың құпиялылық туралы мәлімдемесі. | Как связаться с Арсеном Абилмажиным, и заявление о конфиденциальности сайта. | How to contact Arsen Abilmazhin, and the privacy statement of this website. |  |
 | `pages.notfound.title` | Бет табылмады — Арсен Әбілмәжін | Страница не найдена — Арсен Абилмажин | Page not found — Arsen Abilmazhin |  |
 | `pages.notfound.description` | Сұралған бет жоқ. | Запрошенная страница не существует. | The requested page does not exist. |  |
-| `home.eyebrow` | Сәлеметсіз бе | Здравствуйте | Hello | ⚠ CHECK: greeting used twice (eyebrow + h1) in KK/RU; acceptable? |
+| `home.eyebrow` | Сәлеметсіз бе | Здравствуйте | Hello | ✔ Confirmed by owner 06.12.2026 (was ⚠ CHECK): greeting used twice (eyebrow + h1) in KK/RU; acceptable? |
 | `home.title` | Сәлем, мен Арсенмін | Привет, я Арсен | Hi, I'm Arsen |  |
 | `home.lead` | Мен Алматыдағы Қазақстан-Британ техникалық университетінің (ҚБТУ) «Ақпараттық жүйелер» мамандығының 3-курс студентімін. Python, C++ және Java тілдерінде код жазамын, SQL дерекқорларымен жұмыс істеймін және бэкенд-әзірлеуші болғым келеді. | Я студент 3 курса специальности «Информационные системы» в Казахстанско-Британском техническом университете (КБТУ) в Алматы. Пишу код на Python, C++ и Java, работаю с базами данных на SQL и хочу стать бэкенд-разработчиком. | I'm a third-year Information Systems student at Kazakh-British Technical University (KBTU) in Almaty. I write code in Python, C++ and Java, work with SQL databases and want to become a backend developer. |  |
-| `home.p2` | Бос уақытымда тамақ әзірлеп, тәтті нан-тоқаш пісіремін. Бұл сайтта менің білімім, қызығушылықтарым мен жоспарларым үш тілде жинақталған. | В свободное время готовлю и занимаюсь выпечкой. На этом сайте собраны моё образование, интересы и планы на трёх языках. | In my free time I cook and bake. This website brings together my education, interests and plans in three languages. | ⚠ CHECK: KK «тәтті нан-тоқаш пісіремін» for “bake” — alternative «тоқаш, печенье пісіремін» |
+| `home.p2` | Бос уақытымда тамақ әзірлеп, тәтті нан-тоқаш пісіремін. Бұл сайтта менің білімім, қызығушылықтарым мен жоспарларым үш тілде жинақталған. | В свободное время готовлю и занимаюсь выпечкой. На этом сайте собраны моё образование, интересы и планы на трёх языках. | In my free time I cook and bake. This website brings together my education, interests and plans in three languages. | ✔ Confirmed by owner 06.12.2026 (was ⚠ CHECK): KK «тәтті нан-тоқаш пісіремін» for “bake” — alternative «тоқаш, печенье пісіремін» |
 | `home.photo_alt` | Арсен ноутбукпен жұмыс істеп отыр | Арсен работает за ноутбуком | Arsen working on a laptop |  |
 | `home.explore` | Сайтта не бар | Что есть на сайте | On this site |  |
 | `home.cards.education` | ҚБТУ, мамандығым және бұрынғы мектебім | КБТУ, специальность и предыдущая школа | KBTU, my major and previous school |  |
@@ -107,24 +107,24 @@ Rows marked **⚠ CHECK** — the owner (native Kazakh speaker) must confirm.
 | `education.lead` | Қазір ҚБТУ-да оқимын, ал оған дейін Алматыдағы №15 гимназияны бітірдім. | Сейчас я учусь в КБТУ, а до этого окончил гимназию №15 в Алматы. | I study at KBTU; before that I graduated from Gymnasium No. 15 in Almaty. |  |
 | `education.university_h` | Университет | Университет | University |  |
 | `education.kbtu_name` | Қазақстан-Британ техникалық университеті (ҚБТУ) | Казахстанско-Британский технический университет (КБТУ) | Kazakh-British Technical University (KBTU) |  |
-| `education.kbtu_school` | Ақпараттық технологиялар және инженерия мектебі | Школа информационных технологий и инженерии | School of Information Technology and Engineering | ⚠ CHECK: official KK/RU name of KBTU School of IT and Engineering (SITE) |
+| `education.kbtu_school` | Ақпараттық технологиялар және инженерия мектебі | Школа информационных технологий и инженерии | School of Information Technology and Engineering | ✔ Confirmed by owner 06.12.2026 (was ⚠ CHECK): official KK/RU name of KBTU School of IT and Engineering (SITE) |
 | `education.major_label` | Мамандық | Специальность | Major |  |
 | `education.major` | Ақпараттық жүйелер | Информационные системы | Information Systems |  |
 | `education.kbtu_period` | 2024 — қазіргі уақыт | 2024 — настоящее время | 2024 — present |  |
 | `education.kbtu_year` | 3-курс | 3 курс | 3rd year |  |
 | `education.school_h` | Бұрынғы мектеп | Предыдущая школа | Previous school |  |
-| `education.school_name` | №15 гимназия, Алматы | Гимназия №15, Алматы | Gymnasium No. 15, Almaty | ⚠ CHECK: official KK/RU name of the gymnasium |
+| `education.school_name` | №15 гимназия, Алматы | Гимназия №15, Алматы | Gymnasium No. 15, Almaty | ✔ Confirmed by owner 06.12.2026 (was ⚠ CHECK): official KK/RU name of the gymnasium |
 | `education.school_period` | 2011 — 2024 | 2011 — 2024 | 2011 — 2024 | Same in all languages (years) — intended |
 | `education.subjects_link` | Өткен пәндерді қарау | Посмотреть пройденные предметы | See completed subjects | RU changed in this review: «Посмотреть пройденные предметы» |
 | `subjects.title` | Өткен пәндер | Пройденные предметы | Completed subjects |  |
 | `subjects.lead` | ҚБТУ-да өткен пәндерім және әрқайсысынан не үйренгенім. | Предметы, которые я прошёл в КБТУ, и чему я на каждом из них научился. | Subjects I have completed at KBTU and what I learned in each of them. |  |
-| `subjects.list.0.0` | Бағдарламалау принциптері 1 және 2 | Принципы программирования 1 и 2 | Programming Principles 1 & 2 | ⚠ CHECK: official KK/RU course titles at KBTU |
+| `subjects.list.0.0` | Бағдарламалау принциптері 1 және 2 | Принципы программирования 1 и 2 | Programming Principles 1 & 2 | ✔ Confirmed by owner 06.12.2026 (was ⚠ CHECK): official KK/RU course titles at KBTU |
 | `subjects.list.0.1` | Python және C++ тілдерінде код жазуды үйрендім. | Научился писать код на Python и C++. | I learned to write code in Python and C++. | Shortened in pre-release review to match docs/content.md |
 | `subjects.list.1.0` | Дерекқорлар | Базы данных | Databases |  |
 | `subjects.list.1.1` | SQL тілінде дерекқорларды қалай құруға болатынын түсіндім. | Понял, как строить базы данных на языке SQL. | I learned how to build databases using SQL. | Shortened in pre-release review to match docs/content.md |
 | `subjects.list.2.0` | Алгоритмдер | Алгоритмы | Algorithms |  |
 | `subjects.list.2.1` | Күрделі есептерге шешім ойлап табуды үйрендім. | Научился придумывать решения для сложных задач. | I learned to come up with solutions for complex problems. | Shortened in pre-release review to match docs/content.md |
-| `subjects.list.3.0` | Объектіге бағытталған бағдарламалау | Объектно-ориентированное программирование | Object-Oriented Programming | ⚠ CHECK: KK abbreviation ОБП (Объектіге бағытталған бағдарламалау) vs ООП |
+| `subjects.list.3.0` | Объектіге бағытталған бағдарламалау | Объектно-ориентированное программирование | Object-Oriented Programming | ✔ Confirmed by owner 06.12.2026 (was ⚠ CHECK): KK abbreviation ОБП (Объектіге бағытталған бағдарламалау) vs ООП |
 | `subjects.list.3.1` | Java тілінде объектіге бағытталған бағдарламалауды өттім. | Прошёл объектно-ориентированное программирование на Java. | I studied object-oriented programming in Java. | Shortened in pre-release review to match docs/content.md |
 | `subjects.list.4.0` | Компьютерлік желілер | Компьютерные сети | Computer Networks |  |
 | `subjects.list.4.1` | Компьютерлік желілердің қалай жұмыс істейтінін түсіндім. | Понял, как работают компьютерные сети. | I learned how computer networks work. | Shortened in pre-release review to match docs/content.md |
@@ -147,7 +147,7 @@ Rows marked **⚠ CHECK** — the owner (native Kazakh speaker) must confirm.
 | `projects.source` | Пән: | Предмет: | Course: |  |
 | `projects.skills.0.0` | Python, C++ | Python, C++ | Python, C++ | Same in all languages (language names) — intended |
 | `projects.skills.0.1` | Бағдарламалау принциптері 1 және 2 | Принципы программирования 1 и 2 | Programming Principles 1 & 2 |  |
-| `projects.skills.1.0` | Java, ОБП | Java, ООП | Java, OOP | ⚠ CHECK: KK uses ОБП, RU ООП, EN OOP |
+| `projects.skills.1.0` | Java, ОБП | Java, ООП | Java, OOP | ✔ Confirmed by owner 06.12.2026 (was ⚠ CHECK): KK uses ОБП, RU ООП, EN OOP |
 | `projects.skills.1.1` | Объектіге бағытталған бағдарламалау | Объектно-ориентированное программирование | Object-Oriented Programming |  |
 | `projects.skills.2.0` | SQL, дерекқорларды жобалау | SQL, проектирование баз данных | SQL, database design |  |
 | `projects.skills.2.1` | Дерекқорлар | Базы данных | Databases |  |
@@ -187,14 +187,14 @@ Rows marked **⚠ CHECK** — the owner (native Kazakh speaker) must confirm.
 | `contact.errors.message_required` | Хабарлама жазыңыз. | Напишите сообщение. | Please write a message. |  |
 | `contact.errors.message_length` | Хабарлама 10–2000 таңбадан тұруы керек. | Сообщение должно содержать от 10 до 2000 символов. | The message must be 10–2000 characters long. |  |
 | `contact.errors.csrf` | Форманың мерзімі өтіп кетті. Оны қайта жіберіңіз. | Срок действия формы истёк. Отправьте её ещё раз. | The form has expired. Please submit it again. |  |
-| `contact.success_h` | Дерлік дайын! | Почти готово! | Almost done! | ⚠ CHECK: KK «Дерлік дайын!» — alternative «Аз қалды!» |
+| `contact.success_h` | Дерлік дайын! | Почти готово! | Almost done! | ✔ Confirmed by owner 06.12.2026 (was ⚠ CHECK): KK «Дерлік дайын!» — alternative «Аз қалды!» |
 | `contact.success_p` | Хабарламаңыз дайын. Оны пошта қолданбаңызда ашып, жіберу үшін батырманы басыңыз. | Ваше сообщение готово. Нажмите кнопку, чтобы открыть его в почтовом приложении и отправить. | Your message is ready. Press the button to open it in your e-mail app and send it. |  |
 | `contact.open_mail` | Хат нобайын ашу | Открыть черновик письма | Open e-mail draft | KK changed in this review: «Хат жобасын ашу» → «Хат нобайын ашу» (жоба = project, clashed with «Жобалар») |
 | `contact.mail_subject` | Жеке сайттан хабарлама | Сообщение с личного сайта | Message from your personal website |  |
-| `contact.mail_from` | Кімнен: | От: | From: | ⚠ CHECK: KK «Кімнен:» in the e-mail body |
+| `contact.mail_from` | Кімнен: | От: | From: | ✔ Confirmed by owner 06.12.2026 (was ⚠ CHECK): KK «Кімнен:» in the e-mail body |
 | `contact.privacy_h` | Құпиялылық туралы мәлімдеме | Заявление о конфиденциальности | Privacy statement |  |
 | `contact.privacy.0` | Бұл сайт аналитика, жарнама немесе бақылау құралдарын пайдаланбайды және үшінші тарап сервистерінен ештеңе жүктемейді. | Сайт не использует аналитику, рекламу и средства отслеживания и ничего не загружает со сторонних сервисов. | This website does not use analytics, advertising or tracking tools and does not load anything from third-party services. |  |
-| `contact.privacy.1` | Сайт тек техникалық cookie файлдарын сақтайды: таңдаған тіліңізді (бір жылға) және байланыс формасын қорғайтын сессияны. | Сайт хранит только технические cookie: выбранный язык (на один год) и сессию, которая защищает форму обратной связи. | It stores only technical cookies: your language choice (for one year) and a session that protects the contact form. | ⚠ CHECK: KK «cookie файлдары» — loanword kept, alternative «cookie» |
+| `contact.privacy.1` | Сайт тек техникалық cookie файлдарын сақтайды: таңдаған тіліңізді (бір жылға) және байланыс формасын қорғайтын сессияны. | Сайт хранит только технические cookie: выбранный язык (на один год) и сессию, которая защищает форму обратной связи. | It stores only technical cookies: your language choice (for one year) and a session that protects the contact form. | ✔ Confirmed by owner 06.12.2026 (was ⚠ CHECK): KK «cookie файлдары» — loanword kept, alternative «cookie» |
 | `contact.privacy.2` | Байланыс формасы деректеріңізді сақтамайды және жібермейді: ол тек мәтінді тексеріп, хатты сіздің пошта қолданбаңызда дайындайды. | Форма обратной связи не сохраняет и не отправляет ваши данные: она только проверяет текст и готовит письмо в вашем почтовом приложении. | The contact form does not save or send your data: it only checks the text and prepares an e-mail in your own e-mail app. |  |
 | `contact.privacy.3` | InfinityFree хостинг-провайдері стандартты сервер журналдарын (IP мекенжайы, кіру уақыты) жүргізуі мүмкін. | Хостинг-провайдер InfinityFree может вести стандартные серверные журналы (IP-адрес, время посещения). | The hosting provider InfinityFree may keep standard server logs (IP address, time of visit). |  |
 | `contact.privacy.4` | Мұнда телефон нөмірі, мекенжай, бағалар немесе құжаттар жарияланбайды. Фотосуреттердегі адамдар оларды жариялауға келісім берген. | Здесь не публикуются номер телефона, адрес, оценки и документы. Люди на фотографиях дали согласие на их публикацию. | No phone number, address, grades or documents are published here. People shown in photos have agreed to their publication. |  |
@@ -206,6 +206,6 @@ Rows marked **⚠ CHECK** — the owner (native Kazakh speaker) must confirm.
 
 | Language | Reviewed by | Date | Result |
 |---|---|---|---|
-| KK | | | |
+| KK | Arsen Abilmazhin (owner, native speaker) | 06.12.2026 | All 12 ⚠ CHECK rows confirmed, no changes |
 | RU | | | |
 | EN | | | |

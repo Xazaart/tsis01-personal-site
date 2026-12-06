@@ -7,7 +7,7 @@ Sources: [`content.md`](content.md) (owner-provided facts) and
 
 Translation status: **✔ done** = text exists in `site/lang/{kk,ru,en}.php` and is
 covered by `tools/check_i18n.php`. **Owner review** of all kk/ru texts by Arsen
-(native Kazakh speaker, fluent Russian): TODO — mark the date here when done.
+(native Kazakh speaker, fluent Russian): Kazakh rows flagged for review confirmed on 06.12.2026 (see `i18n-review.md`, Owner sign-off).
 
 | Content item | Page | KK | RU | EN | Translation status |
 |---|---|---|---|---|---|

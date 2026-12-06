@@ -5,6 +5,12 @@
  */
 declare(strict_types=1);
 
+// Review R-03: never show PHP errors (paths, code) to visitors; they go to the server log only.
+ini_set('display_errors', '0');
+ini_set('display_startup_errors', '0');
+ini_set('log_errors', '1');
+error_reporting(E_ALL);
+
 if (realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
     http_response_code(404);
     exit;
