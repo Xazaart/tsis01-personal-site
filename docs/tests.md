@@ -5,10 +5,10 @@ US-01…US-08, AC-01…AC-14).
 
 **Environments**
 - **L** — local: `php -S localhost:8000 -t site` (PHP 8.3), Windows 11.
-- **D** — deployed: `https://TODO.freedev.app` (InfinityFree).
+- **D** — deployed: `https://arsenabilmazhin.freedev.app` (InfinityFree).
 
 **Automated checks** (run before every release, results in `docs/test-results/`):
-- `node tests/e2e.cjs` — browser tests T-01…T-19 (Edge/Chromium + axe-core);
+- `node tests/e2e.cjs` — browser tests T-01…T-20 (Edge/Chromium + axe-core);
 - `php tests/check_i18n.php` — language whitelist, escaping, English fallback;
 - `php tools/check_i18n.php` — missing / extra / untranslated keys.
 
@@ -270,7 +270,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 | AC-10 | US-06 | FR-09, NFR-04, NFR-05 | TC-12, TC-19 | PASS — T-15, T-16, T-14 | |
 | AC-11 | US-07 | NFR-01 | TC-08, TC-09 | PASS — T-03 (360/768/1366), T-09 | |
 | AC-12 | US-07 | NFR-03 | TC-13, TC-14 | PASS — T-10, T-11, T-05 (axe 0 violations) | |
-| AC-13 | US-08 | FR-10, NFR-04 | TC-18 | — (manual) | |
+| AC-13 | US-08 | FR-10, NFR-04 | TC-18 | PASS — T-20 (footer privacy link, kk/ru/en, all pages; after fix `066be69`) | |
 | AC-14 | US-08 | FR-11, NFR-05 | TC-16, TC-20 | PASS — T-17 (404, internals), T-18 (headers); HTTPS redirect — D only | |
 
 Coverage of the remaining requirements:
@@ -299,14 +299,16 @@ Defects already found and fixed during development:
 | DEF-02 | axe-core `label-content-name-mismatch`: menu button `aria-label` «Мәзірді ашу» differs from visible text «Мәзір» | Minor | TC-14 (axe) | `aria-label` removed, visible label used — `3e928b4` | PASS — T-05 |
 | DEF-03 | Grant photo 236 KB > NFR-06 limit of 200 KB per image | Minor | TC-22 | Re-encoded to 193 KB — `3e928b4` | PASS — T-19 |
 | DEF-04 | `includes/` and `lang/` returned HTTP 200 on the local server (no `.htaccess`) | Major | TC-16 | PHP guard → 404 in every internal file — `f45b0a2` | PASS — T-17 |
-| DEF-05 | After renaming to `activities.php`, photo `alt` pointed to old keys → alt showed `[interests.hobby_alt]` | Major | TC-14 / T-02 extended | Keys fixed; test now also checks alt/title/meta — `14e96c1` | PASS — T-02 |
-| DEF-06 | Same section named differently in menu and page title (Хобби и достижения vs Интересы) | Minor | TC-03 | Terminology unified — `ed0b017` | PASS — tools/check_i18n |
-| DEF-07 | Texts contained claims not in content.md (e.g. "future projects will be on GitHub") | Major | TC-05, TC-06 | Shortened to owner's facts — `f1d0279` | PASS — manual review |
+| DEF-05 | After renaming to `activities.php`, photo `alt` pointed to old keys → alt showed `[interests.hobby_alt]` | Major | TC-14 / T-02 extended | Keys fixed; test now also checks alt/title/meta — `0ad904f` | PASS — T-02 |
+| DEF-06 | Same section named differently in menu and page title (Хобби и достижения vs Интересы) | Minor | TC-03 | Terminology unified — `67f8575` | PASS — tools/check_i18n |
+| DEF-07 | Texts contained claims not in content.md (e.g. "future projects will be on GitHub") | Major | TC-05, TC-06 | Shortened to owner's facts — `f3a7c7e` | PASS — manual review |
 
 Template for new defects:
 
 | ID | Description | Severity | Found in TC | Fix (commit) | Re-test (date, result) |
 |---|---|---|---|---|---|
-| DEF-08 | | | | | |
-| DEF-09 | | | | | |
+| DEF-08 | Fatal error in the footer (`date_creat()` typo) on every page: footer and privacy link missing, HTML not closed, PHP error with server path shown | Critical | TC-18 (agentic review R-01) | `date_create()` — `066be69` | PASS — T-20, 06.12.2026 |
+| DEF-09 | e2e suite reported 19/19 PASS while every page had DEF-08 (no check for PHP errors / footer) | Major | Agentic review R-02 | T-20 + raw-HTML check in T-17 — `066be69` | PASS — T-20 FAIL before fix, PASS after, 06.12.2026 |
 | DEF-10 | | | | | |
+| DEF-11 | | | | | |
+| DEF-12 | | | | | |

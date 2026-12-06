@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | ФИО | Arsen Abilmazhin |
-| ID | **[НЕ ЗАПОЛНЕНО]** |
+| ID | указан только в PDF-версии для сдачи (не публикуется в репозитории) |
 | Курс | Software Engineering — TSIS #01; KBTU, School of Information Technology and Engineering, Information Systems, 3rd year |
 | Дата | 06.12.2026 |
 | Платформа vibe coding | Claude Code |
@@ -153,17 +153,17 @@ publishing grades, documents, phone number, home address or ID numbers.
 **Iteration 2 — Quality (accessibility, security, tests, animations, launch):** B-07…B-13, 21 SP.
 
 ### 10. Changes after iterations / checkpoints
-*To be filled in by the owner after each teacher supervision checkpoint.*
+*No teacher supervision checkpoints were held (confirmed by the owner, 06.12.2026).*
 
 | Checkpoint / iteration | Date | Feedback received | What changed | Affected IDs |
 |---|---|---|---|---|
-| Checkpoint #01 — Requirements | | | | |
-| Checkpoint #02 — Design | | | | |
+| Checkpoint #01 — Requirements | — | Not held | — | — |
+| Checkpoint #02 — Design | — | Not held | — | — |
 | Iteration 1 — MVP done | | | | |
-| Checkpoint #03 — Prototype | | | | |
-| Checkpoint #04 — Quality | | | | |
+| Checkpoint #03 — Prototype | — | Not held | — | — |
+| Checkpoint #04 — Quality | — | Not held | — | — |
 | Iteration 2 — Quality done | | | | |
-| Checkpoint #05 — Launch | | | | |
+| Checkpoint #05 — Launch | — | Not held | — | — |
 
 
 ## 2. Контент, приватность и этика (T2)
@@ -721,10 +721,10 @@ US-01…US-08, AC-01…AC-14).
 
 **Environments**
 - **L** — local: `php -S localhost:8000 -t site` (PHP 8.3), Windows 11.
-- **D** — deployed: `https://TODO.freedev.app` (InfinityFree).
+- **D** — deployed: `https://arsenabilmazhin.freedev.app` (InfinityFree).
 
 **Automated checks** (run before every release, results in `docs/test-results/`):
-- `node tests/e2e.cjs` — browser tests T-01…T-19 (Edge/Chromium + axe-core);
+- `node tests/e2e.cjs` — browser tests T-01…T-20 (Edge/Chromium + axe-core);
 - `php tests/check_i18n.php` — language whitelist, escaping, English fallback;
 - `php tools/check_i18n.php` — missing / extra / untranslated keys.
 
@@ -986,7 +986,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 | AC-10 | US-06 | FR-09, NFR-04, NFR-05 | TC-12, TC-19 | PASS — T-15, T-16, T-14 | |
 | AC-11 | US-07 | NFR-01 | TC-08, TC-09 | PASS — T-03 (360/768/1366), T-09 | |
 | AC-12 | US-07 | NFR-03 | TC-13, TC-14 | PASS — T-10, T-11, T-05 (axe 0 violations) | |
-| AC-13 | US-08 | FR-10, NFR-04 | TC-18 | — (manual) | |
+| AC-13 | US-08 | FR-10, NFR-04 | TC-18 | PASS — T-20 (footer privacy link, kk/ru/en, all pages; after fix `066be69`) | |
 | AC-14 | US-08 | FR-11, NFR-05 | TC-16, TC-20 | PASS — T-17 (404, internals), T-18 (headers); HTTPS redirect — D only | |
 
 Coverage of the remaining requirements:
@@ -1015,17 +1015,19 @@ Defects already found and fixed during development:
 | DEF-02 | axe-core `label-content-name-mismatch`: menu button `aria-label` «Мәзірді ашу» differs from visible text «Мәзір» | Minor | TC-14 (axe) | `aria-label` removed, visible label used — `3e928b4` | PASS — T-05 |
 | DEF-03 | Grant photo 236 KB > NFR-06 limit of 200 KB per image | Minor | TC-22 | Re-encoded to 193 KB — `3e928b4` | PASS — T-19 |
 | DEF-04 | `includes/` and `lang/` returned HTTP 200 on the local server (no `.htaccess`) | Major | TC-16 | PHP guard → 404 in every internal file — `f45b0a2` | PASS — T-17 |
-| DEF-05 | After renaming to `activities.php`, photo `alt` pointed to old keys → alt showed `[interests.hobby_alt]` | Major | TC-14 / T-02 extended | Keys fixed; test now also checks alt/title/meta — `14e96c1` | PASS — T-02 |
-| DEF-06 | Same section named differently in menu and page title (Хобби и достижения vs Интересы) | Minor | TC-03 | Terminology unified — `ed0b017` | PASS — tools/check_i18n |
-| DEF-07 | Texts contained claims not in content.md (e.g. "future projects will be on GitHub") | Major | TC-05, TC-06 | Shortened to owner's facts — `f1d0279` | PASS — manual review |
+| DEF-05 | After renaming to `activities.php`, photo `alt` pointed to old keys → alt showed `[interests.hobby_alt]` | Major | TC-14 / T-02 extended | Keys fixed; test now also checks alt/title/meta — `0ad904f` | PASS — T-02 |
+| DEF-06 | Same section named differently in menu and page title (Хобби и достижения vs Интересы) | Minor | TC-03 | Terminology unified — `67f8575` | PASS — tools/check_i18n |
+| DEF-07 | Texts contained claims not in content.md (e.g. "future projects will be on GitHub") | Major | TC-05, TC-06 | Shortened to owner's facts — `f3a7c7e` | PASS — manual review |
 
 Template for new defects:
 
 | ID | Description | Severity | Found in TC | Fix (commit) | Re-test (date, result) |
 |---|---|---|---|---|---|
-| DEF-08 | | | | | |
-| DEF-09 | | | | | |
+| DEF-08 | Fatal error in the footer (`date_creat()` typo) on every page: footer and privacy link missing, HTML not closed, PHP error with server path shown | Critical | TC-18 (agentic review R-01) | `date_create()` — `066be69` | PASS — T-20, 06.12.2026 |
+| DEF-09 | e2e suite reported 19/19 PASS while every page had DEF-08 (no check for PHP errors / footer) | Major | Agentic review R-02 | T-20 + raw-HTML check in T-17 — `066be69` | PASS — T-20 FAIL before fix, PASS after, 06.12.2026 |
 | DEF-10 | | | | | |
+| DEF-11 | | | | | |
+| DEF-12 | | | | | |
 
 
 ## 7. Агентное ревью (T7)
@@ -1033,7 +1035,7 @@ Template for new defects:
 *Источник: `docs/review.md`*
 
 **Reviewer:** AI agent (Claude Code, Claude Opus 5.5), role "strict code reviewer".
-**Scope:** the whole repository at commit `680c6e8`, checked against `docs/requirements.md`.
+**Scope:** the whole repository at commit `86912b8`, checked against `docs/requirements.md`.
 **Rule:** report only, no fixes. The owner decides what happens to each finding (last column).
 **Method:** read every PHP/JS/CSS/.htaccess file; ran the local server
 (`php -S localhost:8000 -t site`), `curl` on all pages, `php tests/check_i18n.php`,
@@ -1046,10 +1048,10 @@ a real risk on the host · **low** = quality / hygiene.
 
 | ID | Axis | Sev. | File : line | Evidence | Proposed fix | Owner decision |
 |---|---|---|---|---|---|---|
-| R-01 | Requirements | **high** | `site/inc/footer.php:11` | `date_creat(LAST_UPDATED)` is a typo of `date_create`. Every page ends with `Fatal error: Uncaught Error: Call to undefined function date_creat()` (seen with `curl -s "http://localhost:8000/?lang=en" \| tail`). The footer, its "Privacy" link and `</main></body></html>` are never output. Introduced in commit `14e96c1`. Breaks **AC-13 / FR-10** (privacy link in footer) and leaves invalid HTML on every page. | Change to `date_create(...)`, or drop the variable and use `substr(LAST_UPDATED, 0, 4)`. | |
-| R-02 | Maintainability (tests) | **high** | `tests/e2e.cjs:72` | The e2e suite passed 19/19 while every page had a fatal error. It checks only `[key]` placeholders, `lang`, overflow, images and axe. It never checks for PHP errors or for the footer. `docs/prerelease-review.md:71` and `docs/tests.md` (traceability) report these results as evidence. | Add a check to T-01/T-02 that the body contains no `Fatal error`/`Warning:`/`Notice:` and that `footer.site-footer a[href*="#privacy"]` exists. Add a test for AC-13. Re-run and update the reported results. | |
+| R-01 | Requirements | **high** | `site/inc/footer.php:11` | `date_creat(LAST_UPDATED)` is a typo of `date_create`. Every page ends with `Fatal error: Uncaught Error: Call to undefined function date_creat()` (seen with `curl -s "http://localhost:8000/?lang=en" \| tail`). The footer, its "Privacy" link and `</main></body></html>` are never output. Introduced in commit `0ad904f`. Breaks **AC-13 / FR-10** (privacy link in footer) and leaves invalid HTML on every page. | Change to `date_create(...)`, or drop the variable and use `substr(LAST_UPDATED, 0, 4)`. | **Accepted** — fixed in `066be69` (`date_create`); regression test T-20 |
+| R-02 | Maintainability (tests) | **high** | `tests/e2e.cjs:72` | The e2e suite passed 19/19 while every page had a fatal error. It checks only `[key]` placeholders, `lang`, overflow, images and axe. It never checks for PHP errors or for the footer. `docs/prerelease-review.md:71` and `docs/tests.md` (traceability) report these results as evidence. | Add a check to T-01/T-02 that the body contains no `Fatal error`/`Warning:`/`Notice:` and that `footer.site-footer a[href*="#privacy"]` exists. Add a test for AC-13. Re-run and update the reported results. | **Accepted** — new T-20 (raw HTML complete, no PHP errors, footer privacy link per language) and T-17 checks 404 HTML; FAIL before the fix, 20/20 PASS after (`066be69`) |
 | R-03 | Security | **medium** | `site/inc/bootstrap.php:6` (whole `site/`) | No `ini_set('display_errors', '0')` / `error_reporting` anywhere. R-01 shows the result: the error is printed to visitors with the absolute server path (`C:\Users\…\site\inc\footer.php`). On InfinityFree the setting depends on the account's PHP config, so the code does not guarantee NFR-05 "no disclosure". | At the top of `bootstrap.php`: `ini_set('display_errors', '0'); ini_set('log_errors', '1');`. Optionally also `php_flag display_errors off` in `.htaccess`. | |
-| R-04 | Security | **medium** | `site/inc/bootstrap.php:40-45`, `site/.htaccess:22` | No `Strict-Transport-Security` header. The HTTPS redirect (`.htaccess:12`) does not stop SSL stripping on the first visit. NFR-05 asks for "HTTPS only". | After HTTPS works on the deployed site, send `Strict-Transport-Security: max-age=31536000` only when `is_https()`. Do not add `preload` on a shared free subdomain. | |
+| R-04 | Security | **medium** | `site/inc/bootstrap.php:40-45`, `site/.htaccess:22` | No `Strict-Transport-Security` header. The HTTPS redirect (`.htaccess:12`) does not stop SSL stripping on the first visit. NFR-05 asks for "HTTPS only". | After HTTPS works on the deployed site, send `Strict-Transport-Security: max-age=31536000` only when `is_https()`. Do not add `preload` on a shared free subdomain. | **Corrected** — HSTS enabled only after HTTPS was verified on the deployed host (06.12.2026: valid certificate, http → https); sent only when `is_https()`, `max-age=31536000`, no `includeSubDomains`/`preload` (shared free domain) — `066be69` |
 | R-05 | Requirements (docs) | **medium** | `docs/requirements.md:53-54, 87-90` | FR-05, FR-06, FR-07, AC-05, AC-06 and AC-07 still name the old pages "Education page lists subjects", "Interests page", "Skills & plans page". The site has 7 pages (Subjects, Activities, Projects, Plans). The traceability in `docs/tests.md` therefore points to pages that no longer exist under those names. | Update the FR/AC wording to the 7-page structure, then record the change in §10 "Changes after iterations". | |
 | R-06 | Requirements (evidence) | **medium** | `docs/requirements.md:66, 69, 71` | Three measurable NFRs have no evidence yet: Lighthouse Accessibility ≥ 90, Lighthouse Performance ≥ 85 (only axe and page weight are automated), and Firefox / mobile Safari (only Edge was tested). | Run TC-14 and TC-15 on the deployed site and fill in the evidence. Until then these NFRs are **not verified**. | |
 | R-07 | Requirements (docs) | low | `docs/tests.md:280` | Says "T-19 (max page 94 KB)". The latest T-19 output shows `/activities.php=230KB`. The NFR-06 limit (≤ 1 MB) is still met, but the stated number is wrong. | Replace it with the actual value from `docs/test-results/e2e-results-local.json`. | |
@@ -1059,7 +1061,7 @@ a real risk on the host · **low** = quality / hygiene.
 | R-11 | Accessibility | low | `site/inc/header.php:46` | Language links have both `title="Қазақша"` and a visually hidden "Қазақша". Some screen readers announce the name twice. The `title` tooltip is also unreachable by keyboard. | Remove the `title` attribute. The accessible name already comes from the hidden span. | |
 | R-12 | Accessibility | low | `site/assets/css/style.css:280` | The sidebar social links (`.social a`, 14 px text) have no minimum target size. Every other control is ≥ 44 px (DESIGN.md rule). This passes WCAG 2.1 AA but breaks the project's own rule. | Add `display:inline-flex; min-height:44px; align-items:center` to `.social a`. | |
 | R-13 | Security | low | `site/inc/bootstrap.php:49-50`, `site/inc/i18n.php:199` | `is_https()` trusts a client-supplied `X-Forwarded-Proto`. `absolute_url()` builds canonical/hreflang URLs from the `Host` header (characters are filtered, the value is not). Impact is limited to the requester's own response, and there is no shared cache. | Put the public origin in a constant, e.g. `SITE_URL`, after deployment and use it in `absolute_url()`. Keep the `X-Forwarded-Proto` check, since InfinityFree needs it, and document why. | |
-| R-14 | Maintainability | low | `site/inc/i18n.php:73, 80`; `site/inc/header.php:63` | State is passed through globals (`$LANG`, `$STRINGS`, `$FALLBACK`, `$PAGE`). `render_header()` now also writes `$PAGE` as a side effect. This works but is implicit, and `lang_url()` silently falls back to `home` if called before `render_header()`. | Acceptable at this size. Alternatively use a small `final class I18n` with static state. At minimum, document the call order in AGENTS.md. | |
+| R-14 | Maintainability | low | `site/inc/i18n.php:73, 80`; `site/inc/header.php:63` | State is passed through globals (`$LANG`, `$STRINGS`, `$FALLBACK`, `$PAGE`). `render_header()` now also writes `$PAGE` as a side effect. This works but is implicit, and `lang_url()` silently falls back to `home` if called before `render_header()`. | Acceptable at this size. Alternatively use a small `final class I18n` with static state. At minimum, document the call order in AGENTS.md. | **Rejected** — globals are justified for a site of this size |
 | R-15 | Maintainability | low | `site/.htaccess:22-25` + `site/inc/bootstrap.php:41-45` | The security headers are defined twice, and CSP exists only in PHP, so static files get no CSP. Two sources of truth can drift. | Keep one list, e.g. only `.htaccess` with `Header always set` including CSP, with PHP as a fallback guarded by a comment. Or accept the duplication and note it in `AGENTS.md`. | |
 | R-16 | Maintainability | low | `site/.htaccess:40-45` | The second `<FilesMatch "^\.htaccess$">` is dead config: `^\.` in the first block already covers `.htaccess`. | Delete lines 43-45. | |
 | R-17 | Maintainability (docs) | low | `AGENTS.md:37-39` | The structure lists `docs/ai-log.md`, `docs/review.md` and `docs/reflection.md`. Two of them do not exist yet. | Create them (planned T7/T8) or mark them "to be added". | |
@@ -1100,12 +1102,25 @@ a real risk on the host · **low** = quality / hygiene.
 - **Secrets:** none in the repository (`git grep` for password/token/api_key/ftp).
 - **Honeypot and CSRF:** present. A request without a token is rejected (T-16).
 
+### 4. Owner decisions (06.12.2026)
+
+| Decision | Findings |
+|---|---|
+| Accepted | R-01, R-02 |
+| Corrected (accepted with the owner's change) | R-04 |
+| Rejected | R-14 |
+| Not decided yet | R-03, R-05…R-13, R-15…R-17 |
+
+After the fixes in `066be69`: FR-10 / AC-13 met (footer privacy link on every page, T-20),
+`node tests/e2e.cjs` 20/20 PASS, `php tests/check_i18n.php` PASS, `php tools/check_i18n.php` OK.
+
 
 ## 8. Запуск (T8)
 
 | Пункт | Значение |
 |---|---|
-| Публичный URL | **[НЕ ЗАПОЛНЕНО]** |
+| Публичный URL | https://arsenabilmazhin.freedev.app/ |
+| Репозиторий | https://github.com/Xazaart/tsis01-personal-site |
 | Хэш коммита релиза | **[НЕ ЗАПОЛНЕНО]** |
 | Дата запуска | **[НЕ ЗАПОЛНЕНО]** |
 | Скриншоты задеплоенного сайта | **[НЕ ЗАПОЛНЕНО]** |

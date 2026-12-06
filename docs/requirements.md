@@ -125,14 +125,14 @@ publishing grades, documents, phone number, home address or ID numbers.
 **Iteration 2 — Quality (accessibility, security, tests, animations, launch):** B-07…B-13, 21 SP.
 
 ## 10. Changes after iterations / checkpoints
-*To be filled in by the owner after each teacher supervision checkpoint.*
+*No teacher supervision checkpoints were held (confirmed by the owner, 06.12.2026).*
 
 | Checkpoint / iteration | Date | Feedback received | What changed | Affected IDs |
 |---|---|---|---|---|
-| Checkpoint #01 — Requirements | | | | |
-| Checkpoint #02 — Design | | | | |
+| Checkpoint #01 — Requirements | — | Not held | — | — |
+| Checkpoint #02 — Design | — | Not held | — | — |
 | Iteration 1 — MVP done | | | | |
-| Checkpoint #03 — Prototype | | | | |
-| Checkpoint #04 — Quality | | | | |
+| Checkpoint #03 — Prototype | — | Not held | — | — |
+| Checkpoint #04 — Quality | — | Not held | — | — |
 | Iteration 2 — Quality done | | | | |
-| Checkpoint #05 — Launch | | | | |
+| Checkpoint #05 — Launch | — | Not held | — | — |

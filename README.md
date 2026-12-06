@@ -6,7 +6,8 @@ Information Systems student, built for **TSIS #01 — Software Engineering**
 
 - **Stack:** PHP 8 (no framework, no database), HTML, CSS, vanilla JS
 - **Hosting:** InfinityFree free subdomain over HTTPS
-- **Public URL:** TODO: add after deployment
+- **Public URL:** https://arsenabilmazhin.freedev.app/
+- **Repository:** https://github.com/Xazaart/tsis01-personal-site
 - **Design system:** [`DESIGN.md`](DESIGN.md)
 - **Agent instructions:** [`AGENTS.md`](AGENTS.md)
 

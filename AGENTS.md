@@ -64,6 +64,7 @@ php -S localhost:8000 -t site          # run locally → http://localhost:8000
 php -l site/index.php                  # syntax-check one file
 php tests/check_i18n.php               # whitelist, escaping, en fallback
 php tools/check_i18n.php [--markdown]  # missing/extra keys, strings same as English
+python tools/build_report.py .          # assemble 01_Report.md from docs/ (REPORT_STUDENT_ID=... only for the PDF copy)
 for f in $(find site -name '*.php'); do php -l "$f"; done   # check all PHP files
 ```
 PHP 8.x must be installed locally (`winget install PHP.PHP.8.3` on Windows).
