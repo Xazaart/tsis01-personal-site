@@ -12,6 +12,11 @@ US-01…US-08, AC-01…AC-14).
 - `php tests/check_i18n.php` — language whitelist, escaping, English fallback;
 - `php tools/check_i18n.php` — missing / extra / untranslated keys.
 
+**Do not run `tests/e2e.cjs` against the deployed site.** It sends ~200 requests in a
+few minutes; on 06.12.2026 this made InfinityFree answer HTTP 502 (free-plan resource
+limit) until the limit reset. Deployed checks (environment **D**) are done manually
+(TC-14, TC-15, TC-20…TC-23) or with single page loads.
+
 The columns **Actual result**, **Pass/Fail** and **Evidence** are filled in by the
 owner during manual testing (screenshots → `docs/screenshots/`).
 
