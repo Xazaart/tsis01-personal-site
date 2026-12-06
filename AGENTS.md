@@ -28,6 +28,7 @@ tsis01-site/
 ├── .gitignore
 ├── docs/
 │   ├── requirements.md    # FR / NFR / user stories / acceptance criteria / backlog
+│   ├── prerelease-review.md # pre-release review findings and fixes
 │   ├── i18n-review.md     # full kk/ru/en string table with review notes
 │   ├── content.md         # owner-provided facts (single source of truth)
 │   ├── privacy.md         # content inventory, assets, public/private/omitted, risks
@@ -61,7 +62,6 @@ tsis01-site/
 ```bash
 php -S localhost:8000 -t site          # run locally → http://localhost:8000
 php -l site/index.php                  # syntax-check one file
-php tests/check_translations.php       # all keys present in kk/ru/en
 php tests/check_i18n.php               # whitelist, escaping, en fallback
 php tools/check_i18n.php [--markdown]  # missing/extra keys, strings same as English
 for f in $(find site -name '*.php'); do php -l "$f"; done   # check all PHP files

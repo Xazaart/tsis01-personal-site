@@ -108,11 +108,11 @@ return [
         'title'        => 'Completed subjects',
         'lead'         => 'Subjects I have completed at KBTU and what I learned in each of them.',
         'list'         => [
-            ['Programming Principles 1 & 2', 'I learned to write code in Python and C++ — from basic syntax to writing working programs on my own.'],
-            ['Databases', 'I learned how to design relational databases and write queries in SQL.'],
-            ['Algorithms', 'I learned to break down complex problems and come up with solutions for them.'],
-            ['Object-Oriented Programming', 'I studied OOP in Java and learned to build programs out of classes and objects.'],
-            ['Computer Networks', 'I understood how computer networks work and how devices exchange data.'],
+            ['Programming Principles 1 & 2', 'I learned to write code in Python and C++.'],
+            ['Databases', 'I learned how to build databases using SQL.'],
+            ['Algorithms', 'I learned to come up with solutions for complex problems.'],
+            ['Object-Oriented Programming', 'I studied object-oriented programming in Java.'],
+            ['Computer Networks', 'I learned how computer networks work.'],
         ],
     ],
     'activities' => [
@@ -126,9 +126,9 @@ return [
         'ach_title'     => 'Grant, 2023',
         'ach_p'         => 'Thanks to my programming skills, I won a grant in 2023.',
         'ach_alt'       => 'Three students standing in front of a school building; the one in the middle holds a framed certificate',
-        'ach_caption'   => 'With friends on the day of the award (published with their permission)',
+        'ach_caption'   => 'With friends — grant photo (published with their permission)',
         'extra_h'       => 'Extracurricular activities',
-        'extra_p'       => 'At the moment I am not a member of student clubs or organised extracurricular activities. My main activity outside classes is cooking.',
+        'extra_p'       => 'At the moment I do not take part in extracurricular activities.',
     ],
     'projects' => [
         'title'       => 'Projects & skills',
@@ -143,7 +143,7 @@ return [
             ['Networking basics', 'Computer Networks'],
         ],
         'projects_h'  => 'Projects',
-        'projects_p'  => 'I do not have public projects yet. My code and future projects will be on GitHub.',
+        'projects_p'  => 'I do not have public projects yet. My code is on GitHub.',
         'github_link' => 'My GitHub profile',
     ],
     'plans' => [
@@ -152,7 +152,7 @@ return [
         'study_h'  => 'Study',
         'study_p'  => 'I am continuing my studies in Information Systems at KBTU.',
         'career_h' => 'Career',
-        'career_p' => 'My goal is to join Plata as a backend developer. The courses I have completed in databases, algorithms, OOP and networks are the foundation for backend development.',
+        'career_p' => 'My goal is to join Plata as a backend developer.',
     ],
     'contact' => [
         'title'   => 'Contact',

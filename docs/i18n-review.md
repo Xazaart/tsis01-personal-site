@@ -119,15 +119,15 @@ Rows marked **⚠ CHECK** — the owner (native Kazakh speaker) must confirm.
 | `subjects.title` | Өткен пәндер | Пройденные предметы | Completed subjects |  |
 | `subjects.lead` | ҚБТУ-да өткен пәндерім және әрқайсысынан не үйренгенім. | Предметы, которые я прошёл в КБТУ, и чему я на каждом из них научился. | Subjects I have completed at KBTU and what I learned in each of them. |  |
 | `subjects.list.0.0` | Бағдарламалау принциптері 1 және 2 | Принципы программирования 1 и 2 | Programming Principles 1 & 2 | ⚠ CHECK: official KK/RU course titles at KBTU |
-| `subjects.list.0.1` | Python және C++ тілдерінде код жазуды үйрендім — синтаксис негіздерінен бастап өз бетімше жұмыс істейтін бағдарлама жазуға дейін. | Научился писать код на Python и C++ — от основ синтаксиса до самостоятельного написания работающих программ. | I learned to write code in Python and C++ — from basic syntax to writing working programs on my own. |  |
+| `subjects.list.0.1` | Python және C++ тілдерінде код жазуды үйрендім. | Научился писать код на Python и C++. | I learned to write code in Python and C++. | Shortened in pre-release review to match docs/content.md |
 | `subjects.list.1.0` | Дерекқорлар | Базы данных | Databases |  |
-| `subjects.list.1.1` | Реляциялық дерекқорларды жобалауды және SQL тілінде сұраныстар жазуды үйрендім. | Научился проектировать реляционные базы данных и писать запросы на SQL. | I learned how to design relational databases and write queries in SQL. |  |
+| `subjects.list.1.1` | SQL тілінде дерекқорларды қалай құруға болатынын түсіндім. | Понял, как строить базы данных на языке SQL. | I learned how to build databases using SQL. | Shortened in pre-release review to match docs/content.md |
 | `subjects.list.2.0` | Алгоритмдер | Алгоритмы | Algorithms |  |
-| `subjects.list.2.1` | Күрделі есептерді талдап, оларға шешім ойлап табуды үйрендім. | Научился разбирать сложные задачи и придумывать для них решения. | I learned to break down complex problems and come up with solutions for them. |  |
+| `subjects.list.2.1` | Күрделі есептерге шешім ойлап табуды үйрендім. | Научился придумывать решения для сложных задач. | I learned to come up with solutions for complex problems. | Shortened in pre-release review to match docs/content.md |
 | `subjects.list.3.0` | Объектіге бағытталған бағдарламалау | Объектно-ориентированное программирование | Object-Oriented Programming | ⚠ CHECK: KK abbreviation ОБП (Объектіге бағытталған бағдарламалау) vs ООП |
-| `subjects.list.3.1` | Java тілінде ОБП-ны оқып, бағдарламаны кластар мен объектілерден құруды үйрендім. | Изучил ООП на Java и научился строить программы из классов и объектов. | I studied OOP in Java and learned to build programs out of classes and objects. |  |
+| `subjects.list.3.1` | Java тілінде объектіге бағытталған бағдарламалауды өттім. | Прошёл объектно-ориентированное программирование на Java. | I studied object-oriented programming in Java. | Shortened in pre-release review to match docs/content.md |
 | `subjects.list.4.0` | Компьютерлік желілер | Компьютерные сети | Computer Networks |  |
-| `subjects.list.4.1` | Компьютерлік желілер қалай жұмыс істейтінін және құрылғылар деректерді қалай алмасатынын түсіндім. | Разобрался, как работают компьютерные сети и как устройства обмениваются данными. | I understood how computer networks work and how devices exchange data. |  |
+| `subjects.list.4.1` | Компьютерлік желілердің қалай жұмыс істейтінін түсіндім. | Понял, как работают компьютерные сети. | I learned how computer networks work. | Shortened in pre-release review to match docs/content.md |
 | `activities.title` | Хобби мен жетістіктер | Хобби и достижения | Hobbies & achievements | Changed in this review (was Қызығушылықтар / Интересы / Interests) |
 | `activities.lead` | Оқудан тыс өмірім туралы аздап. | Немного о моей жизни вне учёбы. | A little about my life outside of studies. |  |
 | `activities.hobby_h` | Хобби: тамақ әзірлеу және пісіру | Хобби: готовка и выпечка | Hobby: cooking and baking |  |
@@ -138,9 +138,9 @@ Rows marked **⚠ CHECK** — the owner (native Kazakh speaker) must confirm.
 | `activities.ach_title` | Грант, 2023 | Грант, 2023 | Grant, 2023 |  |
 | `activities.ach_p` | Бағдарламалау дағдыларымның арқасында 2023 жылы грант ұтып алдым. | Благодаря навыкам программирования в 2023 году я выиграл грант. | Thanks to my programming skills, I won a grant in 2023. |  |
 | `activities.ach_alt` | Мектеп ғимаратының алдында тұрған үш студент; ортадағысы жақтаудағы сертификатты ұстап тұр | Трое студентов стоят перед зданием школы; стоящий в центре держит сертификат в рамке | Three students standing in front of a school building; the one in the middle holds a framed certificate |  |
-| `activities.ach_caption` | Марапаттау күні достарыммен бірге (олардың келісімімен жарияланды) | С друзьями в день награждения (опубликовано с их согласия) | With friends on the day of the award (published with their permission) |  |
+| `activities.ach_caption` | Достарыммен бірге — грант кезіндегі сурет (олардың келісімімен жарияланды) | С друзьями — фото с гранта (опубликовано с их согласия) | With friends — grant photo (published with their permission) | Shortened in pre-release review to match docs/content.md |
 | `activities.extra_h` | Сабақтан тыс іс-әрекет | Внеучебная деятельность | Extracurricular activities |  |
-| `activities.extra_p` | Қазір студенттік клубтарға мүше емеспін және ұйымдастырылған сабақтан тыс іс-шараларға қатыспаймын. Оқудан тыс негізгі ісім — тамақ әзірлеу. | Сейчас я не состою в студенческих клубах и не участвую в организованной внеучебной деятельности. Моё основное занятие вне учёбы — готовка. | At the moment I am not a member of student clubs or organised extracurricular activities. My main activity outside classes is cooking. |  |
+| `activities.extra_p` | Қазір сабақтан тыс іс-шараларға қатыспаймын. | Сейчас я не участвую во внеучебной деятельности. | At the moment I do not take part in extracurricular activities. | Shortened in pre-release review to match docs/content.md |
 | `projects.title` | Жобалар мен дағдылар | Проекты и навыки | Projects & skills |  |
 | `projects.lead` | Курстарда алған дағдыларым және кодымның қайда екені. | Навыки, которые я получил на курсах, и где лежит мой код. | Skills I gained in my courses and where my code lives. |  |
 | `projects.skills_h` | Дағдылар | Навыки | Skills |  |
@@ -156,14 +156,14 @@ Rows marked **⚠ CHECK** — the owner (native Kazakh speaker) must confirm.
 | `projects.skills.4.0` | Желілер негіздері | Основы сетей | Networking basics |  |
 | `projects.skills.4.1` | Компьютерлік желілер | Компьютерные сети | Computer Networks |  |
 | `projects.projects_h` | Жобалар | Проекты | Projects |  |
-| `projects.projects_p` | Әзірге жария жобаларым жоқ. Кодым мен болашақ жобаларым GitHub-та болады. | Публичных проектов у меня пока нет. Мой код и будущие проекты будут на GitHub. | I do not have public projects yet. My code and future projects will be on GitHub. |  |
+| `projects.projects_p` | Әзірге жария жобаларым жоқ. Кодым GitHub-та. | Публичных проектов у меня пока нет. Мой код — на GitHub. | I do not have public projects yet. My code is on GitHub. | Shortened in pre-release review to match docs/content.md |
 | `projects.github_link` | Менің GitHub профилім | Мой профиль на GitHub | My GitHub profile |  |
 | `plans.title` | Жоспарлар | Планы | Plans |  |
 | `plans.lead` | Оқу мен мансапқа қатысты жоспарларым. | Мои планы на учёбу и карьеру. | My plans for study and career. |  |
 | `plans.study_h` | Оқу | Учёба | Study |  |
 | `plans.study_p` | ҚБТУ-да «Ақпараттық жүйелер» мамандығы бойынша оқуымды жалғастырып жатырмын. | Продолжаю учиться в КБТУ по специальности «Информационные системы». | I am continuing my studies in Information Systems at KBTU. |  |
 | `plans.career_h` | Мансап | Карьера | Career |  |
-| `plans.career_p` | Мақсатым — Plata компаниясына бэкенд-әзірлеуші болып жұмысқа орналасу. Дерекқорлар, алгоритмдер, ОБП және желілер бойынша өткен курстарым — бэкенд-әзірлеудің негізі. | Моя цель — устроиться в Plata бэкенд-разработчиком. Пройденные курсы по базам данных, алгоритмам, ООП и сетям — основа для бэкенд-разработки. | My goal is to join Plata as a backend developer. The courses I have completed in databases, algorithms, OOP and networks are the foundation for backend development. |  |
+| `plans.career_p` | Мақсатым — Plata компаниясына бэкенд-әзірлеуші болып жұмысқа орналасу. | Моя цель — устроиться в Plata бэкенд-разработчиком. | My goal is to join Plata as a backend developer. | Shortened in pre-release review to match docs/content.md |
 | `contact.title` | Байланыс | Контакты | Contact |  |
 | `contact.lead` | Маған төмендегі кез келген арна арқылы хабарласа аласыз. | Со мной можно связаться любым из способов ниже. | You can reach me through any of the channels below. |  |
 | `contact.links_h` | Профильдер мен пошта | Профили и почта | Profiles and e-mail |  |

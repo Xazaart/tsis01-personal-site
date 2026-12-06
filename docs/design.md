@@ -221,7 +221,7 @@ Sequence diagram: [`diagrams/usecase.mmd`](diagrams/usecase.mmd)
 - **No database.** Content is static and small (~140 strings per language).
 - Texts are PHP arrays in `lang/*.php` (`return [...]`), loaded once per request
   (English loaded additionally only if a key is missing);
-  `tests/check_translations.php` verifies identical keys in all languages.
+  `tools/check_i18n.php` verifies identical keys in all languages.
 - Visitor data: nothing is stored. The only state is the language cookie and a
   PHP session holding the CSRF token for the contact form.
 - Source of truth for facts: `docs/content.md`; backup: git repository.

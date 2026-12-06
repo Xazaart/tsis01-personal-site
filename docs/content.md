@@ -6,7 +6,7 @@ The website may contain **only** these facts. Anything else is marked TODO.
 | Topic | Fact |
 |---|---|
 | Name | Arsen Abilmazhin; ru: Арсен Абилмажин; kk: Арсен Әбілмәжін (patronymic — kept private, not published) |
-| University | KBTU — Kazakh-British Technical University |
+| University | KBTU — Kazakh-British Technical University (Almaty) |
 | School / faculty | School of Information Technology and Engineering |
 | Major | Information Systems |
 | Year | 3rd year, enrolled in 2024 |

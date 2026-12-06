@@ -12,7 +12,7 @@ render_header('projects');
 <section class="section" id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title"><?= t('projects.projects_h') ?></h2>
     <p class="reveal"><?= t('projects.projects_p') ?></p>
-    <p class="reveal"><a href="<?= e(SOCIAL_LINKS['github']) ?>" rel="noopener noreferrer" target="_blank"><?= t('projects.github_link') ?><span class="visually-hidden"> (<?= t('a11y.new_tab') ?>)</span></a></p>
+    <p class="reveal"><?= external_link(SOCIAL_LINKS['github'][0], t('projects.github_link')) ?></p>
 </section>
 
 <section class="section" id="skills" aria-labelledby="skills-title">

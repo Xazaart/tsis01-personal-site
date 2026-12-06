@@ -6,7 +6,7 @@ Sources: [`content.md`](content.md) (owner-provided facts) and
 ## 1. Content inventory
 
 Translation status: **✔ done** = text exists in `site/lang/{kk,ru,en}.php` and is
-covered by `tests/check_translations.php`. **Owner review** of all kk/ru texts by Arsen
+covered by `tools/check_i18n.php`. **Owner review** of all kk/ru texts by Arsen
 (native Kazakh speaker, fluent Russian): TODO — mark the date here when done.
 
 | Content item | Page | KK | RU | EN | Translation status |

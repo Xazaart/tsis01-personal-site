@@ -77,6 +77,14 @@ function field_attrs(string $field, array $errors, string $hintId = ''): string
     return $out . ($ids ? ' aria-describedby="' . e(implode(' ', $ids)) . '"' : '');
 }
 
+/** Error message under a field (hidden when the field is valid; JS fills it in later). */
+function field_error(string $field, array $errors): string
+{
+    $has = isset($errors[$field]);
+    return '<p class="field__error" id="' . e($field) . '-error"' . ($has ? '' : ' hidden') . '>'
+        . ($has ? t('contact.errors.' . $errors[$field]) : '') . '</p>';
+}
+
 render_header('contact');
 ?>
 <header class="page-header reveal">
@@ -88,9 +96,9 @@ render_header('contact');
     <h2 id="links-title"><?= t('contact.links_h') ?></h2>
     <dl class="contact-list">
         <div><dt><?= t('contact.labels.email') ?></dt><dd><a href="mailto:<?= e(OWNER_EMAIL) ?>"><?= e(OWNER_EMAIL) ?></a></dd></div>
-        <div><dt><?= t('contact.labels.telegram') ?></dt><dd><a href="<?= e(SOCIAL_LINKS['telegram']) ?>" rel="noopener noreferrer" target="_blank">@Xazzart<span class="visually-hidden"> (<?= t('a11y.new_tab') ?>)</span></a></dd></div>
-        <div><dt><?= t('contact.labels.instagram') ?></dt><dd><a href="<?= e(SOCIAL_LINKS['instagram']) ?>" rel="noopener noreferrer" target="_blank">@xazaart<span class="visually-hidden"> (<?= t('a11y.new_tab') ?>)</span></a></dd></div>
-        <div><dt><?= t('contact.labels.github') ?></dt><dd><a href="<?= e(SOCIAL_LINKS['github']) ?>" rel="noopener noreferrer" target="_blank">github.com/Xazaart<span class="visually-hidden"> (<?= t('a11y.new_tab') ?>)</span></a></dd></div>
+<?php foreach (SOCIAL_LINKS as $key => [$url, $handle]): ?>
+        <div><dt><?= t('contact.labels.' . $key) ?></dt><dd><?= external_link($url, e($handle)) ?></dd></div>
+<?php endforeach; ?>
     </dl>
 </section>
 
@@ -123,6 +131,7 @@ render_header('contact');
           data-msg-message-required="<?= t('contact.errors.message_required') ?>"
           data-msg-message-length="<?= t('contact.errors.message_length') ?>">
         <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
+        <!-- Honeypot for bots: hidden from people and assistive tech, intentionally not translated. -->
         <div class="hp" aria-hidden="true">
             <label for="website">Website</label>
             <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
@@ -132,21 +141,21 @@ render_header('contact');
             <label for="name"><?= t('contact.form.name') ?> <span class="req">(<?= t('contact.form.required') ?>)</span></label>
             <input type="text" id="name" name="name" autocomplete="name" required minlength="2" maxlength="80"
                    value="<?= e($values['name']) ?>"<?= field_attrs('name', $errors) ?>>
-            <p class="field__error" id="name-error"<?= isset($errors['name']) ? '' : ' hidden' ?>><?= isset($errors['name']) ? t('contact.errors.' . $errors['name']) : '' ?></p>
+            <?= field_error('name', $errors) ?>
         </div>
 
         <div class="field">
             <label for="email"><?= t('contact.form.email') ?> <span class="req">(<?= t('contact.form.required') ?>)</span></label>
             <input type="email" id="email" name="email" autocomplete="email" required maxlength="254" inputmode="email"
                    value="<?= e($values['email']) ?>"<?= field_attrs('email', $errors) ?>>
-            <p class="field__error" id="email-error"<?= isset($errors['email']) ? '' : ' hidden' ?>><?= isset($errors['email']) ? t('contact.errors.' . $errors['email']) : '' ?></p>
+            <?= field_error('email', $errors) ?>
         </div>
 
         <div class="field">
             <label for="message"><?= t('contact.form.message') ?> <span class="req">(<?= t('contact.form.required') ?>)</span></label>
             <p class="field__hint" id="message-hint"><?= t('contact.form.hint_message') ?></p>
             <textarea id="message" name="message" rows="6" required minlength="10" maxlength="2000"<?= field_attrs('message', $errors, 'message-hint') ?>><?= e($values['message']) ?></textarea>
-            <p class="field__error" id="message-error"<?= isset($errors['message']) ? '' : ' hidden' ?>><?= isset($errors['message']) ? t('contact.errors.' . $errors['message']) : '' ?></p>
+            <?= field_error('message', $errors) ?>
         </div>
 
         <button class="button" type="submit"><?= t('contact.form.submit') ?></button>

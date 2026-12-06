@@ -93,8 +93,8 @@ function render_header(string $page): void
         </nav>
 
         <ul class="social" aria-label="<?= t('a11y.social') ?>">
-<?php foreach (SOCIAL_LINKS as $key => $url): ?>
-            <li><a href="<?= e($url) ?>" rel="noopener noreferrer me" target="_blank"><?= t('contact.labels.' . $key) ?><span class="visually-hidden"> (<?= t('a11y.new_tab') ?>)</span></a></li>
+<?php foreach (SOCIAL_LINKS as $key => [$url]): ?>
+            <li><?= external_link($url, t('contact.labels.' . $key), 'noopener noreferrer me') ?></li>
 <?php endforeach; ?>
         </ul>
     </header>

@@ -29,10 +29,11 @@ const PAGES = [
     'contact'    => 'contact.php',
 ];
 
+/** Public profiles: key => [url, visible handle]. Order = order on the page. */
 const SOCIAL_LINKS = [
-    'github'    => 'https://github.com/Xazaart',
-    'telegram'  => 'https://t.me/Xazzart',
-    'instagram' => 'https://www.instagram.com/xazaart/',
+    'telegram'  => ['https://t.me/Xazzart', '@Xazzart'],
+    'instagram' => ['https://www.instagram.com/xazaart/', '@xazaart'],
+    'github'    => ['https://github.com/Xazaart', 'github.com/Xazaart'],
 ];
 
 /* ---------- security headers (also set in .htaccess where supported) ---------- */
@@ -55,6 +56,16 @@ function is_https(): bool
 function e(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/**
+ * Link to an external site in a new tab, with a screen-reader hint.
+ * $labelHtml must already be escaped (e.g. the result of t() or e()).
+ */
+function external_link(string $url, string $labelHtml, string $rel = 'noopener noreferrer'): string
+{
+    return '<a href="' . e($url) . '" rel="' . e($rel) . '" target="_blank">' . $labelHtml
+        . '<span class="visually-hidden"> (' . t('a11y.new_tab') . ')</span></a>';
 }
 
 /** Unicode-aware string length that works without mbstring. */

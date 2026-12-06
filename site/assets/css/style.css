@@ -10,7 +10,6 @@
   --on-accent: #ffffff;
   --canvas: #ffffff;
   --surface: #f6f5f4;
-  --surface-soft: #fafaf9;
   --hairline: #e5e3df;
   --hairline-strong: #c8c4be;
   --ink: #1a1a1a;
@@ -30,7 +29,6 @@
   --s-xxl: 3rem;
   --s-section: 3rem;
 
-  --r-sm: 6px;
   --r-md: 8px;
   --r-lg: 12px;
   --r-full: 9999px;
