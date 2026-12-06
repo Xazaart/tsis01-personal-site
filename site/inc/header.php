@@ -1,13 +1,10 @@
 <?php
 /**
- * Layout partials: <head>, sidebar/header with navigation and language
- * switcher, footer, and a responsive <picture> helper.
+ * Page header partial: <head>, sidebar with identity, language switcher, navigation; image helper.
  */
 declare(strict_types=1);
 
 if (!defined('APP')) { http_response_code(404); exit; }
-
-const LAST_UPDATED = '2026-12-06';
 
 /** Responsive image: WebP with JPEG fallback, explicit size to avoid layout shift. */
 function picture(string $name, string $altKey, int $width, int $height, string $class = '', bool $eager = false): string
@@ -103,22 +100,5 @@ function render_header(string $page): void
     </header>
 
     <main id="main" class="content" tabindex="-1">
-<?php
-}
-
-function render_footer(): void
-{
-    $date = date_create(LAST_UPDATED);
-    ?>
-    </main>
-
-    <footer class="site-footer">
-        <p><?= te('footer.updated') ?> <time datetime="<?= LAST_UPDATED ?>"><?= e(t('footer.updated_date')) ?></time></p>
-        <p><a href="<?= e(page_url('contact')) ?>#privacy"><?= te('footer.privacy') ?></a> · <?= te('footer.built') ?></p>
-        <p>© <?= $date ? $date->format('Y') : '' ?> <?= te('site.name') ?></p>
-    </footer>
-</div>
-</body>
-</html>
 <?php
 }

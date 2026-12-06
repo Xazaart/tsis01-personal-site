@@ -1,67 +1,10 @@
 <?php
 /**
- * Bootstrap: configuration, security headers, language detection, helpers.
- * Included at the top of every page. Not meant to be requested directly.
+ * Language handling: whitelist kk|ru|en, ?lang= parameter, cookie, Accept-Language; translation lookup.
  */
 declare(strict_types=1);
 
-if (realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
-    http_response_code(404);
-    exit;
-}
-
-define('APP', true);
-
-const SUPPORTED_LANGS = ['kk', 'ru', 'en'];
-const DEFAULT_LANG    = 'kk';
-const LANG_COOKIE     = 'lang';
-const OWNER_EMAIL     = 'abilmazinarsen@gmail.com';
-
-/** Pages of the main navigation: key => file name. Order = menu order. */
-const PAGES = [
-    'home'      => 'index.php',
-    'education' => 'education.php',
-    'interests' => 'interests.php',
-    'plans'     => 'plans.php',
-    'contact'   => 'contact.php',
-];
-
-const SOCIAL_LINKS = [
-    'github'    => 'https://github.com/Xazaart',
-    'telegram'  => 'https://t.me/Xazzart',
-    'instagram' => 'https://www.instagram.com/xazaart/',
-];
-
-/* ---------- security headers (also set in .htaccess where supported) ---------- */
-header('Content-Type: text/html; charset=UTF-8');
-header("Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
-header('X-Content-Type-Options: nosniff');
-header('Referrer-Policy: strict-origin-when-cross-origin');
-header('X-Frame-Options: DENY');
-header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
-
-function is_https(): bool
-{
-    return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
-}
-
-/* ---------- helpers ---------- */
-
-/** Escape a value for HTML output (text and attribute context). */
-function e(string $value): string
-{
-    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
-
-/** Unicode-aware string length that works without mbstring. */
-function str_length(string $s): int
-{
-    if (function_exists('mb_strlen')) {
-        return mb_strlen($s, 'UTF-8');
-    }
-    return (int) preg_match_all('/./us', $s);
-}
+if (!defined('APP')) { http_response_code(404); exit; }
 
 /* ---------- language ---------- */
 
@@ -153,5 +96,3 @@ function absolute_url(string $relative): string
     $rel    = ltrim(preg_replace('#^\./#', '', $relative), '/');
     return $scheme . '://' . $host . '/' . $rel;
 }
-
-require __DIR__ . '/layout.php';

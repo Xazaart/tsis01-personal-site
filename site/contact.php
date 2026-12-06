@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/includes/bootstrap.php';
+require __DIR__ . '/inc/bootstrap.php';
 
 /*
  * Contact form.
@@ -84,7 +84,7 @@ render_header('contact');
     <p class="lead"><?= te('contact.lead') ?></p>
 </header>
 
-<section class="section" aria-labelledby="links-title">
+<section class="section" id="links" aria-labelledby="links-title">
     <h2 id="links-title"><?= te('contact.links_h') ?></h2>
     <dl class="contact-list">
         <div><dt><?= te('contact.labels.email') ?></dt><dd><a href="mailto:<?= e(OWNER_EMAIL) ?>"><?= e(OWNER_EMAIL) ?></a></dd></div>
@@ -94,7 +94,7 @@ render_header('contact');
     </dl>
 </section>
 
-<section class="section" aria-labelledby="form-title">
+<section class="section" id="write" aria-labelledby="form-title">
     <h2 id="form-title"><?= te('contact.form_h') ?></h2>
     <p><?= te('contact.form_intro') ?></p>
 

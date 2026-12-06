@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/includes/bootstrap.php';
+require __DIR__ . '/inc/bootstrap.php';
 
 render_header('education');
 ?>
@@ -34,7 +34,7 @@ render_header('education');
     </ol>
 </section>
 
-<section class="section" aria-labelledby="subjects-title">
+<section class="section" id="subjects" aria-labelledby="subjects-title">
     <h2 id="subjects-title"><?= te('education.subjects_h') ?></h2>
     <p><?= te('education.subjects_lead') ?></p>
     <ul class="card-grid">

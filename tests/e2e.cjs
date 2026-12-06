@@ -215,8 +215,8 @@ async function scrollThrough(page) {
   // ---------- T-17: 404 + internal folders ----------
   const r404 = await page.goto(`${BASE}/404.php?lang=ru`, { waitUntil: 'networkidle0' });
   const h1 = await page.$eval('h1', (h) => h.textContent);
-  const inc = await page.evaluate(async () => [(await fetch('/includes/bootstrap.php')).status, (await fetch('/lang/kk.php')).status]);
-  record('T-17', '404 page returns 404 with translated text; includes/ and lang/ not accessible', r404.status() === 404 && h1 === 'Страница не найдена' && inc.every((x) => x === 404), `status=${r404.status()} h1=${h1} internal=${inc}`);
+  const inc = await page.evaluate(async () => [(await fetch('/inc/bootstrap.php')).status, (await fetch('/lang/kk.php')).status]);
+  record('T-17', '404 page returns 404 with translated text; inc/ and lang/ not accessible', r404.status() === 404 && h1 === 'Страница не найдена' && inc.every((x) => x === 404), `status=${r404.status()} h1=${h1} internal=${inc}`);
 
   // ---------- T-18: security headers ----------
   const resp = await page.goto(`${BASE}/?lang=en`, { waitUntil: 'networkidle0' });

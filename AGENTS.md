@@ -30,13 +30,12 @@ tsis01-site/
 │   ├── requirements.md    # FR / NFR / user stories / acceptance criteria / backlog
 │   ├── content.md         # owner-provided facts (single source of truth)
 │   ├── privacy.md         # content inventory, assets, public/private/omitted, risks
-│   ├── architecture.md    # architecture, design decisions & trade-offs
-│   ├── wireframes.md      # low-fidelity desktop + mobile wireframes
+│   ├── design.md          # sitemap, wireframes, architecture, design decisions
 │   ├── testing.md         # test cases, traceability table, results, defects
 │   ├── ai-log.md          # AI exchanges, evaluation
 │   ├── review.md          # agentic code review: accepted / corrected / rejected
 │   ├── reflection.md      # 400–600 word reflection
-│   └── diagrams/          # Mermaid sources (*.mmd): sitemap, use case, components
+│   └── diagrams/          # Mermaid sources: sitemap.mmd, usecase.mmd, components.mmd
 └── site/                  # deploy root → InfinityFree htdocs/
     ├── .htaccess          # HTTPS redirect, security headers, 404, charset
     ├── index.php          # Home
@@ -45,7 +44,8 @@ tsis01-site/
     ├── plans.php          # skills & future plans
     ├── contact.php        # contact links, contact form, privacy statement
     ├── 404.php
-    ├── includes/          # bootstrap, i18n, layout partials (not web-accessible)
+    ├── inc/               # bootstrap.php (config, headers), i18n.php, header.php, footer.php
+    │                      #   (not web-accessible)
     ├── lang/              # kk.php, ru.php, en.php — ALL user-facing text
     └── assets/
         ├── css/           # fonts.css, style.css

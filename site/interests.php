@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/includes/bootstrap.php';
+require __DIR__ . '/inc/bootstrap.php';
 
 render_header('interests');
 ?>
@@ -9,7 +9,7 @@ render_header('interests');
     <p class="lead"><?= te('interests.lead') ?></p>
 </header>
 
-<section class="section split" aria-labelledby="hobby-title">
+<section class="section split" id="hobbies" aria-labelledby="hobby-title">
     <div class="split__text reveal">
         <h2 id="hobby-title"><?= te('interests.hobby_h') ?></h2>
         <p><?= te('interests.hobby_p') ?></p>
@@ -20,7 +20,7 @@ render_header('interests');
     </figure>
 </section>
 
-<section class="section split split--reverse" aria-labelledby="ach-title">
+<section class="section split split--reverse" id="achievements" aria-labelledby="ach-title">
     <div class="split__text reveal">
         <h2 id="ach-title"><?= te('interests.ach_h') ?></h2>
         <h3><?= te('interests.ach_title') ?></h3>
@@ -32,7 +32,7 @@ render_header('interests');
     </figure>
 </section>
 
-<section class="section" aria-labelledby="extra-title">
+<section class="section" id="extracurricular" aria-labelledby="extra-title">
     <h2 id="extra-title"><?= te('interests.extra_h') ?></h2>
     <p class="reveal"><?= te('interests.extra_p') ?></p>
 </section>
