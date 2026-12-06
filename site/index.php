@@ -19,9 +19,10 @@ render_header('home');
 
 <section class="section" aria-labelledby="explore-title">
     <h2 id="explore-title"><?= t('home.explore') ?></h2>
-    <ul class="card-grid">
+    <ul class="card-grid card-grid--masonry">
 <?php foreach (array_slice(array_keys(PAGES), 1) as $key): ?>
-        <li class="card card--link reveal">
+        <li class="card card--link card--cover reveal">
+            <span class="card__cover" aria-hidden="true"></span>
             <h3><a href="<?= e(page_url($key)) ?>"><?= t('nav.' . $key) ?></a></h3>
             <p><?= t('home.cards.' . $key) ?></p>
         </li>

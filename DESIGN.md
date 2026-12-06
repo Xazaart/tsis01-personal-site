@@ -1,46 +1,56 @@
 ---
-version: 1.0
+version: 2.0
 name: personal-site-design
 description: >
-  A restrained, text-first design system for a trilingual (kk / ru / en) student
-  portfolio. White canvas, warm-gray ink, a single deep-teal accent, one humanist
-  sans typeface (Inter) with full Kazakh Cyrillic coverage, 8px-rounded controls,
-  12px-rounded cards, hairline borders instead of heavy shadows. Reading comfort
-  and clarity come before decoration.
+  "Autumn shell" — a dark, warm design system for a trilingual (kk / ru / en)
+  student portfolio. Layout ideas come from two awesome-design-md entries:
+  the dark app shell with rounded panels and pill controls ("spotify") and the
+  masonry card grid with 16/32px radii ("pinterest"). Their brand colours,
+  logos and proprietary fonts are NOT used: the palette is autumn (espresso
+  browns, pumpkin orange, dark forest green, warm greys, warm white) and the
+  typeface is Inter with full Kazakh Cyrillic coverage.
 
 colors:
-  accent: "#0f766e"          # links, primary button, focus ring, active nav item
-  accent-pressed: "#0b5c56"  # hover / active state of accent elements
-  accent-tint: "#e6f2f1"     # subtle highlight background (active nav, badges)
-  on-accent: "#ffffff"
-  canvas: "#ffffff"          # page background
-  surface: "#f6f5f4"         # cards, sidebar on mobile, code/quote blocks
-  surface-soft: "#fafaf9"    # alternating section band
-  hairline: "#e5e3df"        # 1px borders, dividers
-  hairline-strong: "#c8c4be" # input borders
-  ink: "#1a1a1a"             # headings
-  body: "#37352f"            # running text
-  muted: "#5d5b54"           # secondary text, captions, metadata
-  subtle: "#787671"          # only for large text or non-essential decoration
-  error: "#c92a2a"
-  success: "#1a7f37"
+  void: "#0f0d0b"            # page background behind the panels
+  panel: "#1b1713"           # sidebar + main panel
+  card: "#262019"            # cards, contact tiles, form panel
+  card-hover: "#30281f"
+  input: "#14110e"           # input fields
+  hairline: "#3a3129"        # dividers
+  hairline-strong: "#5a4c3f" # input / outline-button borders
+  ink: "#faf5ee"             # headings, active items
+  body: "#ddd3c6"            # running text
+  muted: "#b3a696"           # captions, metadata, inactive nav
+  accent: "#e8833a"          # pumpkin — primary button, active-nav dot, timeline dots
+  on-accent: "#1a120b"       # text on accent / on ink chips
+  link: "#f2a764"            # links and accent text, focus ring
+  forest: "#2f5540"          # dark green bands and callouts (no links on it)
+  moss: "#8fb27a"            # small decorative markers
+  rust: "#b9562b"            # cover gradients
+  chestnut: "#6b3f24"        # cover gradients, page tint
+  amber: "#c9822b"           # cover gradients
+  slate: "#4a4f52"           # cover gradients, 404 tint
+  error: "#ff9e8a"
+  error-bg: "#3a201b"
+  success: "#9fd4a6"
+  success-bg: "#1e3226"
 
 typography:
   fontFamily: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
-  display:   { fontSize: 40px, fontWeight: 650, lineHeight: 1.1,  letterSpacing: -0.8px }
-  heading-1: { fontSize: 32px, fontWeight: 650, lineHeight: 1.15, letterSpacing: -0.5px }
-  heading-2: { fontSize: 24px, fontWeight: 600, lineHeight: 1.25, letterSpacing: -0.3px }
-  heading-3: { fontSize: 18px, fontWeight: 600, lineHeight: 1.4 }
+  display:   { fontSize: 56px, fontWeight: 700, lineHeight: 1.05, letterSpacing: -1.7px }
+  heading-1: { fontSize: 56px, fontWeight: 700, lineHeight: 1.1,  letterSpacing: -1.4px }
+  heading-2: { fontSize: 26px, fontWeight: 700, lineHeight: 1.25, letterSpacing: -0.4px }
+  heading-3: { fontSize: 17px, fontWeight: 700, lineHeight: 1.35 }
   subtitle:  { fontSize: 18px, fontWeight: 400, lineHeight: 1.55 }
   body:      { fontSize: 16px, fontWeight: 400, lineHeight: 1.65 }
   body-sm:   { fontSize: 14px, fontWeight: 400, lineHeight: 1.55 }
-  caption:   { fontSize: 13px, fontWeight: 500, lineHeight: 1.4 }
-  label-uppercase: { fontSize: 12px, fontWeight: 600, lineHeight: 1.4, letterSpacing: 0.8px }
-  button:    { fontSize: 15px, fontWeight: 500, lineHeight: 1.2 }
+  caption:   { fontSize: 13px, fontWeight: 700, lineHeight: 1.4 }
+  label-uppercase: { fontSize: 12px, fontWeight: 700, lineHeight: 1.4, letterSpacing: 1.2px }
+  button:    { fontSize: 15px, fontWeight: 700, lineHeight: 1.2, letterSpacing: 0.3px }
 
 spacing: { xxs: 4px, xs: 8px, sm: 12px, md: 16px, lg: 24px, xl: 32px, xxl: 48px, section: 64px }
 
-rounded: { sm: 6px, md: 8px, lg: 12px, full: 9999px }
+rounded: { sm: 8px, md: 16px, lg: 32px, full: 9999px }
 
 breakpoints:
   mobile: "< 640px"
@@ -51,175 +61,186 @@ motion:
   duration-fast: 150ms
   duration-base: 300ms
   easing: "cubic-bezier(0.2, 0.0, 0.0, 1)"
-  reduced-motion: "all transitions and reveal animations are disabled"
+  reduced-motion: "all transitions, hover lifts and reveal animations are disabled"
 ---
 
-# DESIGN.md — personal portfolio
+# DESIGN.md — personal portfolio (v2 "Autumn shell")
 
 ## 1. Overview
 
-The site is a calm, text-first personal page. It should read like a well-typeset
-document, not like a product landing page. Visual interest comes from
-typography, generous whitespace, three personal photographs and a single
-accent colour. Everything else stays neutral.
+The site feels like a warm, dark media app: content sits in rounded panels
+on an almost-black espresso background, and colour comes from autumn
+gradients and the owner's photos. Version 2 replaced the light, text-first
+v1 (teal accent) after owner feedback on 06.12.2026: "the design did not
+appeal; I want it to look like Pinterest or Spotify, in autumn colours
+(brown, orange, dark green, grey, white, dark), but not in their original
+colours".
 
 **Key characteristics**
-- White canvas, warm-gray ink, one deep-teal accent (`accent` #0f766e).
-- One typeface — Inter (self-hosted, Latin + Cyrillic + Cyrillic Extended, so
-  all Kazakh letters ә ғ қ ң ө ұ ү һ і render in the same font).
-- Desktop: fixed left sidebar (photo, name, one-line role, navigation, language
-  switcher, social links) + a single readable content column on the right.
-- Mobile: compact top bar (name + menu button + language switcher); the menu
-  opens as a full-width panel.
-- Hairline borders and colour blocks for structure; shadows are rare and soft.
-- Motion is subtle (fade/slide-up on scroll) and fully disabled for users who
-  ask for reduced motion.
+- **App shell (after "spotify"):** on desktop the sidebar and the main area
+  are two separate rounded panels (`sm` 8px) on the `void` background, with
+  an 8px gap. Every page header fades from a per-page autumn tint into the
+  panel (green for Education, rust for Subjects, chestnut for Activities,
+  slate for Projects, amber for Plans, olive for Contact).
+- **Pills everywhere:** buttons, navigation items, language chips, menu
+  button and profile links use `full` radius.
+- **Masonry (after "pinterest"):** the Home section cards, the Subjects and
+  the Skills lists flow in CSS columns (1 / 2 / 3), so cards of different
+  heights interlock. Home cards carry decorative gradient "cover" tiles with
+  a number (01–06) and different aspect ratios.
+- **Shape vocabulary:** 16px (`md`) for cards, inputs and photos; 32px
+  (`lg`) for the large hero/activity photos; pill for controls.
+- One typeface — Inter (self-hosted, Latin + Cyrillic + Cyrillic Extended,
+  so ә ғ қ ң ө ұ ү һ і render in the same font), weights 400 and 700 only.
+- No brand assets of Spotify or Pinterest: not their green (#1ed760), red
+  (#e60023), cream (#f6f6f3), near-black (#121212), logos or fonts.
 
 ## 2. Colours
 
-| Token | Hex | Use | Contrast on `canvas` |
+Contrast measured with the WCAG 2.x relative-luminance formula during the
+redesign and re-checked by axe-core in `tests/e2e.cjs` (0 violations).
+
+| Token | Hex | Use | Contrast |
 |---|---|---|---|
-| `ink` | #1a1a1a | headings | 17.4 : 1 (AAA) |
-| `body` | #37352f | running text | 12.3 : 1 (AAA) |
-| `muted` | #5d5b54 | captions, metadata, secondary text | 6.8 : 1 (AA) — 6.2 : 1 on `surface` |
-| `subtle` | #787671 | large text / decoration only | 4.5 : 1 (AA, borderline — never for small body text) |
-| `accent` | #0f766e | links, primary button, focus ring | 5.5 : 1 (AA); 5.0 : 1 on `surface`; 4.8 : 1 on `accent-tint` |
-| `accent-pressed` | #0b5c56 | hover / active | 7.8 : 1 |
-| `on-accent` | #ffffff | text on accent button | 5.5 : 1 (AA) |
-| `error` | #c92a2a | validation messages | 5.5 : 1 (AA) |
-| `success` | #1a7f37 | success messages | 5.1 : 1 (AA) |
+| `ink` | #faf5ee | headings, active items | 16.4 : 1 on `panel` |
+| `body` | #ddd3c6 | running text | 12.1 : 1 on `panel`, 10.9 : 1 on `card` |
+| `muted` | #b3a696 | captions, inactive nav, labels | 7.5 : 1 on `panel`, 6.1 : 1 on `card-hover` |
+| `link` | #f2a764 | links, eyebrows, focus ring | 8.9 : 1 on `panel`, 8.1 : 1 on `card` |
+| `accent` | #e8833a | primary button background | `on-accent` text on it 6.8 : 1 |
+| `forest` | #2f5540 | bands, callout | `ink` 7.8 : 1, `body` 5.7 : 1 — **no links** (`link` only 4.2 : 1) |
+| `error` | #ff9e8a | validation messages | 8.1 : 1 on `card`, 7.5 : 1 on `error-bg` |
+| `success` | #9fd4a6 | success notice border | `ink` on `success-bg` > 12 : 1 |
 
 Rules
-- Body text never goes below **4.5 : 1** (WCAG 2.2 AA). Large text (≥ 24px or
-  ≥ 19px bold) may go to 3 : 1, but we do not rely on that.
-- The accent is scarce: links, one primary button per view, the active nav
-  item, focus rings. No accent-coloured backgrounds for whole sections.
+- Body text never goes below **4.5 : 1**.
+- Orange is for action and "you are here": primary button, active nav dot,
+  timeline dots, links. Green, brown, amber and slate are for surfaces and
+  decorative gradients.
 - Colour is never the only signal: links are underlined in running text,
-  errors carry an icon/text prefix, the active nav item also gets
-  `aria-current="page"` and a left bar.
+  the active nav item has `aria-current` + dot + background, errors have a
+  "⚠" prefix and text.
+- `color-scheme: dark` so native form controls and scrollbars match.
 
 ## 3. Typography
 
-Inter for everything (headings, body, UI). Weight does the hierarchy work:
-600–650 for headings, 400 for body, 500 for labels and buttons.
+| Token | Size (desktop → mobile) | Weight | Use |
+|---|---|---|---|
+| `display` | 56px → 36px | 700 | Home hero title |
+| `heading-1` | 56px → 36px | 700 | Page titles |
+| `heading-2` | 26px → 22px | 700 | Section titles |
+| `heading-3` | 17px | 700 | Card titles |
+| `subtitle` | 18px → 17px | 400 | Lead paragraph |
+| `body` | 16px | 400 | Running text |
+| `body-sm` | 14px | 400 | Footer |
+| `caption` | 13px | 700 | Photo captions, dates |
+| `label-uppercase` | 12px | 700, +1.2px | Eyebrows, contact labels |
 
-| Token | Size (desktop → mobile) | Weight | Line height | Use |
-|---|---|---|---|---|
-| `display` | 40px → 30px | 650 | 1.1 | Name / page hero |
-| `heading-1` | 32px → 26px | 650 | 1.15 | Page titles |
-| `heading-2` | 24px → 21px | 600 | 1.25 | Section titles |
-| `heading-3` | 18px | 600 | 1.4 | Card titles, subject names |
-| `subtitle` | 18px → 17px | 400 | 1.55 | Lead paragraph |
-| `body` | 16px | 400 | 1.65 | Running text |
-| `body-sm` | 14px | 400 | 1.55 | Footer, fine print |
-| `caption` | 13px | 500 | 1.4 | Photo captions, dates |
-| `label-uppercase` | 12px | 600 | 1.4, +0.8px | Section eyebrows |
-
-Principles
-- Measure (line length) for running text: **60–75 characters** (`max-width: 68ch`).
-- Kazakh and Russian words are long — headings must wrap gracefully
-  (`overflow-wrap: anywhere` on headings, `hyphens: auto` with the correct
-  `lang` attribute).
-- Root font size stays 100% (16px) so the user's browser zoom / font-size
-  settings work; all sizes in `rem`.
+Measure for running text 60–75 characters (`max-width: 68ch`); headings wrap
+with `hyphens: auto` and the correct `lang`; root font size 100%, sizes in `rem`.
 
 ## 4. Layout
 
-- Base unit 4px; tokens `xxs` 4 → `section` 64.
-- **Desktop (≥ 1024px):** two-column grid — sidebar `280px` fixed/sticky,
-  content column max `720px`, outer gutter 48px, max page width ~1120px.
-- **Tablet (640–1023px):** sidebar collapses into a top header with horizontal
-  navigation; single content column with 32px gutters.
-- **Mobile (< 640px):** top bar 56px tall with name, language switcher and a
-  menu button (`aria-expanded`); navigation opens as a full-width panel;
-  gutters 20px; card grids become 1-up.
-- Section spacing: 64px desktop, 48px mobile.
-- Cards in a grid: 2-up on tablet/desktop, 1-up on mobile.
+- **Desktop (≥ 1024px):** `void` background, 8px outer padding; sidebar
+  panel 300px (sticky, full height) + main panel; content max 64rem, side
+  padding `clamp(2rem, 4vw, 4rem)`; hero is two columns (text + photo).
+  Masonry: 3 columns.
+- **Tablet (640–1023px):** sidebar becomes a top bar with horizontal pill
+  navigation (active pill inverted: `ink` background); masonry 2 columns;
+  contact tiles 2-up.
+- **Mobile (< 640px):** sticky dark top bar with avatar, name and pill
+  "Menu" button; language chips below; menu opens as a vertical pill list;
+  masonry 1 column; cover tiles become low 3 : 1 banners.
+- Section spacing 64px (tablet/desktop), 48px (mobile).
 
 ## 5. Elevation & shapes
 
 | Level | Treatment | Use |
 |---|---|---|
-| 0 | flat, `hairline` 1px border | cards, inputs, dividers |
-| 1 | `0 1px 2px rgba(15,15,15,.04)` | hovered card |
-| 2 | `0 8px 24px -8px rgba(15,15,15,.16)` | photos, open mobile menu |
+| 0 | flat surface colour, no border | cards, tiles, panels |
+| 1 | `0 8px 24px rgba(0,0,0,.45)` | hovered card (+ lift 3px), cover tiles, callout |
+| 2 | `0 16px 40px rgba(0,0,0,.5)` | photos |
 
-Radius: `sm` 6px (badges), `md` 8px (buttons, inputs), `lg` 12px (cards,
-photos), `full` (avatar, pill language switcher).
+Radius: `sm` 8px (panels), `md` 16px (cards, inputs, photos, notices),
+`lg` 32px (hero + activity photos), `full` (buttons, chips, nav, avatar).
+Cover tiles use 12px inside 16px cards.
 
 ## 6. Components
 
-**Sidebar / header** — avatar (circle, 112px desktop / 40px mobile), name in
-`heading-2`, one-line role in `muted`, vertical nav list, language switcher,
-row of text social links.
+**Sidebar** — avatar 120px (40px mobile) with a 3px `accent` ring, name,
+role in `muted`, language chips, pill navigation, profile pills at the bottom.
 
-**Navigation link** — `body` 15px/500, `body` colour; hover → `accent`;
-active → `accent` text + 3px left bar in `accent` + `aria-current="page"`.
+**Navigation item** — pill, 44px min height, `muted` 700; hover → `card`
+background + `ink`; active → `card` background, `ink` text, 8px `accent`
+dot, `aria-current="page"` (tablet: inverted `ink` pill).
 
-**Language switcher** — segmented control with three items `ҚАЗ · РУС · ENG`,
-each a real link to the same page in the other language (works without JS).
-Active item: `accent-tint` background, `accent` text, `aria-current="true"`,
-`lang`/`hreflang` attributes set on each item.
+**Language switcher** — three chips `ҚАЗ · РУС · ENG` (min 52 × 44px), real
+links to the same page in the other language; active chip inverted (`ink`
+background, `on-accent` text), `aria-current="true"`, `lang`/`hreflang` set.
 
-**Primary button** — `accent` background, `on-accent` text, 8px radius,
-padding 12px × 20px, min height 44px; hover/active → `accent-pressed`.
+**Primary button** — pill, `accent` background, `on-accent` 700 text,
+48px min height, 12 × 28px padding; hover → lighter orange + scale 1.03.
+**Secondary button** — transparent pill with `hairline-strong` border.
 
-**Secondary button** — transparent, `hairline-strong` 1px border, `ink` text.
+**Card** — `card` background, `md` radius, 24px padding, no border; hover →
+`card-hover`; link cards lift 3px with level-1 shadow; whole card clickable
+(stretched link), focus ring on the card (`:focus-within`).
 
-**Card** — `canvas` background, `hairline` border, `lg` radius, 24px padding;
-title `heading-3`, text `body`/`body-sm`.
+**Cover card** (Home) — card with a decorative gradient tile
+(`aria-hidden="true"`) showing a two-digit number; six autumn gradients
+(forest→moss, rust→pumpkin, espresso→rust, slate→green, chestnut→amber,
+olive→grey) and varied aspect ratios for the masonry rhythm.
 
-**Timeline item** (education) — date column in `caption`/`muted`, content
-column with `heading-3` + text, 1px `hairline` vertical rule.
+**Timeline** (Education) — 2px `hairline` rule, 12px `accent` dots, each
+entry in a `card` panel.
 
-**Figure** — image with `lg` radius, level-2 shadow, `caption` below in
-`muted`. Every image has meaningful `alt` text (translated).
+**Callout** (Plans) — `forest` gradient panel, `ink` bold text, no links.
 
-**Form field** — label above input (never placeholder-only), input 44px min
-height, `hairline-strong` border, `md` radius; focus → 2px `accent` ring;
-invalid → `error` border + message below with `aria-describedby` and
-`aria-invalid="true"`; errors are announced via a polite live region.
+**Contact tiles** — label in `label-uppercase`/`muted`, value bold link.
 
-**Footer** — `body-sm`, `muted`, privacy statement link, last-updated date.
+**Form** — inside a `card` panel; labels above inputs; inputs `input`
+background, `hairline-strong` border, 16px radius, 48px min height; focus →
+`ink` border + 3px `link` outline; invalid → 2px `error` border + message
+with `aria-describedby`/`aria-invalid`.
+
+**Privacy list** — each statement a `card` row with a `moss` dot.
+
+**Footer** — part of the main panel, `body-sm`/`muted`, privacy link.
 
 ## 7. Interaction states & accessibility
 
-- **`:focus-visible`** on every interactive element: `outline: 2px solid
-  accent; outline-offset: 3px; border-radius: inherit`. Never remove focus
-  outlines without this replacement.
-- **Skip link** "Skip to content" (translated) as the first focusable element.
-- Touch targets ≥ 44 × 44px (nav items, buttons, language switcher, menu button).
-- Hover is an enhancement only — every state is reachable by keyboard.
-- `<html lang="kk|ru|en">` matches the current language; UTF-8 everywhere.
+- `:focus-visible`: 3px `link` outline, 3px offset, on every interactive
+  element; never removed without a replacement.
+- Skip link (pill, `accent`) is the first focusable element.
+- Touch targets ≥ 44 × 44px — including the profile pills.
+- Hover is only an enhancement; all states are keyboard-reachable.
+- `<html lang>` matches the language; UTF-8 everywhere.
+- Print stylesheet switches to black on white and hides decoration.
 
 ## 8. Motion
 
-- Reveal-on-scroll: elements fade in and move up 12px, `duration-base`,
-  `easing`, triggered once by IntersectionObserver.
-- Hover transitions: colour/background only, `duration-fast`.
-- **`@media (prefers-reduced-motion: reduce)`**: all transitions and
-  animations are set to `none`/`0.01ms`, reveal elements are shown
-  immediately, smooth scrolling is disabled.
-- Without JavaScript all content is visible (reveal classes are only added
-  by the script).
+- Reveal-on-scroll: fade + 16px slide-up, `duration-base`, once.
+- Hover: background/colour, card lift 3px, button scale 1.03 — `duration-fast`.
+- `prefers-reduced-motion: reduce`: all of the above disabled; content
+  visible immediately; smooth scrolling off.
+- Without JavaScript all content is visible.
 
 ## 9. Responsive checklist
 
 | Breakpoint | Must hold |
 |---|---|
-| < 640px | no horizontal scroll at 320px width; menu button works; images scale to 100% width; language switcher visible without opening the menu |
-| 640–1023px | horizontal nav fits on one or two lines; cards 2-up |
-| ≥ 1024px | sticky sidebar; content column ≤ 720px |
+| < 640px | no horizontal scroll at 320px; menu button works; language chips visible without opening the menu; covers are low banners |
+| 640–1023px | pill nav wraps to ≤ 2 lines; masonry 2 columns |
+| ≥ 1024px | two panels; sticky sidebar; masonry 3 columns |
 
 ## 10. Do / Don't
 
 **Do**
-- Keep one accent colour and use it sparingly.
-- Keep page structure identical across kk / ru / en so visitors don't get lost.
-- Use real photos with honest captions and translated alt text.
+- Keep orange for actions and "current" markers; use greens/browns for surfaces.
+- Let photos and gradients carry the colour; keep text on dark surfaces.
+- Keep the page structure identical across kk / ru / en.
 
 **Don't**
-- Don't add a second accent colour, gradients or decorative illustrations.
-- Don't use placeholder-only labels, icon-only buttons without `aria-label`,
-  or text below 4.5 : 1 contrast.
-- Don't load fonts or scripts from third-party CDNs (privacy + performance).
+- Don't use Spotify or Pinterest brand colours, logos, fonts or names in the UI.
+- Don't put links on `forest` surfaces (contrast 4.2 : 1).
+- Don't use font weights other than 400/700 (only these are self-hosted).
+- Don't load fonts or scripts from third-party CDNs.

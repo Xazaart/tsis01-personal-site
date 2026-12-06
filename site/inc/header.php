@@ -87,7 +87,7 @@ function render_header(string $page): void
     <link rel="stylesheet" href="/assets/css/style.css">
     <script src="/assets/js/main.js" defer></script>
 </head>
-<body>
+<body data-page="<?= e($page) ?>">
 <a class="skip-link" href="#main"><?= t('a11y.skip') ?></a>
 <div class="page">
     <header class="sidebar">

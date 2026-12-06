@@ -262,11 +262,20 @@ link. Trade-off — some pages are short (Projects has no public projects yet,
 Plans has two paragraphs), and the menu has 7 items, so on tablets it wraps to
 two lines.
 
+### D-5. Visual redesign after owner feedback (v1 light/teal → v2 dark "Autumn shell")
+| Option | Pros | Cons |
+|---|---|---|
+| Keep v1 (white, teal, text-first) | Already tested; highest contrast | Owner did not like it |
+| **v2: dark app shell + masonry, autumn palette (chosen)** | Matches the owner's taste (Pinterest/Spotify-like, autumn colours); photos stand out on dark panels; same HTML, only CSS + 3 small markup hooks (`data-page`, masonry class, decorative cover tile) | Dark themes need careful contrast (all pairs re-measured, axe 0 violations); masonry columns read top-to-bottom per column |
+| Copy Spotify/Pinterest colours directly | Instantly recognisable | Brand imitation; owner explicitly asked for different colours |
+
+**Decision:** v2 — see `DESIGN.md` v2.0. Content, structure, URLs and texts unchanged.
+
 ## 5. Reused components and licences
 
 | Component | Used for | Licence | Location / credit |
 |---|---|---|---|
-| VoltAgent/awesome-design-md (`notion` DESIGN.md) | Basis for `DESIGN.md` tokens and rules (adapted, brand removed) | MIT | README → Credits |
+| VoltAgent/awesome-design-md (`notion` DESIGN.md → v1; `spotify` + `pinterest` DESIGN.md → v2 layout ideas) | Basis for `DESIGN.md` tokens and rules (adapted; brand colours, logos and fonts removed) | MIT | README → Credits |
 | Inter typeface (Rasmus Andersson) | All text, incl. Kazakh Cyrillic | SIL OFL 1.1 | `site/assets/fonts/`, `fonts.css` header |
 | Icons | **None used** (text links, CSS-only menu icon). If added: Lucide | ISC | — |
 | PHP 8 standard library | Runtime | PHP License | — |

@@ -17,7 +17,7 @@ render_header('projects');
 
 <section class="section" id="skills" aria-labelledby="skills-title">
     <h2 id="skills-title"><?= t('projects.skills_h') ?></h2>
-    <ul class="card-grid">
+    <ul class="card-grid card-grid--masonry">
 <?php foreach (tl('projects.skills') as [$skill, $course]): ?>
         <li class="card reveal">
             <h3><?= e($skill) ?></h3>

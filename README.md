@@ -36,4 +36,4 @@ diagrams (Mermaid), testing & traceability, AI log, code review, reflection.
   self-hosted in `site/assets/fonts/`.
 
 ## Credits
-- DESIGN.md adapted from [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT)
+- DESIGN.md adapted from [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT): v1 from the `notion` entry; v2 layout ideas from the `spotify` and `pinterest` entries (brand colours, logos and fonts not used)

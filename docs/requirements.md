@@ -136,3 +136,4 @@ publishing grades, documents, phone number, home address or ID numbers.
 | Checkpoint #04 — Quality | — | Not held | — | — |
 | Iteration 2 — Quality done | | | | |
 | Checkpoint #05 — Launch | — | Not held | — | — |
+| Owner feedback after deployment | 06.12.2026 | "The design did not appeal; make it like Pinterest/Spotify in autumn colours, not their original colours" | Visual redesign: `DESIGN.md` v2 "Autumn shell", new `style.css`; content and structure unchanged (design.md D-5) | NFR-01, NFR-03, B-06, B-07 |

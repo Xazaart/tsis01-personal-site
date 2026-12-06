@@ -42,7 +42,7 @@ Total: 141 translation keys, identical in all three files (automated check).
 | Grant photo (3 people, certificate) | `img/grant-2023.*` | Owner's personal photo | Arsen Abilmazhin (photo); the two friends own their likeness | **Permission required** — permission from both friends confirmed by the owner on 06.12.2026. Certificate text is not legible at the published resolution |
 | Favicon "AA" | `img/favicon.svg` | Created for this project | Arsen Abilmazhin | MIT (part of the code) |
 | Inter typeface | `assets/fonts/inter-var-*.woff2` | rsms.me/inter via Google Fonts, self-hosted | Rasmus Andersson | SIL Open Font License 1.1 |
-| Design system basis | `DESIGN.md` | VoltAgent/awesome-design-md (`notion` entry), adapted | VoltAgent | MIT (credited in README) |
+| Design system basis | `DESIGN.md` | VoltAgent/awesome-design-md (`notion` entry for v1; `spotify` and `pinterest` entries for v2), adapted | VoltAgent | MIT (credited in README) |
 | Icons | — | **None used.** Social links are text links; the menu icon is pure CSS | — | If icons are added later: Lucide (ISC) or Tabler Icons (MIT) only |
 | Certificates / documents | — | **Not published** (assignment forbids documents) | — | — |
 | External embeds, CDNs, analytics | — | **None** — everything is served from the own domain | — | — |

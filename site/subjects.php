@@ -11,7 +11,7 @@ render_header('subjects');
 
 <section class="section" aria-labelledby="subjects-list">
     <h2 id="subjects-list" class="visually-hidden"><?= t('subjects.title') ?></h2>
-    <ul class="card-grid">
+    <ul class="card-grid card-grid--masonry">
 <?php foreach (tl('subjects.list') as [$name, $desc]): ?>
         <li class="card reveal">
             <article>
