@@ -5,46 +5,35 @@ require __DIR__ . '/inc/bootstrap.php';
 render_header('education');
 ?>
 <header class="page-header reveal">
-    <h1><?= te('education.title') ?></h1>
-    <p class="lead"><?= te('education.lead') ?></p>
+    <h1><?= t('education.title') ?></h1>
+    <p class="lead"><?= t('education.lead') ?></p>
 </header>
 
 <section class="section" aria-labelledby="edu-timeline">
-    <h2 id="edu-timeline" class="visually-hidden"><?= te('education.title') ?></h2>
+    <h2 id="edu-timeline" class="visually-hidden"><?= t('education.title') ?></h2>
     <ol class="timeline">
         <li class="timeline__item reveal">
-            <p class="timeline__date"><?= te('education.kbtu_period') ?></p>
+            <p class="timeline__date"><?= t('education.kbtu_period') ?></p>
             <article>
-                <p class="eyebrow"><?= te('education.university_h') ?></p>
-                <h3><?= te('education.kbtu_name') ?></h3>
+                <p class="eyebrow"><?= t('education.university_h') ?></p>
+                <h3><?= t('education.kbtu_name') ?></h3>
                 <dl class="facts">
-                    <div><dt class="visually-hidden"><?= te('education.university_h') ?></dt><dd><?= te('education.kbtu_school') ?></dd></div>
-                    <div><dt><?= te('education.major_label') ?>:</dt><dd><?= te('education.major') ?></dd></div>
-                    <div><dt class="visually-hidden"><?= te('education.kbtu_period') ?></dt><dd><?= te('education.kbtu_year') ?></dd></div>
+                    <div><dt class="visually-hidden"><?= t('education.university_h') ?></dt><dd><?= t('education.kbtu_school') ?></dd></div>
+                    <div><dt><?= t('education.major_label') ?>:</dt><dd><?= t('education.major') ?></dd></div>
+                    <div><dt class="visually-hidden"><?= t('education.kbtu_period') ?></dt><dd><?= t('education.kbtu_year') ?></dd></div>
                 </dl>
             </article>
         </li>
         <li class="timeline__item reveal">
-            <p class="timeline__date"><?= te('education.school_period') ?></p>
+            <p class="timeline__date"><?= t('education.school_period') ?></p>
             <article>
-                <p class="eyebrow"><?= te('education.school_h') ?></p>
-                <h3><?= te('education.school_name') ?></h3>
+                <p class="eyebrow"><?= t('education.school_h') ?></p>
+                <h3><?= t('education.school_name') ?></h3>
             </article>
         </li>
     </ol>
 </section>
 
-<section class="section" id="subjects" aria-labelledby="subjects-title">
-    <h2 id="subjects-title"><?= te('education.subjects_h') ?></h2>
-    <p><?= te('education.subjects_lead') ?></p>
-    <ul class="card-grid">
-<?php foreach (tl('education.subjects') as [$name, $desc]): ?>
-        <li class="card reveal">
-            <h3><?= e($name) ?></h3>
-            <p><?= e($desc) ?></p>
-        </li>
-<?php endforeach; ?>
-    </ul>
-</section>
+<p class="reveal"><a class="button button--secondary" href="<?= e(page_url('subjects')) ?>"><?= t('education.subjects_link') ?></a></p>
 <?php
 render_footer();

@@ -21,7 +21,7 @@ const SHOTS = path.join(ROOT, 'docs', 'screenshots');
 const OUT = path.join(ROOT, 'docs', 'test-results');
 const PREFIX = process.env.SHOT_PREFIX || 'local';
 
-const PAGES = ['/', '/education.php', '/interests.php', '/plans.php', '/contact.php'];
+const PAGES = ['/', '/education.php', '/subjects.php', '/activities.php', '/projects.php', '/plans.php', '/contact.php'];
 const LANGS = ['kk', 'ru', 'en'];
 const VIEWPORTS = {
   mobile: { width: 360, height: 780, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
@@ -69,7 +69,7 @@ async function scrollThrough(page) {
           sw: document.documentElement.scrollWidth,
           cw: document.documentElement.clientWidth,
           broken: Array.from(document.images).filter((i) => i.naturalWidth === 0).map((i) => i.currentSrc || i.src),
-          keys: (document.body.innerText.match(/\[[a-z_]+\.[a-z_.]+\]/g) || []),
+          keys: ((document.body.innerText + ' ' + Array.from(document.querySelectorAll('[alt],[title],[aria-label],meta[content]')).map((n) => n.getAttribute('alt') || n.getAttribute('title') || n.getAttribute('aria-label') || n.getAttribute('content')).join(' ') + ' ' + document.title).match(/\[[a-z_]+\.[a-z_.]+\]/g) || []),
         }));
         if (info.lang !== lang) badLang.push(`${url} lang=${info.lang}`);
         if (info.sw > info.cw) overflow.push(`${vpName} ${url} (${info.sw}>${info.cw})`);
@@ -95,7 +95,7 @@ async function scrollThrough(page) {
   record('T-02', 'Correct <html lang> on every page and no untranslated keys', !badLang.length && !missingKeys.length, [...badLang, ...missingKeys].join(' | '));
   record('T-03', 'No horizontal scroll at 360 / 768 / 1366 px', !overflow.length, overflow.join(' | '));
   record('T-04', 'All images load (no broken assets)', !brokenImg.length, brokenImg.join(' | '));
-  record('T-05', 'axe-core WCAG 2.2 A/AA: 0 violations (mobile + desktop, 30 runs)', !axeIssues.length, axeIssues.join(' | '));
+  record('T-05', 'axe-core WCAG 2.2 A/AA: 0 violations (mobile + desktop, 42 runs)', !axeIssues.length, axeIssues.join(' | '));
 
   // ---------- T-06: language switch keeps the page ----------
   await page.setViewport(VIEWPORTS.desktop);
@@ -117,13 +117,13 @@ async function scrollThrough(page) {
       links: Array.from(document.querySelectorAll('#site-nav a')).map((a) => a.getAttribute('href')),
       current: Array.from(document.querySelectorAll('#site-nav a[aria-current="page"]')).length,
     }));
-    if (n.links.length !== 5 || n.current !== 1) navProblems.push(`${p}: ${JSON.stringify(n)}`);
+    if (n.links.length !== 7 || n.current !== 1) navProblems.push(`${p}: ${JSON.stringify(n)}`);
     for (const href of n.links) {
       const r = await page.evaluate(async (h) => (await fetch(h)).status, href);
       if (r !== 200) navProblems.push(`${href} → ${r}`);
     }
   }
-  record('T-08', 'Navigation: 5 working links on every page, exactly one aria-current', !navProblems.length, navProblems.join(' | '));
+  record('T-08', 'Navigation: 7 working links on every page, exactly one aria-current', !navProblems.length, navProblems.join(' | '));
 
   // ---------- T-09: mobile menu ----------
   await page.setViewport(VIEWPORTS.mobile);

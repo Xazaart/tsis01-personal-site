@@ -243,7 +243,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   align-items: center;
   justify-content: center;
   min-width: 44px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 var(--s-xs);
   border-radius: var(--r-full);
   font-size: 0.8125rem;
@@ -563,3 +563,12 @@ figcaption {
   .photo { box-shadow: none; }
   a { color: inherit; }
 }
+
+/* ---------- additions ---------- */
+.button--secondary {
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--hairline-strong);
+}
+.button--secondary:hover,
+.button--secondary:active { background: var(--surface); color: var(--ink); }

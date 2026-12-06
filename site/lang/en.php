@@ -24,11 +24,13 @@ return [
         'new_tab'    => 'opens in a new tab',
     ],
     'nav' => [
-        'home'      => 'Home',
-        'education' => 'Education',
-        'interests' => 'Interests',
-        'plans'     => 'Skills & plans',
-        'contact'   => 'Contact',
+        'home'       => 'Home',
+        'education'  => 'Education',
+        'subjects'   => 'Subjects',
+        'activities' => 'Activities',
+        'projects'   => 'Projects',
+        'plans'      => 'Plans',
+        'contact'    => 'Contact',
     ],
     'footer' => [
         'updated'      => 'Last updated:',
@@ -45,13 +47,21 @@ return [
             'title'       => 'Education — Arsen Abilmazhin',
             'description' => 'KBTU, Information Systems major, Gymnasium No. 15 in Almaty and completed subjects.',
         ],
-        'interests' => [
-            'title'       => 'Interests — Arsen Abilmazhin',
+        'subjects' => [
+            'title'       => 'Subjects — Arsen Abilmazhin',
+            'description' => 'Completed KBTU subjects and what I learned in each: programming, databases, algorithms, OOP, networks.',
+        ],
+        'activities' => [
+            'title'       => 'Activities — Arsen Abilmazhin',
             'description' => 'Cooking and baking, the 2023 grant and extracurricular activities.',
         ],
+        'projects' => [
+            'title'       => 'Projects & skills — Arsen Abilmazhin',
+            'description' => 'Skills gained in coursework and a link to my GitHub profile.',
+        ],
         'plans' => [
-            'title'       => 'Skills & plans — Arsen Abilmazhin',
-            'description' => 'Skills gained in coursework and the plan to become a backend developer.',
+            'title'       => 'Plans — Arsen Abilmazhin',
+            'description' => 'Study and career plans: becoming a backend developer at Plata.',
         ],
         'contact' => [
             'title'       => 'Contact — Arsen Abilmazhin',
@@ -70,10 +80,12 @@ return [
         'photo_alt'=> 'Arsen working on a laptop',
         'explore'  => 'On this site',
         'cards'    => [
-            'education' => 'KBTU, my major, previous school and completed subjects',
-            'interests' => 'My hobby, my achievement and activities outside classes',
-            'plans'     => 'Skills from my courses and my career plans',
-            'contact'   => 'How to reach me and how this site treats your data',
+            'education'  => 'KBTU, my major and previous school',
+            'subjects'   => 'Completed subjects and what I learned in them',
+            'activities' => 'My hobby, my achievement and activities outside classes',
+            'projects'   => 'Skills from my courses and my GitHub',
+            'plans'      => 'My plans for study and career',
+            'contact'    => 'How to reach me and how this site treats your data',
         ],
         'cta'      => 'Get in touch',
     ],
@@ -90,9 +102,12 @@ return [
         'school_h'     => 'Previous school',
         'school_name'  => 'Gymnasium No. 15, Almaty',
         'school_period'=> '2011 — 2024',
-        'subjects_h'   => 'Completed subjects',
-        'subjects_lead'=> 'What I learned in each of them:',
-        'subjects'     => [
+        'subjects_link'=> 'See completed subjects',
+    ],
+    'subjects' => [
+        'title'        => 'Completed subjects',
+        'lead'         => 'Subjects I have completed at KBTU and what I learned in each of them.',
+        'list'         => [
             ['Programming Principles 1 & 2', 'I learned to write code in Python and C++ — from basic syntax to writing working programs on my own.'],
             ['Databases', 'I learned how to design relational databases and write queries in SQL.'],
             ['Algorithms', 'I learned to break down complex problems and come up with solutions for them.'],
@@ -100,7 +115,7 @@ return [
             ['Computer Networks', 'I understood how computer networks work and how devices exchange data.'],
         ],
     ],
-    'interests' => [
+    'activities' => [
         'title'         => 'Interests',
         'lead'          => 'A little about my life outside of studies.',
         'hobby_h'       => 'Hobby: cooking and baking',
@@ -115,9 +130,9 @@ return [
         'extra_h'       => 'Extracurricular activities',
         'extra_p'       => 'At the moment I am not a member of student clubs or organised extracurricular activities. My main activity outside classes is cooking.',
     ],
-    'plans' => [
-        'title'       => 'Skills & plans',
-        'lead'        => 'Skills I gained in my courses and the goal I am working towards.',
+    'projects' => [
+        'title'       => 'Projects & skills',
+        'lead'        => 'Skills I gained in my courses and where my code lives.',
         'skills_h'    => 'Skills',
         'source'      => 'Course:',
         'skills'      => [
@@ -130,8 +145,14 @@ return [
         'projects_h'  => 'Projects',
         'projects_p'  => 'I do not have public projects yet. My code and future projects will be on GitHub.',
         'github_link' => 'My GitHub profile',
-        'future_h'    => 'Future plans',
-        'future_p'    => 'My goal is to join Plata as a backend developer. The courses I have completed in databases, algorithms, OOP and networks are the foundation for backend development.',
+    ],
+    'plans' => [
+        'title'    => 'Plans',
+        'lead'     => 'My plans for study and career.',
+        'study_h'  => 'Study',
+        'study_p'  => 'I am continuing my studies in Information Systems at KBTU.',
+        'career_h' => 'Career',
+        'career_p' => 'My goal is to join Plata as a backend developer. The courses I have completed in databases, algorithms, OOP and networks are the foundation for backend development.',
     ],
     'contact' => [
         'title'   => 'Contact',

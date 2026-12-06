@@ -39,44 +39,60 @@ function detect_lang(): string
 }
 
 $LANG = detect_lang();
+// Safe include: $LANG is guaranteed to be one of SUPPORTED_LANGS (whitelist above).
 /** @var array<string, mixed> $STRINGS */
 $STRINGS = require __DIR__ . '/../lang/' . $LANG . '.php';
+/** @var array<string, mixed>|null $FALLBACK English strings, loaded only when a key is missing. */
+$FALLBACK = null;
 
-/**
- * Look up a translation by dot path, e.g. t('nav.home').
- * Returns the key itself (visible in tests) if it is missing.
- */
-function tr(string $key): mixed
+/** Walk a dot path ("nav.home") through a nested array; null if absent. */
+function lookup(array $strings, string $key): mixed
 {
-    global $STRINGS;
-    $node = $STRINGS;
+    $node = $strings;
     foreach (explode('.', $key) as $part) {
         if (!is_array($node) || !array_key_exists($part, $node)) {
-            return '[' . $key . ']';
+            return null;
         }
         $node = $node[$part];
     }
     return $node;
 }
 
-/** Translation as string. */
+/**
+ * Raw translation value. Missing key → English fallback + entry in the PHP error log;
+ * missing in English too → "[key]" so tests can detect it.
+ */
+function t_value(string $key): mixed
+{
+    global $STRINGS, $FALLBACK, $LANG;
+    $value = lookup($STRINGS, $key);
+    if ($value !== null) {
+        return $value;
+    }
+    error_log(sprintf('[i18n] missing key "%s" for language "%s", using en', $key, $LANG));
+    $FALLBACK ??= require __DIR__ . '/../lang/en.php';
+    return lookup($FALLBACK, $key) ?? '[' . $key . ']';
+}
+
+/** Translation for HTML output — always escaped with htmlspecialchars. */
 function t(string $key): string
 {
-    $v = tr($key);
+    $v = t_value($key);
+    return e(is_string($v) ? $v : '[' . $key . ']');
+}
+
+/** Unescaped translation — only for non-HTML contexts (e.g. mailto: body, then URL-encoded). */
+function t_raw(string $key): string
+{
+    $v = t_value($key);
     return is_string($v) ? $v : '[' . $key . ']';
 }
 
-/** Translation as list (array). */
+/** Translation as list (array); items must be escaped with e() by the caller. */
 function tl(string $key): array
 {
-    $v = tr($key);
+    $v = t_value($key);
     return is_array($v) ? $v : [];
-}
-
-/** Escaped translation — shortcut for templates. */
-function te(string $key): string
-{
-    return e(t($key));
 }
 
 /** URL of a page in a given (or current) language. */

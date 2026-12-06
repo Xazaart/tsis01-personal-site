@@ -58,9 +58,9 @@ if ($isPost) {
     }
 
     if ($errors === [] && $honeypot === '') {
-        $body = $values['message'] . "\n\n" . t('contact.mail_from') . ' ' . $values['name'] . ' <' . $values['email'] . '>';
+        $body = $values['message'] . "\n\n" . t_raw('contact.mail_from') . ' ' . $values['name'] . ' <' . $values['email'] . '>';
         $mailto = 'mailto:' . OWNER_EMAIL
-            . '?subject=' . rawurlencode(t('contact.mail_subject'))
+            . '?subject=' . rawurlencode(t_raw('contact.mail_subject'))
             . '&body=' . rawurlencode($body);
         $_SESSION['csrf'] = bin2hex(random_bytes(32)); // one token per successful submit
     } elseif ($errors === []) {
@@ -80,48 +80,48 @@ function field_attrs(string $field, array $errors, string $hintId = ''): string
 render_header('contact');
 ?>
 <header class="page-header reveal">
-    <h1><?= te('contact.title') ?></h1>
-    <p class="lead"><?= te('contact.lead') ?></p>
+    <h1><?= t('contact.title') ?></h1>
+    <p class="lead"><?= t('contact.lead') ?></p>
 </header>
 
 <section class="section" id="links" aria-labelledby="links-title">
-    <h2 id="links-title"><?= te('contact.links_h') ?></h2>
+    <h2 id="links-title"><?= t('contact.links_h') ?></h2>
     <dl class="contact-list">
-        <div><dt><?= te('contact.labels.email') ?></dt><dd><a href="mailto:<?= e(OWNER_EMAIL) ?>"><?= e(OWNER_EMAIL) ?></a></dd></div>
-        <div><dt><?= te('contact.labels.telegram') ?></dt><dd><a href="<?= e(SOCIAL_LINKS['telegram']) ?>" rel="noopener noreferrer" target="_blank">@Xazzart<span class="visually-hidden"> (<?= te('a11y.new_tab') ?>)</span></a></dd></div>
-        <div><dt><?= te('contact.labels.instagram') ?></dt><dd><a href="<?= e(SOCIAL_LINKS['instagram']) ?>" rel="noopener noreferrer" target="_blank">@xazaart<span class="visually-hidden"> (<?= te('a11y.new_tab') ?>)</span></a></dd></div>
-        <div><dt><?= te('contact.labels.github') ?></dt><dd><a href="<?= e(SOCIAL_LINKS['github']) ?>" rel="noopener noreferrer" target="_blank">github.com/Xazaart<span class="visually-hidden"> (<?= te('a11y.new_tab') ?>)</span></a></dd></div>
+        <div><dt><?= t('contact.labels.email') ?></dt><dd><a href="mailto:<?= e(OWNER_EMAIL) ?>"><?= e(OWNER_EMAIL) ?></a></dd></div>
+        <div><dt><?= t('contact.labels.telegram') ?></dt><dd><a href="<?= e(SOCIAL_LINKS['telegram']) ?>" rel="noopener noreferrer" target="_blank">@Xazzart<span class="visually-hidden"> (<?= t('a11y.new_tab') ?>)</span></a></dd></div>
+        <div><dt><?= t('contact.labels.instagram') ?></dt><dd><a href="<?= e(SOCIAL_LINKS['instagram']) ?>" rel="noopener noreferrer" target="_blank">@xazaart<span class="visually-hidden"> (<?= t('a11y.new_tab') ?>)</span></a></dd></div>
+        <div><dt><?= t('contact.labels.github') ?></dt><dd><a href="<?= e(SOCIAL_LINKS['github']) ?>" rel="noopener noreferrer" target="_blank">github.com/Xazaart<span class="visually-hidden"> (<?= t('a11y.new_tab') ?>)</span></a></dd></div>
     </dl>
 </section>
 
 <section class="section" id="write" aria-labelledby="form-title">
-    <h2 id="form-title"><?= te('contact.form_h') ?></h2>
-    <p><?= te('contact.form_intro') ?></p>
+    <h2 id="form-title"><?= t('contact.form_h') ?></h2>
+    <p><?= t('contact.form_intro') ?></p>
 
 <?php if ($mailto !== null): ?>
     <div class="notice notice--success" role="status" tabindex="-1" id="form-result">
-        <h3><?= te('contact.success_h') ?></h3>
-        <p><?= te('contact.success_p') ?></p>
-        <p><a class="button" href="<?= e($mailto) ?>"><?= te('contact.open_mail') ?></a></p>
+        <h3><?= t('contact.success_h') ?></h3>
+        <p><?= t('contact.success_p') ?></p>
+        <p><a class="button" href="<?= e($mailto) ?>"><?= t('contact.open_mail') ?></a></p>
     </div>
 <?php else: ?>
 <?php if ($errors !== []): ?>
     <div class="notice notice--error" role="alert" tabindex="-1" id="form-result">
-        <p><strong><?= te('contact.errors.summary') ?></strong></p>
+        <p><strong><?= t('contact.errors.summary') ?></strong></p>
         <ul>
 <?php foreach ($errors as $field => $code): ?>
-            <li><?php if ($field !== 'form'): ?><a href="#<?= e($field) ?>"><?= te('contact.errors.' . $code) ?></a><?php else: ?><?= te('contact.errors.' . $code) ?><?php endif; ?></li>
+            <li><?php if ($field !== 'form'): ?><a href="#<?= e($field) ?>"><?= t('contact.errors.' . $code) ?></a><?php else: ?><?= t('contact.errors.' . $code) ?><?php endif; ?></li>
 <?php endforeach; ?>
         </ul>
     </div>
 <?php endif; ?>
     <form class="form" method="post" action="<?= e(page_url('contact')) ?>#form-title" novalidate
-          data-msg-name-required="<?= te('contact.errors.name_required') ?>"
-          data-msg-name-length="<?= te('contact.errors.name_length') ?>"
-          data-msg-email-required="<?= te('contact.errors.email_required') ?>"
-          data-msg-email-invalid="<?= te('contact.errors.email_invalid') ?>"
-          data-msg-message-required="<?= te('contact.errors.message_required') ?>"
-          data-msg-message-length="<?= te('contact.errors.message_length') ?>">
+          data-msg-name-required="<?= t('contact.errors.name_required') ?>"
+          data-msg-name-length="<?= t('contact.errors.name_length') ?>"
+          data-msg-email-required="<?= t('contact.errors.email_required') ?>"
+          data-msg-email-invalid="<?= t('contact.errors.email_invalid') ?>"
+          data-msg-message-required="<?= t('contact.errors.message_required') ?>"
+          data-msg-message-length="<?= t('contact.errors.message_length') ?>">
         <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
         <div class="hp" aria-hidden="true">
             <label for="website">Website</label>
@@ -129,33 +129,33 @@ render_header('contact');
         </div>
 
         <div class="field">
-            <label for="name"><?= te('contact.form.name') ?> <span class="req">(<?= te('contact.form.required') ?>)</span></label>
+            <label for="name"><?= t('contact.form.name') ?> <span class="req">(<?= t('contact.form.required') ?>)</span></label>
             <input type="text" id="name" name="name" autocomplete="name" required minlength="2" maxlength="80"
                    value="<?= e($values['name']) ?>"<?= field_attrs('name', $errors) ?>>
-            <p class="field__error" id="name-error"<?= isset($errors['name']) ? '' : ' hidden' ?>><?= isset($errors['name']) ? te('contact.errors.' . $errors['name']) : '' ?></p>
+            <p class="field__error" id="name-error"<?= isset($errors['name']) ? '' : ' hidden' ?>><?= isset($errors['name']) ? t('contact.errors.' . $errors['name']) : '' ?></p>
         </div>
 
         <div class="field">
-            <label for="email"><?= te('contact.form.email') ?> <span class="req">(<?= te('contact.form.required') ?>)</span></label>
+            <label for="email"><?= t('contact.form.email') ?> <span class="req">(<?= t('contact.form.required') ?>)</span></label>
             <input type="email" id="email" name="email" autocomplete="email" required maxlength="254" inputmode="email"
                    value="<?= e($values['email']) ?>"<?= field_attrs('email', $errors) ?>>
-            <p class="field__error" id="email-error"<?= isset($errors['email']) ? '' : ' hidden' ?>><?= isset($errors['email']) ? te('contact.errors.' . $errors['email']) : '' ?></p>
+            <p class="field__error" id="email-error"<?= isset($errors['email']) ? '' : ' hidden' ?>><?= isset($errors['email']) ? t('contact.errors.' . $errors['email']) : '' ?></p>
         </div>
 
         <div class="field">
-            <label for="message"><?= te('contact.form.message') ?> <span class="req">(<?= te('contact.form.required') ?>)</span></label>
-            <p class="field__hint" id="message-hint"><?= te('contact.form.hint_message') ?></p>
+            <label for="message"><?= t('contact.form.message') ?> <span class="req">(<?= t('contact.form.required') ?>)</span></label>
+            <p class="field__hint" id="message-hint"><?= t('contact.form.hint_message') ?></p>
             <textarea id="message" name="message" rows="6" required minlength="10" maxlength="2000"<?= field_attrs('message', $errors, 'message-hint') ?>><?= e($values['message']) ?></textarea>
-            <p class="field__error" id="message-error"<?= isset($errors['message']) ? '' : ' hidden' ?>><?= isset($errors['message']) ? te('contact.errors.' . $errors['message']) : '' ?></p>
+            <p class="field__error" id="message-error"<?= isset($errors['message']) ? '' : ' hidden' ?>><?= isset($errors['message']) ? t('contact.errors.' . $errors['message']) : '' ?></p>
         </div>
 
-        <button class="button" type="submit"><?= te('contact.form.submit') ?></button>
+        <button class="button" type="submit"><?= t('contact.form.submit') ?></button>
     </form>
 <?php endif; ?>
 </section>
 
 <section class="section" id="privacy" aria-labelledby="privacy-title">
-    <h2 id="privacy-title"><?= te('contact.privacy_h') ?></h2>
+    <h2 id="privacy-title"><?= t('contact.privacy_h') ?></h2>
     <ul class="privacy-list">
 <?php foreach (tl('contact.privacy') as $line): ?>
         <li><?= e($line) ?></li>

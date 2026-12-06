@@ -20,11 +20,13 @@ const LAST_UPDATED    = '2026-12-06';
 
 /** Pages of the main navigation: key => file name. Order = menu order. */
 const PAGES = [
-    'home'      => 'index.php',
-    'education' => 'education.php',
-    'interests' => 'interests.php',
-    'plans'     => 'plans.php',
-    'contact'   => 'contact.php',
+    'home'       => 'index.php',
+    'education'  => 'education.php',
+    'subjects'   => 'subjects.php',
+    'activities' => 'activities.php',
+    'projects'   => 'projects.php',
+    'plans'      => 'plans.php',
+    'contact'    => 'contact.php',
 ];
 
 const SOCIAL_LINKS = [
