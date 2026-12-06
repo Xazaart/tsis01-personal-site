@@ -28,7 +28,8 @@ tsis01-site/
 ├── .gitignore
 ├── docs/
 │   ├── requirements.md    # FR / NFR / user stories / acceptance criteria / backlog
-│   ├── privacy-ethics.md  # content inventory, public/private/omitted, risks
+│   ├── content.md         # owner-provided facts (single source of truth)
+│   ├── privacy.md         # content inventory, assets, public/private/omitted, risks
 │   ├── architecture.md    # architecture, design decisions & trade-offs
 │   ├── wireframes.md      # low-fidelity desktop + mobile wireframes
 │   ├── testing.md         # test cases, traceability table, results, defects

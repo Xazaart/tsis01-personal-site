@@ -35,7 +35,7 @@ publishing grades, documents, phone number, home address or ID numbers.
 ## 5. Risks
 | ID | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|
-| R-01 | Oversharing personal data | M | H | Content classification (privacy-ethics.md), no phone/address/grades |
+| R-01 | Oversharing personal data | M | H | Content classification (privacy.md), no phone/address/grades |
 | R-02 | Incorrect Kazakh/Russian translation | M | M | Owner reviews every string; native speaker check |
 | R-03 | AI invents facts | M | H | AGENTS.md rule "no invented facts", manual content review |
 | R-04 | Hosting downtime / SSL delay | M | M | Test early, keep source in git as backup |
