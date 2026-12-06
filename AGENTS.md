@@ -33,7 +33,7 @@ tsis01-site/
 │   ├── content.md         # owner-provided facts (single source of truth)
 │   ├── privacy.md         # content inventory, assets, public/private/omitted, risks
 │   ├── design.md          # sitemap, wireframes, architecture, design decisions
-│   ├── testing.md         # test cases, traceability table, results, defects
+│   ├── tests.md           # test cases, traceability table, results, defects
 │   ├── ai-log.md          # AI exchanges, evaluation
 │   ├── review.md          # agentic code review: accepted / corrected / rejected
 │   ├── reflection.md      # 400–600 word reflection
@@ -91,4 +91,4 @@ PHP 8.x must be installed locally (`winget install PHP.PHP.8.3` on Windows).
 See [`docs/requirements.md`](docs/requirements.md) — functional (FR-xx) and
 non-functional (NFR-xx) requirements, user stories (US-xx) and acceptance
 criteria (AC-xx). A change is done only when the related AC pass and the test
-results in [`docs/testing.md`](docs/testing.md) are updated.
+results in [`docs/tests.md`](docs/tests.md) are updated.
