@@ -31,7 +31,7 @@ covered by `tools/check_i18n.php`. **Owner review** of all kk/ru texts by Arsen
 | Footer (updated date, privacy link, built-with) | all | ✔ | ✔ | ✔ | done |
 | 404 title, text, back link | 404 | ✔ | ✔ | ✔ | done |
 
-Total: 141 translation keys, identical in all three files (automated check).
+Total at the time of the inventory: 141 translation keys; after the 7-page split and later edits: 154 keys, identical in all three files (automated check).
 
 ## 2. Asset register
 

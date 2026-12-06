@@ -32,7 +32,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Home loads in kk/ru/en with name, photo, intro, "Get in touch" button and 6 section cards; selector ҚАЗ · РУС · ENG visible on desktop and mobile. Automated: T-01 (HTTP 200), T-02 (`<html lang>`, no untranslated keys), T-04 (photo loads). e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-01, T-02, T-04 | `screenshots/deployed-desktop-home-kk.png`, `local-mobile-home-kk.png` |
 
 ### TC-02 — Navigation on every page
 - **Req:** AC-01 · US-01 · FR-12, NFR-02
@@ -42,7 +42,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| 7 menu links work on every page, exactly one `aria-current="page"`. e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-08 | e2e output |
 
 ### TC-03 — Switching between three languages from every page
 - **Req:** AC-02 · US-02 · FR-02, NFR-09
@@ -52,7 +52,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Language switch keeps the same page (RU→KK on Education); all 21 page × language combinations have the right `<html lang>` and no untranslated keys; deployed site 21/21. e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-02, T-06 | e2e output; deployed probe 06.12.2026 |
 
 ### TC-04 — Chosen language is remembered
 - **Req:** AC-03 · US-02 · FR-03
@@ -62,7 +62,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Page opened without `?lang` is shown in the remembered language. e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-07 | e2e output |
 
 ### TC-05 — Education and Subjects content
 - **Req:** AC-04, AC-05 · US-03 · FR-04, FR-05
@@ -72,7 +72,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Education and Subjects content compared with `content.md` in the pre-release review (E-09) and confirmed by the owner (06.12.2026); pages load in 3 languages (T-01, T-02). e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-01, T-02 + review | `docs/prerelease-review.md`; `screenshots/deployed-mobile-education-ru.png` |
 
 ### TC-06 — Activities, Projects and Plans content
 - **Req:** AC-06, AC-07 · US-04, US-05 · FR-06, FR-07
@@ -82,7 +82,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Activities, Projects, Plans content compared with `content.md` (pre-release review, owner confirmation 06.12.2026); both photos load (T-04); GitHub link `https://github.com/Xazaart` has `target="_blank"` (rendered HTML). e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-02, T-04 + review | `screenshots/deployed-desktop-activities-en.png` |
 
 ### TC-07 — Links (internal, external, contact)
 - **Req:** AC-08 · US-06 · FR-08, NFR-02
@@ -92,7 +92,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Link targets checked in the rendered Contact page (agent, 06.12.2026): `mailto:abilmazinarsen@gmail.com`, `https://t.me/Xazzart`, `https://www.instagram.com/xazaart/`, `https://github.com/Xazaart`, external links `target="_blank" rel="noopener noreferrer"`; internal links T-08; no 4xx/5xx on the deployed site (TC-22). External sites themselves were not opened by the agent. | PASS — T-08 + HTML check | agent check 06.12.2026 |
 
 ### TC-08 — Responsive layout at 375 / 768 / 1280 px
 - **Req:** AC-11 · US-07 · NFR-01
@@ -102,7 +102,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| No horizontal scroll at 360 / 768 / 1366 px on all 21 page/language combinations (T-03); layouts checked on screenshots; owner: "on the phone everything works". e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-03 | `screenshots/local-mobile-*.png`, `local-tablet-*.png`, `local-desktop-*.png` |
 
 ### TC-09 — Mobile menu
 - **Req:** AC-11 · US-07 · NFR-01, NFR-03
@@ -112,7 +112,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Menu opens/closes, `aria-expanded` true/false, Escape closes. JS-disabled behaviour not automated. e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-09 | `screenshots/local-mobile-menu-open-ru.png` |
 
 ### TC-10 — Contact form: empty fields (three languages)
 - **Req:** AC-09 · US-06 · FR-09, NFR-03
@@ -122,7 +122,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Empty form: Kazakh error, `aria-invalid="true"`, focus on first field with JS (T-12); without JS the server shows the errors in Russian (T-13). e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-12, T-13 | `screenshots/local-form-errors-ru.png` |
 
 ### TC-11 — Contact form: invalid e-mail and length limits
 - **Req:** AC-09 · US-06 · FR-09, NFR-05
@@ -132,7 +132,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Invalid e-mail and too-short message give the translated messages, input kept after the server round-trip (T-13). The 81-character name case is not automated. e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-13 | e2e output |
 
 ### TC-12 — Contact form: valid submission and honeypot
 - **Req:** AC-10 · US-06 · FR-09, NFR-04, NFR-05
@@ -142,17 +142,17 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Valid submission shows success and a `mailto:` draft to the owner (T-15); POST without CSRF token rejected (T-16); nothing is stored (no DB/file writes in the code). Honeypot case not automated. e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-15, T-16 | e2e output |
 
 ### TC-13 — Keyboard navigation and visible focus
 - **Req:** AC-12 · US-07 · NFR-03
 - **Env:** L, D
 - **Steps:** 1) Load Home, press Tab. 2) Press Enter on "Skip to content". 3) Tab through the whole page, the language switcher and the form; submit the form with Enter.
-- **Expected:** First Tab shows "Skip to content"; Enter moves focus to `<main>`; every link/button/field shows a clearly visible teal focus outline; order is logical; no keyboard trap; touch targets ≥ 44 × 44 px.
+- **Expected:** First Tab shows "Skip to content"; Enter moves focus to `<main>`; every link/button/field shows a clearly visible orange focus outline (teal in design v1); order is logical; no keyboard trap; touch targets ≥ 44 × 44 px.
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| First Tab focuses visible "Skip to content" (T-10); focused links show a 3 px solid orange outline (T-11); no keyboard trap observed. e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-10, T-11 | e2e output |
 
 ### TC-14 — Alt text, contrast, Lighthouse Accessibility ≥ 90
 - **Req:** AC-12 · US-07 · NFR-03
@@ -182,7 +182,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| 404 status with translated text and complete HTML; `inc/` and `lang/` return 404 (T-17); same on the deployed site (agent probe). e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-17 | e2e output; deployed probe 06.12.2026 |
 
 ### TC-17 — Error handling: invalid `?lang=` values
 - **Req:** AC-02 · US-02 · NFR-05
@@ -192,7 +192,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| `?lang=xx`, `?lang=../../etc/passwd`, `?lang[]=kk` → HTTP 200, default `<html lang="kk">`, no PHP warning, no file content; `?lang=<script>…` → nothing unescaped in the HTML (agent check, local, 06.12.2026; `../../etc/passwd` also on the deployed site). | PASS — agent check | agent check 06.12.2026 |
 
 ### TC-18 — Privacy statement
 - **Req:** AC-13 · US-08 · FR-10, NFR-04
@@ -202,7 +202,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Footer privacy link in the current language on every page (T-20); privacy statement on Contact. e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-20 | e2e output |
 
 ### TC-19 — Security: escaping and headers
 - **Req:** US-08 · NFR-05
@@ -212,7 +212,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| XSS payloads rendered as text (T-14); CSP, nosniff, Referrer-Policy present (T-18); `X-Frame-Options` present on the deployed site (agent probe). e2e `node tests/e2e.cjs`, local, 06.12.2026 20:55 — 20/20 PASS | PASS — T-14, T-18 | e2e output; deployed probe 06.12.2026 |
 
 ### TC-20 — Deployed site: HTTPS and redirect from HTTP
 - **Req:** AC-14 · US-08 · NFR-05
@@ -282,7 +282,7 @@ Coverage of the remaining requirements:
 
 | Requirement | Test cases |
 |---|---|
-| NFR-06 Performance | TC-14 (Lighthouse), TC-22; automated T-19 (max page 94 KB) |
+| NFR-06 Performance | TC-14 (Lighthouse), TC-22; automated T-19 (largest page /activities.php = 226 KB, limit 1 MB; 06.12.2026) |
 | NFR-07 Maintainability | `tools/check_i18n.php` (identical keys), code review `docs/prerelease-review.md` |
 | NFR-08 Compatibility | TC-15 |
 | — Manual user test | TC-23 |
@@ -314,6 +314,3 @@ Template for new defects:
 |---|---|---|---|---|---|
 | DEF-08 | Fatal error in the footer (`date_creat()` typo) on every page: footer and privacy link missing, HTML not closed, PHP error with server path shown | Critical | TC-18 (agentic review R-01) | `date_create()` — `066be69` | PASS — T-20, 06.12.2026 |
 | DEF-09 | e2e suite reported 19/19 PASS while every page had DEF-08 (no check for PHP errors / footer) | Major | Agentic review R-02 | T-20 + raw-HTML check in T-17 — `066be69` | PASS — T-20 FAIL before fix, PASS after, 06.12.2026 |
-| DEF-10 | | | | | |
-| DEF-11 | | | | | |
-| DEF-12 | | | | | |

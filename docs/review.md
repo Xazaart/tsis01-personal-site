@@ -75,7 +75,8 @@ a real risk on the host · **low** = quality / hygiene.
 | Accepted | R-01, R-02, R-03 |
 | Corrected (accepted with the owner's change) | R-04 |
 | Rejected | R-14 |
-| Not decided yet | R-05…R-13, R-15…R-17 |
+| Accepted (second round, 06.12.2026 evening) | R-05 — page names in FR-05…07 / AC-05…07 updated; R-06 — evidence added (Lighthouse TC-14, Firefox and phone TC-15); R-07 — T-19 figure corrected in `tests.md`; R-17 — `ai-log.md` and `reflection.md` now exist |
+| Deferred — low priority (no change to the released site) | R-08 (320 px viewport), R-09, R-10, R-11, R-12 (minor accessibility polish; axe-core 0 violations, Lighthouse Accessibility 100), R-13 (forwarded-header trust), R-15 (duplicate header definitions), R-16 (dead `.htaccess` block) |
 
 After the fixes in `066be69`: FR-10 / AC-13 met (footer privacy link on every page, T-20),
 `node tests/e2e.cjs` 20/20 PASS, `php tests/check_i18n.php` PASS, `php tools/check_i18n.php` OK.

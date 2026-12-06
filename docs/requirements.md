@@ -18,7 +18,7 @@
 
 ## 3. Scope
 **In scope:** Home, Education (KBTU, major, previous school, completed subjects),
-Interests (hobbies, achievement, extracurricular), Skills & plans, Contact
+Subjects, Activities (hobbies, achievement, extracurricular), Projects, Plans, Contact
 (links, contact form, privacy statement), 404 page; kk/ru/en; responsive; accessible.
 
 **Exclusions (out of scope):** login/authentication and private areas, database,
@@ -49,9 +49,9 @@ publishing grades, documents, phone number, home address or ID numbers.
 | FR-02 | Every page has a language switcher (Қазақша / Русский / English) that opens the **same page** in the chosen language. | Must |
 | FR-03 | The chosen language is remembered (cookie) and also reflected in the URL (`?lang=`), so links can be shared. | Should |
 | FR-04 | Education page shows KBTU, school/faculty, major, year of study and the previous school. | Must |
-| FR-05 | Education page lists completed subjects with an accurate one-sentence description. | Must |
-| FR-06 | Interests page shows hobbies (cooking, baking), the 2023 grant achievement and extracurricular activities. | Must |
-| FR-07 | Skills & plans page shows skills evidenced by coursework, a GitHub link and future career plans. | Must |
+| FR-05 | Subjects page lists completed subjects with an accurate one-sentence description. | Must |
+| FR-06 | Activities page shows hobbies (cooking, baking), the 2023 grant achievement and extracurricular activities. | Must |
+| FR-07 | Projects page shows skills evidenced by coursework and a GitHub link; Plans page shows future career plans. | Must |
 | FR-08 | Contact page shows professional links (GitHub, Telegram, Instagram, e-mail). | Must |
 | FR-09 | Contact page has a form (name, e-mail, message) with server-side validation and translated error messages; a valid submission prepares an e-mail to the owner without storing data on the server. | Should |
 | FR-10 | The site shows a short privacy statement in every language. | Must |
@@ -81,13 +81,13 @@ publishing grades, documents, phone number, home address or ID numbers.
 
 **US-03 — Education.** As a teacher, I want to see the university, major and previous school so that I can check the required content.
 - **AC-04** Given I open Education, when I read it, then KBTU, the school/faculty, Information Systems, year of study and Gymnasium No. 15 (Almaty) are shown. *(FR-04)*
-- **AC-05** Given I open Education, when I look at subjects, then each listed subject has a short description of what was learned. *(FR-05)*
+- **AC-05** Given I open Subjects, when I look at the list, then each listed subject has a short description of what was learned. *(FR-05)*
 
 **US-04 — Personality.** As a classmate, I want to learn about Arsen's hobbies and achievements so that I know him better.
-- **AC-06** Given I open Interests, then I see cooking/baking with a photo, the 2023 grant with a photo and the extracurricular section. *(FR-06)*
+- **AC-06** Given I open Activities, then I see cooking/baking with a photo, the 2023 grant with a photo and the extracurricular section. *(FR-06)*
 
 **US-05 — Skills and plans.** As a backend team lead, I want to see skills and career plans so that I can assess fit.
-- **AC-07** Given I open Skills & plans, then I see skills linked to courses, a working GitHub link and the plan to become a backend developer at Plata. *(FR-07)*
+- **AC-07** Given I open Projects and Plans, then I see skills linked to courses, a working GitHub link and the plan to become a backend developer at Plata. *(FR-07)*
 
 **US-06 — Contact.** As a recruiter, I want to contact Arsen easily without the site exposing unnecessary data.
 - **AC-08** Given I open Contact, then GitHub, Telegram, Instagram and e-mail links are shown and open correctly. *(FR-08)*
@@ -108,7 +108,7 @@ publishing grades, documents, phone number, home address or ID numbers.
 | B-01 | Page structure, shared layout, navigation | US-01, FR-01, FR-12 | Must | 3 | 1 — MVP |
 | B-02 | i18n mechanism (`lang/*.php`, `?lang=`, cookie) + language switcher | US-02, FR-02, FR-03 | Must | 5 | 1 — MVP |
 | B-03 | Home + Education content in kk/ru/en | US-01, US-03, FR-04, FR-05 | Must | 3 | 1 — MVP |
-| B-04 | Interests + Skills & plans content in kk/ru/en | US-04, US-05, FR-06, FR-07 | Must | 3 | 1 — MVP |
+| B-04 | Activities + Projects + Plans content in kk/ru/en | US-04, US-05, FR-06, FR-07 | Must | 3 | 1 — MVP |
 | B-05 | Contact links + privacy statement | US-06, US-08, FR-08, FR-10 | Must | 2 | 1 — MVP |
 | B-06 | Responsive layout (<640 / 640–1023 / ≥1024) | US-07, NFR-01 | Must | 3 | 1 — MVP |
 | B-07 | Accessibility pass: skip link, focus, alt, contrast, axe-core | US-07, NFR-03 | Must | 3 | 2 — Quality |

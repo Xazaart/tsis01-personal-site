@@ -7,7 +7,10 @@ LIVE SITE (HTTPS, InfinityFree free subdomain)
 
 SOURCE CODE
   https://github.com/Xazaart/tsis01-personal-site   (branch main)
-  Deployed commit: 4f416be
+  Release tag:     v1.0
+  Final commit:    the commit tagged v1.0
+  Deployed commit: 4f416be (last commit that changed site/; every later commit changes only documents,
+                   so the files on the server are identical to site/ in the final commit)
 
 No login, no password and no test account are needed.
 Note: on the very first visit InfinityFree may run a short browser check and add "?i=1" to the URL — this is normal.
@@ -62,4 +65,20 @@ Lighthouse (deployed Home): desktop 100 / 100 / 100 / 100, mobile 96 / 100 / 100
 Automated tests (local): 20/20 e2e (Edge + axe-core, 0 WCAG violations), i18n checks OK.
 Details: 01_Report.pdf, docs/tests.md, docs/deployment.md in the repository.
 
-Please do not run automated load tests against the site: the free host answers HTTP 502 to bursts of requests.
+----------------------------------------------------------------------
+KNOWN LIMITATIONS
+----------------------------------------------------------------------
+- Free hosting (InfinityFree): limited CPU / requests per account. Bursts of requests (e.g. an automated
+  test run) get HTTP 502 for a few minutes. Please do not run automated load tests against the site.
+- No SLA: the free host can have short outages; the first visit may pass through InfinityFree's browser
+  check ("?i=1" in the URL).
+- mail() is disabled on the free plan: the contact form validates the input and then opens an e-mail draft
+  in the visitor's own mail app (mailto:). The site itself does not send or store messages.
+- Free subdomain (*.freedev.app), no custom domain (buying one was not allowed).
+- Manual deployment: ZIP of site/ uploaded through the InfinityFree File Manager; no automatic deploy
+  from GitHub.
+- PHP errors are hidden from visitors (review R-03) and go only to the server log.
+- Content is limited to the facts the owner provided: no public projects and no extracurricular
+  activities yet, so the Projects and Activities pages are short.
+- Minor review findings deferred as low priority (docs/review.md: R-08 320 px viewport, R-09...R-12
+  small accessibility polish, R-13, R-15, R-16).

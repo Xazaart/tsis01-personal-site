@@ -6,7 +6,7 @@
 | Model | Claude Opus 5.5 |
 | Session | one working session, 06.12.2026, 17:04–19:45 (Asia/Almaty, GMT+5) |
 | Owner / reviewer | Arsen Abilmazhin — wrote every prompt, supplied all facts, approved or rejected each result |
-| Evidence | prompts below are quoted from the session transcript (kept locally, not published: it contains private data such as the student ID); every result is a git commit in the public repository |
+| Evidence | prompts below are quoted from the session transcript; **6 exchanges (E-04, E-07, E-08, E-10, E-11, E-13) are reproduced in full — exact prompt and complete response — in `docs/ai-transcript.md`** (student ID and patronymic redacted); the full raw transcript is kept locally because it contains private data; every result is a git commit in the public repository |
 | Paid services | none (no paid AI subscription bought for this project, free hosting) |
 
 ## 1. How the work was organised
@@ -20,7 +20,7 @@
    `php tests/check_i18n.php`, `node tests/e2e.cjs` (headless Edge + axe-core), screenshots.
 4. **The owner decides.** Results were accepted, corrected or rejected by the owner; decisions
    are recorded in `docs/review.md`, `docs/i18n-review.md` and `docs/requirements.md` §10.
-5. **Every step is committed** (26 commits), so each AI change can be inspected and reverted.
+5. **Every step is committed** (one commit per change), so each AI change can be inspected and reverted.
 
 ## 2. Exchanges
 
@@ -30,7 +30,7 @@ Prompts were written in Russian; short quotes are given in the original language
 |---|---|---|---|---|
 | E-01 | «Выполни это задание, используй скилл awesome-design-md. Что от меня требуется?» + PDF of the brief | List of 12 facts and 3 photos the owner must supply; plan of deliverables | — | Accepted; owner answered all 12 questions |
 | E-02 | Owner facts (bio, 3rd year, SITE, Information Systems, Gymnasium No. 15, subjects, hobby, 2023 grant, no extracurricular, no projects, Plata, contacts, photos) | `docs/content.md` with exactly these facts. The AI noticed the e-mail was typed as `abilmazinasren@` and **asked** instead of guessing | Owner confirmed `abilmazinarsen@gmail.com`, friends' permission for the grant photo | Accepted (`5b451b4`) |
-| E-03 | «Возьми DESIGN.md из коллекции [vercel / linear / notion] и адаптируй… акцентный цвет [#0F766E]… шрифт [Inter / IBM Plex Sans / Manrope]… WCAG AA, :focus-visible, prefers-reduced-motion… создай AGENTS.md» | `DESIGN.md` v1 (from `notion`, brand removed, teal #0f766e, Inter with Kazakh glyphs), `AGENTS.md`, README credits. The AI chose the bracketed options itself and **reported** the choice | Contrast of every colour pair calculated | Accepted (`1909e22`); later **rejected by the owner** as too plain → E-11 |
+| E-03 | «Возьми DESIGN.md из коллекции [vercel / linear / notion] и адаптируй… акцентный цвет [#0F766E]… шрифт [Inter / IBM Plex Sans / Manrope]… WCAG AA, :focus-visible, prefers-reduced-motion… создай AGENTS.md» | `DESIGN.md` v1 (from `notion`, brand removed, teal #0f766e, Inter with Kazakh glyphs), `AGENTS.md`, README credits. The AI chose the bracketed options itself and **reported** the choice | Contrast of every colour pair calculated | Accepted (`1909e22`); later **rejected by the owner** as too plain → E-14 |
 | E-04 | Requirements prompt: audience, scope, risks, ≥ 8 FR, ≥ 6 measurable NFR (WCAG 2.1 AA), ≥ 6 user stories with Given/When/Then, MoSCoW backlog with story points in 2 iterations, «ничего не выдумывай» | `docs/requirements.md`: FR-01…12, NFR-01…09, US-01…08, AC-01…14, backlog B-01…15 (19 + 21 SP) | Checked against the brief | Accepted (`5b451b4`) |
 | E-05 | «…составь docs/privacy.md: content inventory… ассеты… public / private / omitted… риски (2FA, уникальные пароли)… способ связи без телефона» | Inventory, asset register with licences, classification (patronymic omitted, phone/address/grades omitted, friends' photo "permission needed → given"), risks E-01…E-09 | Owner answered: own photos, permission from friends, Kazakh spelling of surname | Accepted (`c10eaaf`, `8463265`) |
 | E-06 | «…составь docs/design.md и диаграммы: sitemap… wireframes 1280/375… usecase.mmd… components.mmd… решения: PHP vs static vs JS, mailto vs server form…» | `docs/design.md`, 3 Mermaid diagrams rendered to SVG/PNG, decisions D-1…D-4 | Diagrams rendered with Mermaid in a headless browser to check syntax | Accepted (`a8024a4`, `8dbdb6a`) |
@@ -66,6 +66,8 @@ Full report: `docs/review.md` (17 findings R-01…R-17).
 | Accepted | R-03 PHP errors shown to visitors | `display_errors=0`, errors only in the log |
 | Corrected | R-04 add HSTS | Owner changed it: enable only **after** HTTPS was verified on the host, only on HTTPS responses, no `preload` |
 | Rejected | R-14 replace globals by a class | Globals are justified for a site of this size |
+| Accepted (2nd round) | R-05, R-06, R-07, R-17 | Documentation corrected / evidence added |
+| Deferred — low priority | R-08…R-13, R-15, R-16 | No change to the released site; see `docs/review.md` §4 |
 
 ## 5. Evaluation
 
