@@ -1,0 +1,45 @@
+# --- encoding & defaults ---
+AddDefaultCharset UTF-8
+DirectoryIndex index.php
+Options -Indexes
+ErrorDocument 404 /404.php
+ErrorDocument 403 /404.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS (InfinityFree terminates SSL at a proxy, so check both)
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Internal folders are not web-accessible
+    RewriteRule ^(includes|lang)(/|$) - [R=404,L]
+</IfModule>
+
+# --- security headers (PHP pages also send them from bootstrap.php) ---
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "DENY"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# --- caching of static assets ---
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# --- never serve repository / editor files ---
+<FilesMatch "(^\.|\.(md|mmd|bak|log|ini|sh)$)">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^\.htaccess$">
+    Require all denied
+</FilesMatch>
