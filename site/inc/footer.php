@@ -8,7 +8,7 @@ if (!defined('APP')) { http_response_code(404); exit; }
 
 function render_footer(): void
 {
-    $date = date_creat(LAST_UPDATED);
+    $date = date_create(LAST_UPDATED);
     ?>
     </main>
 

@@ -50,6 +50,13 @@ function is_https(): bool
         || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 }
 
+// HSTS (review R-04, corrected by the owner): sent only on HTTPS responses, after HTTPS on
+// arsenabilmazhin.freedev.app was verified (valid certificate, http → https) on 06.12.2026.
+// No includeSubDomains / preload: the parent domain is a shared free hosting domain.
+if (is_https()) {
+    header('Strict-Transport-Security: max-age=31536000');
+}
+
 /* ---------- helpers ---------- */
 
 /** Escape a value for HTML output (text and attribute context). */

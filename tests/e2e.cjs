@@ -55,7 +55,7 @@ async function scrollThrough(page) {
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
 
   // ---------- T-01..T-03: every page x language x viewport ----------
-  let overflow = [], badLang = [], brokenImg = [], axeIssues = [], statusBad = [], missingKeys = [];
+  let overflow = [], badLang = [], brokenImg = [], axeIssues = [], statusBad = [], missingKeys = [], phpErrors = [];
   for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
     await page.setViewport(vp);
     for (const p of PAGES) {
@@ -63,14 +63,20 @@ async function scrollThrough(page) {
         const url = `${BASE}${p}?lang=${lang}`;
         const resp = await page.goto(url, { waitUntil: 'networkidle0' });
         if (!resp || resp.status() !== 200) statusBad.push(`${url} → ${resp && resp.status()}`);
+        // R-02: the raw server HTML must be complete and free of PHP errors (browsers silently repair truncated HTML)
+        const raw = resp ? await resp.text() : '';
+        if (/(Fatal error|Parse error|Warning|Notice|Deprecated)<\/b>:|(Fatal error|Parse error): /.test(raw)) phpErrors.push(`${url}: PHP error in output`);
+        if (!/<\/html>\s*$/.test(raw)) phpErrors.push(`${url}: document not closed`);
         await scrollThrough(page);
         const info = await page.evaluate(() => ({
           lang: document.documentElement.lang,
           sw: document.documentElement.scrollWidth,
           cw: document.documentElement.clientWidth,
+          privacy: Array.from(document.querySelectorAll('footer.site-footer a')).map((a) => a.getAttribute('href')).filter((h) => /contact\.php\?lang=[a-z]{2}#privacy$/.test(h)),
           broken: Array.from(document.images).filter((i) => i.naturalWidth === 0).map((i) => i.currentSrc || i.src),
           keys: ((document.body.innerText + ' ' + Array.from(document.querySelectorAll('[alt],[title],[aria-label],meta[content]')).map((n) => n.getAttribute('alt') || n.getAttribute('title') || n.getAttribute('aria-label') || n.getAttribute('content')).join(' ') + ' ' + document.title).match(/\[[a-z_]+\.[a-z_.]+\]/g) || []),
         }));
+        if (info.privacy.length !== 1 || !info.privacy[0].includes(`lang=${lang}#`)) phpErrors.push(`${url}: footer privacy link missing`);
         if (info.lang !== lang) badLang.push(`${url} lang=${info.lang}`);
         if (info.sw > info.cw) overflow.push(`${vpName} ${url} (${info.sw}>${info.cw})`);
         if (info.broken.length) brokenImg.push(`${url}: ${info.broken.join(', ')}`);
@@ -216,7 +222,9 @@ async function scrollThrough(page) {
   const r404 = await page.goto(`${BASE}/404.php?lang=ru`, { waitUntil: 'networkidle0' });
   const h1 = await page.$eval('h1', (h) => h.textContent);
   const inc = await page.evaluate(async () => [(await fetch('/inc/bootstrap.php')).status, (await fetch('/lang/kk.php')).status]);
-  record('T-17', '404 page returns 404 with translated text; inc/ and lang/ not accessible', r404.status() === 404 && h1 === 'Страница не найдена' && inc.every((x) => x === 404), `status=${r404.status()} h1=${h1} internal=${inc}`);
+  const raw404 = await r404.text();
+  const ok404 = /<\/html>\s*$/.test(raw404) && !/Fatal error|Parse error/.test(raw404);
+  record('T-17', '404 page returns 404 with translated text and complete HTML; inc/ and lang/ not accessible', r404.status() === 404 && h1 === 'Страница не найдена' && ok404 && inc.every((x) => x === 404), `status=${r404.status()} h1=${h1} complete=${ok404} internal=${inc}`);
 
   // ---------- T-18: security headers ----------
   const resp = await page.goto(`${BASE}/?lang=en`, { waitUntil: 'networkidle0' });
@@ -239,6 +247,7 @@ async function scrollThrough(page) {
     await p2.close();
   }
   record('T-19', 'Each page ≤ 1 MB total transfer', !weights.includes('OVER LIMIT'), weights.join(', '));
+  record('T-20', 'Complete HTML without PHP errors; footer privacy link in the current language on every page (AC-13)', !phpErrors.length, [...new Set(phpErrors)].join(' | '));
 
   await browser.close();
   fs.writeFileSync(path.join(OUT, `e2e-results-${PREFIX}.json`), JSON.stringify({ base: BASE, date: new Date().toISOString(), results }, null, 2));
