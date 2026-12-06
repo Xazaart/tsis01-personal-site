@@ -172,7 +172,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Desktop Microsoft Edge (Chromium): agent, all pages, 06.12.2026 (e2e 20/20 locally, deployed probe 21/21). Phone: owner, 06.12.2026 — "on the phone everything works" (browser not recorded). Firefox: not tested. | Partial (Firefox not tested) | Owner's message 06.12.2026; agent probe log |
 
 ### TC-16 — Error handling: 404 page
 - **Req:** AC-14 · US-08 · FR-11
@@ -232,7 +232,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| Agent check (headless Edge), 06.12.2026: all 7 pages in KK return 200, `<html lang="kk">`, Kazakh letters ә ғ қ ң ө ұ ү һ і present in the page text; no font or resource errors (TC-22). Visual check on the owner's phone: TODO. | Pass (agent) | agent probe log 06.12.2026 |
+| Agent check (headless Edge), 06.12.2026: all 7 pages in KK return 200, `<html lang="kk">`, Kazakh letters ә ғ қ ң ө ұ ү һ і present in the page text; no font or resource errors (TC-22). Owner's phone, 06.12.2026: "on the phone everything works". | Pass | agent probe log 06.12.2026 |
 
 ### TC-22 — Deployed site: all resources load (no 404)
 - **Req:** NFR-06 · Definition of Done

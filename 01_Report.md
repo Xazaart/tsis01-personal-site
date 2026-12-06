@@ -253,7 +253,7 @@ Total: 141 translation keys, identical in all three files (automated check).
 | E-03 | **Copyright** — using images, fonts or code without a licence | Low | Medium | Only own photos; Inter under OFL; DESIGN.md basis under MIT with credit; no stock images or third-party icons; asset register kept up to date |
 | E-04 | **False claims** — AI adds achievements, skills or details that are not true | Medium | High | `AGENTS.md` rule "no invented facts"; all texts traced to `content.md`; owner reviews every page before release; grant described exactly as stated, without inventing the organiser or amount |
 | E-05 | **Bias / tone in generated text** — exaggerated, generic or stereotyped wording; uneven quality between languages | Medium | Medium | Plain factual tone; same structure and meaning in kk/ru/en; Kazakh reviewed by the native-speaking owner; no comparisons with other people |
-| E-06 | **Account security** — takeover of GitHub, InfinityFree or e-mail leads to site defacement or data leak | Medium | High | Enable 2FA on GitHub and the Google account (TODO: owner confirms); unique passwords from a password manager for InfinityFree, FTP and e-mail; FTP password never committed (`.gitignore` blocks `.env`/credentials); no passwords in the submission |
+| E-06 | **Account security** — takeover of GitHub, InfinityFree or e-mail leads to site defacement or data leak | Medium | High | Enable 2FA on GitHub and the Google account (**done** — confirmed by the owner on 06.12.2026); unique passwords from a password manager for InfinityFree, FTP and e-mail; FTP password never committed (`.gitignore` blocks `.env`/credentials); no passwords in the submission |
 | E-07 | **Visitor data** — contact form collects personal data | Low | Medium | Form stores nothing; CSRF + honeypot; HTTPS; privacy statement explains processing |
 | E-08 | **Third-party tracking** | Low | Low | No CDNs, analytics, embeds or external fonts; CSP `default-src 'self'` |
 | E-09 | **Hosting logs** — InfinityFree keeps IP logs | High | Low | Disclosed in the privacy statement; outside the owner's control |
@@ -715,6 +715,7 @@ tsis01-site/
 │   ├── tests.md           # test cases, traceability table, results, defects
 │   ├── ai-log.md          # AI exchanges, evaluation
 │   ├── review.md          # agentic code review: accepted / corrected / rejected
+│   ├── deployment.md      # launch: URL, deployed commit, checks, screenshots, limitations
 │   ├── reflection.md      # 400–600 word reflection
 │   └── diagrams/          # Mermaid sources: sitemap.mmd, usecase.mmd, components.mmd
 └── site/                  # deploy root → InfinityFree htdocs/
@@ -1050,7 +1051,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| | | |
+| Desktop Microsoft Edge (Chromium): agent, all pages, 06.12.2026 (e2e 20/20 locally, deployed probe 21/21). Phone: owner, 06.12.2026 — "on the phone everything works" (browser not recorded). Firefox: not tested. | Partial (Firefox not tested) | Owner's message 06.12.2026; agent probe log |
 
 #### TC-16 — Error handling: 404 page
 - **Req:** AC-14 · US-08 · FR-11
@@ -1110,7 +1111,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| Agent check (headless Edge), 06.12.2026: all 7 pages in KK return 200, `<html lang="kk">`, Kazakh letters ә ғ қ ң ө ұ ү һ і present in the page text; no font or resource errors (TC-22). Visual check on the owner's phone: TODO. | Pass (agent) | agent probe log 06.12.2026 |
+| Agent check (headless Edge), 06.12.2026: all 7 pages in KK return 200, `<html lang="kk">`, Kazakh letters ә ғ қ ң ө ұ ү һ і present in the page text; no font or resource errors (TC-22). Owner's phone, 06.12.2026: "on the phone everything works". | Pass | agent probe log 06.12.2026 |
 
 #### TC-22 — Deployed site: all resources load (no 404)
 - **Req:** NFR-06 · Definition of Done
@@ -1341,7 +1342,59 @@ After the fixes in `066be69`: FR-10 / AC-13 met (footer privacy link on every pa
 
 ## 9. Рефлексия
 
-**[НЕ ЗАПОЛНЕНО]** — файл `docs/reflection.md` отсутствует.
+*Слова владельца (сообщение от 06.12.2026) выделены курсивом. Остальной текст собран агентом
+из фактов `docs/ai-log.md`, `docs/review.md` и `docs/tests.md`; его проверяет владелец.*
+
+### Что получилось
+
+За одну рабочую сессию 06.12.2026 из задания получился опубликованный сайт
+https://arsenabilmazhin.freedev.app/: 7 страниц на казахском, русском и английском, PHP 8 без
+базы данных, бесплатный хостинг InfinityFree с HTTPS. Вместе с сайтом готовы требования,
+описание приватности, дизайн с UML-диаграммами, тест-план, агентное ревью и журнал работы с AI.
+Lighthouse на опубликованной главной: десктоп 100/100/100/100, мобильный 96/100/100/100.
+
+*Мне понравилось всё. Особенно понравились удобные вкладки, между которыми можно перемещаться.*
+Каждый раздел — отдельная страница со своим адресом, а язык переключается на той же странице,
+поэтому по сайту легко ходить и на компьютере, и на телефоне. *На телефоне всё работает.*
+
+### Что было трудно
+
+*Труднее всего было придумать, что добавить на сайт.* Правило в `AGENTS.md` запрещало агенту
+выдумывать факты, поэтому весь текст опирается только на то, что я сам рассказал о себе в
+`docs/content.md`. Когда я попросил сделать тексты длиннее, агент расширил 25 строк без новых
+фактов и отдельно показал 5 предложений, которые выражают мнение от моего имени, — я их
+проверил и подтвердил. *Если бы было возможно, я бы добавил больше текста, но пока не получится,
+потому что у меня не хватает достижений. В будущем текста будет больше.* Разделы «Проекты» и
+«Внеучебная деятельность» сейчас короткие именно поэтому.
+
+### Чему я научился, работая с AI
+
+1. **Проверка важнее генерации.** Самая серьёзная ошибка — опечатка `date_creat()` в подвале,
+   из-за которой каждая страница обрывалась ошибкой PHP, — прошла все 19 автотестов, потому что
+   браузер сам «чинит» обрезанный HTML. Её нашёл только второй проход AI в роли строгого
+   ревьюера (R-01). После этого добавлен тест T-20, который проверяет сырой HTML.
+2. **Решения остаются за мной.** Из замечаний ревью три я принял, одно (HSTS) изменил —
+   включить только после проверки HTTPS на хостинге, одно (переписать глобальные переменные в
+   класс) отклонил как лишнее для сайта такого размера. Первый дизайн мне не понравился, и
+   агент сделал новый — тёмный, в осенних цветах, в стиле Spotify и Pinterest, но без их цветов.
+3. **Приватность нужно проверять до публикации.** Перед первым push агент нашёл моё отчество в
+   документах и студенческий ID в отчёте; они не попали в публичный репозиторий. Телефон, адрес,
+   оценки и документы на сайте не публикуются, фото с друзьями — только с их разрешения.
+4. **У бесплатного хостинга есть ограничения.** Полный автотест на хостинге вызвал HTTP 502 на
+   несколько минут, кэш браузера скрыл новый дизайн, а первая загрузка без вложенных папок
+   давала ошибку 500. Каждая проблема записана в `docs/deployment.md` вместе с решением.
+
+### Что я сделал бы иначе
+
+- Сразу загружать сайт на хостинг одним ZIP-архивом и сразу включать версии CSS/JS в адресах,
+  чтобы не терять время на поиск причин ошибок 500 и старого дизайна.
+- Раньше обсудить с агентом дизайн на примерах, чтобы не переделывать его после первой версии.
+- Проверить сайт в Firefox (это ещё не сделано, TC-15).
+
+### Дальнейшие планы
+
+Когда появятся новые проекты и достижения, я добавлю их в `docs/content.md` и в языковые файлы
+сайта — структура страниц для этого уже готова, и все три языка обновляются из одного места.
 
 
 ## Приложение: лицензии
