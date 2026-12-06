@@ -1051,7 +1051,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| Desktop Microsoft Edge (Chromium): agent, all pages, 06.12.2026 (e2e 20/20 locally, deployed probe 21/21). Phone: owner, 06.12.2026 — "on the phone everything works" (browser not recorded). Firefox: not tested. | Partial (Firefox not tested) | Owner's message 06.12.2026; agent probe log |
+| Desktop Microsoft Edge (Chromium): agent, all pages, 06.12.2026 (e2e 20/20 locally, deployed probe 21/21). Phone: owner, 06.12.2026 — "on the phone everything works" (browser not recorded). Firefox (desktop): owner, 06.12.2026 — works. | Pass | Owner's message 06.12.2026; agent probe log |
 
 #### TC-16 — Error handling: 404 page
 - **Req:** AC-14 · US-08 · FR-11
@@ -1343,7 +1343,7 @@ After the fixes in `066be69`: FR-10 / AC-13 met (footer privacy link on every pa
 ## 9. Рефлексия
 
 *Слова владельца (сообщение от 06.12.2026) выделены курсивом. Остальной текст собран агентом
-из фактов `docs/ai-log.md`, `docs/review.md` и `docs/tests.md`; его проверяет владелец.*
+из фактов `docs/ai-log.md`, `docs/review.md` и `docs/tests.md`; владелец его проверил и подтвердил.*
 
 ### Что получилось
 
@@ -1389,7 +1389,6 @@ Lighthouse на опубликованной главной: десктоп 100/
 - Сразу загружать сайт на хостинг одним ZIP-архивом и сразу включать версии CSS/JS в адресах,
   чтобы не терять время на поиск причин ошибок 500 и старого дизайна.
 - Раньше обсудить с агентом дизайн на примерах, чтобы не переделывать его после первой версии.
-- Проверить сайт в Firefox (это ещё не сделано, TC-15).
 
 ### Дальнейшие планы
 

@@ -172,7 +172,7 @@ owner during manual testing (screenshots → `docs/screenshots/`).
 
 | Actual result | Pass/Fail | Evidence (screenshot) |
 |---|---|---|
-| Desktop Microsoft Edge (Chromium): agent, all pages, 06.12.2026 (e2e 20/20 locally, deployed probe 21/21). Phone: owner, 06.12.2026 — "on the phone everything works" (browser not recorded). Firefox: not tested. | Partial (Firefox not tested) | Owner's message 06.12.2026; agent probe log |
+| Desktop Microsoft Edge (Chromium): agent, all pages, 06.12.2026 (e2e 20/20 locally, deployed probe 21/21). Phone: owner, 06.12.2026 — "on the phone everything works" (browser not recorded). Firefox (desktop): owner, 06.12.2026 — works. | Pass | Owner's message 06.12.2026; agent probe log |
 
 ### TC-16 — Error handling: 404 page
 - **Req:** AC-14 · US-08 · FR-11
