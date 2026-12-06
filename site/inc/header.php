@@ -6,7 +6,17 @@ declare(strict_types=1);
 
 if (!defined('APP')) { http_response_code(404); exit; }
 
-/** Responsive image: WebP with JPEG fallback, explicit size to avoid layout shift. */
+/**
+ * Responsive image: WebP with JPEG fallback, explicit size to avoid layout shift.
+ *
+ * @param string $name   File name without extension in /assets/img/ (both .webp and .jpg must exist).
+ * @param string $altKey Translation key of the alt text.
+ * @param int    $width  Intrinsic width in px.
+ * @param int    $height Intrinsic height in px.
+ * @param string $class  Optional CSS class for the <img>.
+ * @param bool   $eager  True for above-the-fold images (fetchpriority=high), otherwise lazy.
+ * @return string HTML <picture> element.
+ */
 function picture(string $name, string $altKey, int $width, int $height, string $class = '', bool $eager = false): string
 {
     $base = '/assets/img/' . $name;
@@ -19,44 +29,57 @@ function picture(string $name, string $altKey, int $width, int $height, string $
         . ' decoding="async"></picture>';
 }
 
-/** Language switcher: real links to the same page in the other languages. */
-function language_switcher(string $page): string
+/**
+ * Language switcher: real links to the current page in every supported language.
+ * Each link carries lang/hreflang of its target; the current one gets aria-current.
+ *
+ * @return string HTML <nav>.
+ */
+function language_switcher(): string
 {
     global $LANG;
     $html = '<nav class="lang-switch" aria-label="' . t('a11y.lang_label') . '"><ul>';
     foreach (SUPPORTED_LANGS as $code) {
-        $current = $code === $LANG;
-        $html .= '<li><a href="' . e(page_url($page, $code)) . '"'
+        $name  = t('lang.names.' . $code);
+        $html .= '<li><a href="' . e(lang_url($code)) . '"'
             . ' lang="' . $code . '" hreflang="' . $code . '"'
-            . ' title="' . t('lang.names.' . $code) . '"'
-            . ($current ? ' aria-current="true"' : '')
+            . ' title="' . $name . '"'
+            . ($code === $LANG ? ' aria-current="true"' : '')
             . '><span aria-hidden="true">' . t('lang.short.' . $code) . '</span>'
-            . '<span class="visually-hidden">' . t('lang.names.' . $code) . '</span></a></li>';
+            . '<span class="visually-hidden">' . $name . '</span></a></li>';
     }
     return $html . '</ul></nav>';
 }
 
+/**
+ * Output everything from <!DOCTYPE> up to the opening <main>: meta tags, canonical and
+ * hreflang links, skip link, sidebar (identity, menu button, language switcher,
+ * navigation, social links). Closed by render_footer().
+ *
+ * @param string $page Key from PAGES (or "notfound"); also used for title/description keys.
+ */
 function render_header(string $page): void
 {
-    global $LANG;
-    $title       = t_raw('pages.' . $page . '.title');
-    $description = t_raw('pages.' . $page . '.description');
+    global $LANG, $PAGE;
+    $PAGE        = $page;
+    $title       = t('pages.' . $page . '.title');
+    $description = t('pages.' . $page . '.description');
     ?>
 <!DOCTYPE html>
 <html lang="<?= e($LANG) ?>" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($title) ?></title>
-    <meta name="description" content="<?= e($description) ?>">
+    <title><?= $title ?></title>
+    <meta name="description" content="<?= $description ?>">
     <meta name="author" content="<?= t('site.name') ?>">
-    <meta property="og:title" content="<?= e($title) ?>">
-    <meta property="og:description" content="<?= e($description) ?>">
+    <meta property="og:title" content="<?= $title ?>">
+    <meta property="og:description" content="<?= $description ?>">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="<?= t('lang.locale') ?>">
     <link rel="canonical" href="<?= e(absolute_url(page_url($page))) ?>">
 <?php foreach (SUPPORTED_LANGS as $code): ?>
-    <link rel="alternate" hreflang="<?= $code ?>" href="<?= e(absolute_url(page_url($page, $code))) ?>">
+    <link rel="alternate" hreflang="<?= $code ?>" href="<?= e(absolute_url(lang_url($code))) ?>">
 <?php endforeach; ?>
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -82,7 +105,7 @@ function render_header(string $page): void
             </button>
         </div>
 
-        <?= language_switcher($page) ?>
+        <?= language_switcher() ?>
 
         <nav id="site-nav" class="site-nav" aria-label="<?= t('a11y.main_nav') ?>">
             <ul>
