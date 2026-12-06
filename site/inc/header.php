@@ -7,6 +7,20 @@ declare(strict_types=1);
 if (!defined('APP')) { http_response_code(404); exit; }
 
 /**
+ * URL of a static asset with a version parameter (file modification time), so browsers
+ * fetch the new file after every upload despite the long cache lifetime in .htaccess.
+ *
+ * @param string $path Path below /assets/, e.g. "css/style.css".
+ * @return string Root-relative URL, e.g. "/assets/css/style.css?v=1796570000". Not escaped.
+ */
+function asset_url(string $path): string
+{
+    $file = __DIR__ . '/../assets/' . $path;
+    $v    = is_file($file) ? (string) filemtime($file) : '';
+    return '/assets/' . $path . ($v !== '' ? '?v=' . $v : '');
+}
+
+/**
  * Responsive image: WebP with JPEG fallback, explicit size to avoid layout shift.
  *
  * @param string $name   File name without extension in /assets/img/ (both .webp and .jpg must exist).
@@ -83,9 +97,9 @@ function render_header(string $page): void
 <?php endforeach; ?>
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/fonts.css">
-    <link rel="stylesheet" href="/assets/css/style.css">
-    <script src="/assets/js/main.js" defer></script>
+    <link rel="stylesheet" href="<?= e(asset_url('css/fonts.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('css/style.css')) ?>">
+    <script src="<?= e(asset_url('js/main.js')) ?>" defer></script>
 </head>
 <body data-page="<?= e($page) ?>">
 <a class="skip-link" href="#main"><?= t('a11y.skip') ?></a>

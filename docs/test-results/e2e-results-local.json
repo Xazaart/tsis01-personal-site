@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:8000",
-  "date": "2026-12-06T14:08:03.933Z",
+  "date": "2026-12-06T14:26:42.037Z",
   "results": [
     {
       "id": "T-01",
@@ -114,7 +114,7 @@
       "id": "T-19",
       "name": "Each page ≤ 1 MB total transfer",
       "pass": true,
-      "details": "/=65KB, /education.php=77KB, /subjects.php=77KB, /activities.php=230KB, /projects.php=77KB, /plans.php=65KB, /contact.php=30KB"
+      "details": "/=105KB, /education.php=77KB, /subjects.php=77KB, /activities.php=230KB, /projects.php=95KB, /plans.php=77KB, /contact.php=77KB"
     },
     {
       "id": "T-20",
